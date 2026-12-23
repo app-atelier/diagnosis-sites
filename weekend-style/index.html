@@ -211,9 +211,13 @@ h1 .sat{color:var(--sat)} h1 .sun{color:var(--sun)}
 .foot p{margin:4px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style data-bg-decor>
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%22190%22%20viewBox%3D%220%200%20190%20190%22%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2245%22%20r%3D%2224%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%222%22%20stroke-opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M0%20130%20Q45%20105%2090%20130%20T180%20130%20M0%20158%20Q45%20133%2090%20158%20T180%20158%22%20fill%3D%22none%22%20stroke%3D%22%23059669%22%20stroke-width%3D%222.5%22%20stroke-opacity%3D%22.3%22%2F%3E%3C%2Fsvg%3E"),radial-gradient(520px 340px at 105% -5%,#05966926,transparent 65%),radial-gradient(460px 320px at -10% 105%,#f59e0b22,transparent 65%);background-size:190px 190px,auto,auto;opacity:.6}
-@media(max-width:640px){body::before{background-size:150px 150px,auto,auto;opacity:.45}}
+<style data-bg-decor-v2>
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%23059669%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2238%22%2F%3E%3Cpath%20d%3D%22M100%2025v22M100%20153v22M25%20100h22M153%20100h22M47%2047l16%2016M137%20137l16%2016M153%2047l-16%2016M63%20137l-16%2016%22%2F%3E%3C%2Fsvg%3E"),radial-gradient(560px 360px at 108% -8%,#05966914,transparent 65%);background-repeat:no-repeat;background-position:right -56px top 54px,center;background-size:250px 250px,auto;opacity:.5}
+.hero-art{display:none!important}
+.hero{grid-template-columns:1fr!important;text-align:center!important;justify-items:center}
+.hero h1,.hero p{text-align:center;margin-left:auto;margin-right:auto}
+.hero .actions,.hero .cta-row,.hero .buttons{justify-content:center}
+@media(max-width:640px){body::before{background-size:170px 170px,auto;background-position:right -64px top 70px,center;opacity:.38}}
 </style></head>
 <body>
 <main class="wrap">
