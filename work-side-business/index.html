@@ -9,7 +9,7 @@
 <meta name="description" content="全9問で、働き方の好みから向いている仕事・副業の方向性を8つのタイプで紹介する診断です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef2ff; --bg2:#dfe8ff; --card:#ffffff; --ink:#17203a; --muted:#5b6682;
@@ -29,30 +29,30 @@ button{min-height:48px;cursor:pointer}
 .hero{padding:8px 2px 0}
 .meta{color:var(--muted);font-size:13.5px;font-weight:700;margin:0}
 .meta span{margin:0 6px;opacity:.6}
-h1{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(30px,7vw,42px);line-height:1.3;margin:10px 0 14px;font-weight:800}
+h1{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:clamp(30px,7vw,42px);line-height:1.3;margin:10px 0 14px;font-weight:800}
 .lead{color:var(--muted);font-size:15.5px;line-height:1.9;margin:0;font-weight:500}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-top:22px}
-.howto h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:17px;margin:0 0 8px;font-weight:800}
+.howto h2{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:17px;margin:0 0 8px;font-weight:800}
 .howto p{color:var(--muted);font-size:14.5px;line-height:1.85;margin:0 0 20px;font-weight:500}
 .know{margin-top:26px;padding:0 2px}
-.know h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:17px;margin:0 0 10px;font-weight:800}
+.know h2{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:17px;margin:0 0 10px;font-weight:800}
 .know ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .know li{color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;padding-left:22px;position:relative}
 .know li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .foot-note{color:var(--muted);font-size:12.5px;line-height:1.8;margin:28px 2px 0;font-weight:500}
-.cta{display:block;width:100%;border:none;border-radius:14px;background:var(--accent);color:#fff;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:17px;padding:15px;transition:background .15s}
+.cta{display:block;width:100%;border:none;border-radius:14px;background:var(--accent);color:#fff;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:800;font-size:17px;padding:15px;transition:background .15s}
 .cta:hover{background:#e84a2e}
 [hidden]{display:none!important}
 /* quiz */
 .qhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.qcount{font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--accent);white-space:nowrap}
+.qcount{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:800;color:var(--accent);white-space:nowrap}
 .bar{flex:1;height:8px;background:var(--bg2);border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .35s ease}
-.qtext{font-family:"M PLUS Rounded 1c";font-size:clamp(21px,5.4vw,27px);font-weight:800;line-height:1.5;margin:14px 0 20px}
+.qtext{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:clamp(21px,5.4vw,27px);font-weight:800;line-height:1.5;margin:14px 0 20px}
 .opts{display:grid;gap:12px}
 .opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-weight:800;font-size:16px;line-height:1.55;color:var(--ink);display:flex;gap:12px;align-items:center;transition:border-color .15s,transform .15s,background .15s;width:100%}
 .opt:hover{border-color:var(--accent2);transform:translateY(-1px)}
-.opt .k{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--muted)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:800;color:var(--muted)}
 .opt.sel{border-color:var(--accent);background:rgba(255,90,60,.1)}
 .opt.sel .k{background:var(--accent);color:#fff;border-color:var(--accent)}
 .qnav{display:flex;justify-content:space-between;margin-top:20px}
@@ -65,8 +65,8 @@ h1{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(30px,7vw,42px);lin
 .result-card::after{width:160px;height:160px;left:-60px;bottom:-80px}
 .rc-in{position:relative;z-index:1}
 .rc-label{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.9}
-.rc-code{font-family:"M PLUS Rounded 1c";font-size:clamp(52px,14vw,76px);font-weight:800;line-height:1.05;letter-spacing:.04em;margin:6px 0 2px}
-.rc-name{font-family:"M PLUS Rounded 1c";font-size:clamp(24px,6vw,32px);font-weight:800;margin:0}
+.rc-code{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:clamp(52px,14vw,76px);font-weight:800;line-height:1.05;letter-spacing:.04em;margin:6px 0 2px}
+.rc-name{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:clamp(24px,6vw,32px);font-weight:800;margin:0}
 .rc-catch{font-weight:800;line-height:1.75;margin:14px 0 0;font-size:16px}
 .aruaru{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:16px 18px;margin-top:20px;backdrop-filter:blur(2px)}
 .aruaru h3{margin:0 0 10px;font-size:14px;letter-spacing:.1em}
@@ -86,11 +86,11 @@ h1{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(30px,7vw,42px);lin
 .act.redo{background:var(--card);color:var(--ink);border:2.5px solid var(--line);grid-column:1/-1}
 .toast{text-align:center;font-weight:900;color:var(--teal);min-height:24px;margin:12px 0 0}
 /* compatibility */
-.compat h2,.pr h2{font-family:"M PLUS Rounded 1c";font-size:22px;margin:0 0 8px;font-weight:800}
+.compat h2,.pr h2{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:22px;margin:0 0 8px;font-weight:800}
 .compat p{color:var(--muted);font-weight:700;line-height:1.75;margin:0 0 16px;font-size:14.5px}
 .mycode{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px dashed var(--accent2);border-radius:16px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
 .mycode small{font-weight:900;color:var(--muted)}
-.mycode strong{font-family:"M PLUS Rounded 1c";font-size:30px;letter-spacing:.06em}
+.mycode strong{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:30px;letter-spacing:.06em}
 .mycode button{margin-left:auto;background:var(--accent2);border:none;border-radius:999px;padding:10px 18px;font-weight:900;color:#3a2a00}
 .friend{display:flex;gap:10px;flex-wrap:wrap}
 .friend input{flex:1;min-width:170px;border:2.5px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:900;font-size:17px;letter-spacing:.12em;text-transform:uppercase;background:var(--bg);color:var(--ink);min-height:54px}
@@ -101,12 +101,12 @@ h1{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(30px,7vw,42px);lin
 .vs.show{display:block}
 .vs-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .vs-box{background:var(--bg);border-radius:18px;padding:14px 20px;min-width:128px}
-.vs-box .c{font-family:"M PLUS Rounded 1c";font-size:28px;font-weight:800}
+.vs-box .c{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:28px;font-weight:800}
 .vs-box .t{font-size:13px;font-weight:900;color:var(--muted);margin-top:2px}
 .vs-heart{font-size:26px;color:var(--accent);font-weight:900}
-.score{font-family:"M PLUS Rounded 1c";font-size:64px;font-weight:800;line-height:1.1;margin:16px 0 2px;color:var(--accent)}
+.score{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:64px;font-weight:800;line-height:1.1;margin:16px 0 2px;color:var(--accent)}
 .score small{font-size:24px}
-.vs-title{font-family:"M PLUS Rounded 1c";font-size:20px;font-weight:800;margin:4px 0 8px}
+.vs-title{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-size:20px;font-weight:800;margin:4px 0 8px}
 .vs-text{color:var(--muted);font-weight:700;line-height:1.8;margin:0 auto;max-width:520px;font-size:15px}
 /* PR */
 .pr{margin-top:18px;padding:20px 22px}
@@ -466,9 +466,9 @@ function saveImage(){
   x.fillStyle="#fff";x.textBaseline="top";
   x.font="700 38px 'Zen Kaku Gothic New',sans-serif";
   x.fillText("仕事・副業タイプ診断",80,84);
-  x.font="800 190px 'M PLUS Rounded 1c',sans-serif";
+  x.font="800 190px 'Zen Kaku Gothic New',sans-serif";
   x.fillText(myType,76,170);
-  x.font="800 72px 'M PLUS Rounded 1c',sans-serif";
+  x.font="800 72px 'Zen Kaku Gothic New',sans-serif";
   x.fillText(t.name,80,400);
   x.font="700 40px 'Zen Kaku Gothic New',sans-serif";
   wrapText(x,t.catch,80,520,W-160,60);
