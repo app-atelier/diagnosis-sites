@@ -68,11 +68,6 @@
   .start-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(232,93,138,.34)}
   .start-btn:active{transform:translateY(0)}
   .meta-line{margin:16px 0 0;font-size:.88rem;color:var(--sub);font-weight:500}
-  .hero-art-wrap{
-    background:var(--soft);border:1.5px solid var(--line);
-    border-radius:999px 999px 26px 26px;padding:34px 26px 10px;
-  }
-  .hero-art{width:100%;max-width:340px;margin:0 auto;display:block}
 
   .intro{
     display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;
@@ -269,7 +264,6 @@
 
   @media (max-width:720px){
     .hero{grid-template-columns:1fr;gap:26px;padding-top:18px}
-    .hero-art-wrap{max-width:340px;margin:0 auto;width:100%}
     .intro{grid-template-columns:1fr;gap:16px}
     .gets-list li{grid-template-columns:2.6em 1fr}
     .gets-list span{grid-column:2}
@@ -318,46 +312,12 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
         <button class="start-btn" id="start-btn" type="button">診断をはじめる</button>
         <p class="meta-line">全9問 ・ 約1分 ・ 結果は8タイプ</p>
       </div>
-      <div class="hero-art-wrap">
-      <svg class="hero-art" viewBox="0 0 300 190" role="img" aria-label="鏡とコスメのイラスト">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f078a5"/><stop offset="1" stop-color="#7c5cd6"/>
-          </linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fdfaff"/><stop offset="1" stop-color="#e6defc"/>
-          </linearGradient>
-        </defs>
-        <circle cx="52" cy="42" r="5" fill="#f4b8cd"/>
-        <circle cx="258" cy="60" r="7" fill="#c9b8f5"/>
-        <circle cx="238" cy="24" r="4" fill="#f4b8cd"/>
-        <path d="M36 96l3.5 8.5L48 108l-8.5 3.5L36 120l-3.5-8.5L24 108l8.5-3.5z" fill="#f2a7c3"/>
-        <path d="M262 118l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a78bfa"/>
-        <ellipse cx="150" cy="86" rx="62" ry="74" fill="url(#g1)"/>
-        <ellipse cx="150" cy="86" rx="50" ry="62" fill="url(#g2)"/>
-        <circle cx="150" cy="72" r="21" fill="#f6c9a8"/>
-        <path d="M129 70c0-16 9-26 21-26s21 10 21 26c0 4-2 6-4 4-5-6-9-13-17-13s-12 7-17 13c-2 2-4 0-4-4z" fill="#5b4a68"/>
-        <path d="M118 132c4-20 16-30 32-30s28 10 32 30c-10 6-21 9-32 9s-22-3-32-9z" fill="#e85d8a"/>
-        <circle cx="142" cy="74" r="2.4" fill="#3a3049"/>
-        <circle cx="158" cy="74" r="2.4" fill="#3a3049"/>
-        <path d="M144 84q6 5 12 0" stroke="#c2547a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <circle cx="134" cy="82" r="4.5" fill="#f7b1c8" opacity=".8"/>
-        <circle cx="166" cy="82" r="4.5" fill="#f7b1c8" opacity=".8"/>
-        <rect x="140" y="158" width="20" height="18" rx="4" fill="#7c5cd6"/>
-        <rect x="118" y="174" width="64" height="9" rx="4.5" fill="url(#g1)"/>
-        <rect x="66" y="128" width="15" height="44" rx="4" fill="#2b2742"/>
-        <rect x="69" y="108" width="9" height="22" rx="4" fill="#e85d8a"/>
-        <rect x="218" y="138" width="26" height="34" rx="6" fill="#a78bfa"/>
-        <rect x="226" y="124" width="10" height="16" rx="3" fill="#2b2742"/>
-      </svg>
-      </div>
     </div>
 
     <div class="intro">
       <h2>垢抜けに、正解はない。<br>でも「似合う方向」はある。</h2>
       <div class="intro-body">
         <p>流行りのメイクやコーデを真似しても、なんだかしっくりこない。そんな経験、ありませんか？　それはセンスの問題ではなく、<strong>自分の雰囲気と方向が合っていない</strong>だけかもしれません。</p>
-        <p>透明感を活かす人もいれば、引き算で凛と決まる人、華やかさがそのまま魅力になる人もいます。この診断では、普段の好みや習慣から「あなたはどの方向に伸ばすと一番らしく見えるか」を探っていきます。</p>
       </div>
     </div>
 
@@ -381,10 +341,6 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       <details>
         <summary>結果がしっくりこなかったら？</summary>
         <p>結果ページには「次に近いタイプ」も表示されます。人は場面や気分で雰囲気が変わるものなので、2つのタイプを行き来しながら、自分に合う取り入れ方を探してみてください。</p>
-      </details>
-      <details>
-        <summary>友達と比べるにはどうする？</summary>
-        <p>結果カードに書かれたタイプコード（例：AK-××）をお互いに教え合うだけ。相手のコードを結果ページに入力すると、ふたりの雰囲気の相性が表示されます。</p>
       </details>
     </div>
   </section>
@@ -916,7 +872,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
   });
 })();
 </script>
-<section style="max-width:880px;margin:48px auto;padding:0 20px 48px;font-family:sans-serif"><h2 style="font-size:20px;margin:0 0 6px">ついでに、あなたの別の顔も覗いてみる？</h2><p style="margin:0 0 16px;color:#888;font-size:14px">気分で選んで、直感で答えるだけ。どれも9問・約1分です。</p><div id="next-diagnosis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"></div></section><script>(function(){var rel=[["../love-style/", "恋愛スタイル診断", "あなたの恋のクセ、知ってる？"], ["../weekend-style/", "週末の過ごし方診断", "休日の回復スイッチはどこ？"]];var a=[["../oshikatsu-type/", "推し活タイプ診断", "推しとの距離感、バレちゃうかも"], ["../oshikatsu-deep-dive/", "推し活深掘り診断", "沼の深さは、どこまで？"], ["../personality-code/", "性格診断", "あなたの性格を表すマークは？"], ["../game-class/", "ゲームクラス診断", "冒険に出るなら、どのクラス？"], ["../travel-type/", "遠征・旅行タイプ診断", "旅先でのあなたはどんなタイプ？"], ["../gourmet-type/", "グルメタイプ診断", "食の好みで分かる、あなたの素顔"], ["../learning-style/", "学習スタイル診断", "続く勉強法は、意外なところに"], ["../work-side-business/", "仕事・副業タイプ診断", "あなたの稼ぎ方、向いてるのは？"], ["../generative-ai/", "生成AI診断", "あなたに合うAI、実は決まってるかも"]];for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var list=rel.concat(a.slice(0,2));document.getElementById("next-diagnosis").innerHTML=list.map(function(x){return '<a href="'+x[0]+'" style="display:block;padding:16px 18px;border:1px solid #e5e5e5;border-radius:16px;text-decoration:none;color:inherit;background:rgba(127,127,127,0.04)"><span style="display:block;font-weight:700;font-size:16px;margin-bottom:4px">'+x[1]+'</span><span style="display:block;color:#888;font-size:13px;line-height:1.5">'+x[2]+'</span><span style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600">診断してみる →</span></a>';}).join("");})();</script><div id="small-ad-slot" style="max-width:880px;margin:24px auto;padding:0 20px;font-family:sans-serif"><div style="border:1px solid #eee;border-radius:12px;padding:12px 16px;color:#888;font-size:13px;text-align:center">PR｜広告枠</div></div>
+<section style="max-width:880px;margin:48px auto;padding:0 20px 48px;font-family:sans-serif"><h2 style="font-size:20px;margin:0 0 6px">ついでに、あなたの別の顔も覗いてみる？</h2><p style="margin:0 0 16px;color:#888;font-size:14px">気分で選んで、直感で答えるだけ。どれも9問・約1分です。</p><div id="next-diagnosis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"></div></section><script>(function(){var rel=[["../love-style/", "恋愛スタイル診断", "あなたの恋のクセ、知ってる？"], ["../weekend-style/", "週末の過ごし方診断", "休日の回復スイッチはどこ？"]];var a=[["../oshikatsu-type/", "推し活タイプ診断", "推しとの距離感、バレちゃうかも"], ["../oshikatsu-deep-dive/", "推し活深掘り診断", "沼の深さは、どこまで？"], ["../personality-code/", "性格診断", "あなたの性格を表すマークは？"], ["../game-class/", "ゲームクラス診断", "冒険に出るなら、どのクラス？"], ["../travel-type/", "遠征・旅行タイプ診断", "旅先でのあなたはどんなタイプ？"], ["../gourmet-type/", "グルメタイプ診断", "食の好みで分かる、あなたの素顔"], ["../learning-style/", "学習スタイル診断", "続く勉強法は、意外なところに"], ["../work-side-business/", "仕事・副業タイプ診断", "あなたの稼ぎ方、向いてるのは？"], ["../generative-ai/", "生成AI診断", "あなたに合うAI、実は決まってるかも"]];for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var list=rel.concat(a.slice(0,2));document.getElementById("next-diagnosis").innerHTML=list.map(function(x){return '<a href="'+x[0]+'" style="display:block;padding:16px 18px;border:1px solid #e5e5e5;border-radius:16px;text-decoration:none;color:inherit;background:rgba(127,127,127,0.04)"><span style="display:block;font-weight:700;font-size:16px;margin-bottom:4px">'+x[1]+'</span><span style="display:block;color:#888;font-size:13px;line-height:1.5">'+x[2]+'</span><span style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600">診断してみる →</span></a>';}).join("");})();</script><div id="small-ad-slot" style="display:none;max-width:880px;margin:24px auto;padding:0 20px;font-family:sans-serif"><div style="border:1px solid #eee;border-radius:12px;padding:12px 16px;color:#888;font-size:13px;text-align:center">PR｜広告枠</div></div>
 <!-- compatible-type-intro -->
 <script>
 (function(){

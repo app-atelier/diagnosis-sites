@@ -56,8 +56,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .start-btn:hover{opacity:.92}
 .start-btn:active{transform:scale(.985)}
 .note{color:var(--sub);font-size:.86rem;margin-top:14px;line-height:1.8}
-.hero-art{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px}
-.hero-art svg{display:block;width:100%;height:auto}
 .about{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
 .about h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:1.25rem;margin:0 0 6px}
 .about dl{margin:0}
@@ -209,22 +207,6 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
         <button class="start-btn" id="btn-start" type="button">診断を始める</button>
         <p class="note">あまり考え込まず、いつもの自分に近いものを選んでください。</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 320 240" role="img" aria-label="">
-          <rect x="34" y="42" width="168" height="72" rx="18" fill="var(--chip)"/>
-          <path d="M70 114l-6 26 34-26z" fill="var(--chip)"/>
-          <rect x="56" y="64" width="104" height="10" rx="5" fill="var(--accent)" opacity=".8"/>
-          <rect x="56" y="86" width="72" height="10" rx="5" fill="var(--sub)" opacity=".45"/>
-          <rect x="128" y="132" width="158" height="66" rx="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
-          <path d="M248 198l8 24-36-24z" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
-          <rect x="150" y="152" width="96" height="10" rx="5" fill="var(--mint)" opacity=".85"/>
-          <rect x="150" y="172" width="60" height="10" rx="5" fill="var(--sub)" opacity=".45"/>
-          <path d="M252 34l5.5 15.5L273 55l-15.5 5.5L252 76l-5.5-15.5L231 55l15.5-5.5z" fill="var(--accent)"/>
-          <path d="M44 168l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="var(--mint)" opacity=".85"/>
-          <circle cx="292" cy="104" r="5" fill="var(--accent)" opacity=".6"/>
-          <circle cx="28" cy="96" r="4" fill="var(--mint)" opacity=".7"/>
-        </svg>
-      </div>
     </div>
 
     <div class="about">
@@ -240,10 +222,10 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
         </div>
         <div class="row">
           <dt>友達との使い分け</dt>
-          <dd>結果コードを交換すると、2人でAIを使い分けたときの相性がわかります。得意分野が違うペアほど、組み合わせの幅が広がります。</dd>
+          <dd>結果コードを交換すると、2人で使い分けたときの相性がわかります。</dd>
         </div>
       </dl>
-      <p class="about-note">結果は、今の使い方に合わせた目安です。各サービスの機能や料金は変わることがあるので、使い始める前に公式サイトも確認してみてください。</p>
+      <p class="about-note">結果は目安です。機能や料金は公式サイトで確認してください。</p>
     </div>
   </section>
 
@@ -818,7 +800,7 @@ $("compat-form").addEventListener("submit", function(ev){
   box.classList.remove("hidden");
 });
 </script>
-<section style="max-width:880px;margin:48px auto;padding:0 20px 48px;font-family:sans-serif"><h2 style="font-size:20px;margin:0 0 6px">ついでに、あなたの別の顔も覗いてみる？</h2><p style="margin:0 0 16px;color:#888;font-size:14px">気分で選んで、直感で答えるだけ。どれも9問・約1分です。</p><div id="next-diagnosis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"></div></section><script>(function(){var rel=[["../learning-style/", "学習スタイル診断", "続く勉強法は、意外なところに"], ["../work-side-business/", "仕事・副業タイプ診断", "あなたの稼ぎ方、向いてるのは？"]];var a=[["../oshikatsu-type/", "推し活タイプ診断", "推しとの距離感、バレちゃうかも"], ["../oshikatsu-deep-dive/", "推し活深掘り診断", "沼の深さは、どこまで？"], ["../love-style/", "恋愛スタイル診断", "あなたの恋のクセ、知ってる？"], ["../personality-code/", "性格診断", "あなたの性格を表すマークは？"], ["../beauty-style/", "垢抜けタイプ診断", "似合う雰囲気、見つかるかも"], ["../game-class/", "ゲームクラス診断", "冒険に出るなら、どのクラス？"], ["../travel-type/", "遠征・旅行タイプ診断", "旅先でのあなたはどんなタイプ？"], ["../gourmet-type/", "グルメタイプ診断", "食の好みで分かる、あなたの素顔"], ["../weekend-style/", "週末の過ごし方診断", "休日の回復スイッチはどこ？"]];for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var list=rel.concat(a.slice(0,2));document.getElementById("next-diagnosis").innerHTML=list.map(function(x){return '<a href="'+x[0]+'" style="display:block;padding:16px 18px;border:1px solid #e5e5e5;border-radius:16px;text-decoration:none;color:inherit;background:rgba(127,127,127,0.04)"><span style="display:block;font-weight:700;font-size:16px;margin-bottom:4px">'+x[1]+'</span><span style="display:block;color:#888;font-size:13px;line-height:1.5">'+x[2]+'</span><span style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600">診断してみる →</span></a>';}).join("");})();</script><div id="small-ad-slot" style="max-width:880px;margin:24px auto;padding:0 20px;font-family:sans-serif"><div style="border:1px solid #eee;border-radius:12px;padding:12px 16px;color:#888;font-size:13px;text-align:center">PR｜広告枠</div></div>
+<section style="max-width:880px;margin:48px auto;padding:0 20px 48px;font-family:sans-serif"><h2 style="font-size:20px;margin:0 0 6px">ついでに、あなたの別の顔も覗いてみる？</h2><p style="margin:0 0 16px;color:#888;font-size:14px">気分で選んで、直感で答えるだけ。どれも9問・約1分です。</p><div id="next-diagnosis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"></div></section><script>(function(){var rel=[["../learning-style/", "学習スタイル診断", "続く勉強法は、意外なところに"], ["../work-side-business/", "仕事・副業タイプ診断", "あなたの稼ぎ方、向いてるのは？"]];var a=[["../oshikatsu-type/", "推し活タイプ診断", "推しとの距離感、バレちゃうかも"], ["../oshikatsu-deep-dive/", "推し活深掘り診断", "沼の深さは、どこまで？"], ["../love-style/", "恋愛スタイル診断", "あなたの恋のクセ、知ってる？"], ["../personality-code/", "性格診断", "あなたの性格を表すマークは？"], ["../beauty-style/", "垢抜けタイプ診断", "似合う雰囲気、見つかるかも"], ["../game-class/", "ゲームクラス診断", "冒険に出るなら、どのクラス？"], ["../travel-type/", "遠征・旅行タイプ診断", "旅先でのあなたはどんなタイプ？"], ["../gourmet-type/", "グルメタイプ診断", "食の好みで分かる、あなたの素顔"], ["../weekend-style/", "週末の過ごし方診断", "休日の回復スイッチはどこ？"]];for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var list=rel.concat(a.slice(0,2));document.getElementById("next-diagnosis").innerHTML=list.map(function(x){return '<a href="'+x[0]+'" style="display:block;padding:16px 18px;border:1px solid #e5e5e5;border-radius:16px;text-decoration:none;color:inherit;background:rgba(127,127,127,0.04)"><span style="display:block;font-weight:700;font-size:16px;margin-bottom:4px">'+x[1]+'</span><span style="display:block;color:#888;font-size:13px;line-height:1.5">'+x[2]+'</span><span style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600">診断してみる →</span></a>';}).join("");})();</script><div id="small-ad-slot" style="display:none;max-width:880px;margin:24px auto;padding:0 20px;font-family:sans-serif"><div style="border:1px solid #eee;border-radius:12px;padding:12px 16px;color:#888;font-size:13px;text-align:center">PR｜広告枠</div></div>
 <!-- compatible-type-intro -->
 <script>
 (function(){
