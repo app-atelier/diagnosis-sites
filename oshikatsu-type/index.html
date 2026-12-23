@@ -146,7 +146,25 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .hero h1,.hero p{text-align:center;margin-left:auto;margin-right:auto}
 .hero .actions,.hero .cta-row,.hero .buttons{justify-content:center}
 @media(max-width:640px){body::before{background-size:170px 170px,auto;background-position:right -64px top 70px,center;opacity:.38}}
-</style></head>
+</style><style data-linebreak-fix>
+/* 改行位置: 文節の切れ目で折り返し、行末の孤立を避ける */
+h1,h2,h3,h4,.lead,.lead-q,.lead2,p,li,dt,dd,figcaption,blockquote{
+  line-break:strict;
+  word-break:auto-phrase;
+  overflow-wrap:break-word;
+}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
+.lead,.lead-q,.lead2{max-width:36em;margin-left:auto;margin-right:auto;text-wrap:pretty}
+/* 質問・選択肢・結果文も文節単位で */
+[class*="question"],[class*="choice"],[class*="option"],[class*="result"] p,[class*="desc"]{
+  line-break:strict;word-break:auto-phrase;text-wrap:pretty;overflow-wrap:break-word;
+}
+@media (max-width:640px){
+  .lead,.lead-q,.lead2{max-width:32em}
+}
+</style>
+</head>
 <body>
 
 <div class="wrap">

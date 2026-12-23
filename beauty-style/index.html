@@ -292,7 +292,25 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .hero h1,.hero p{text-align:center;margin-left:auto;margin-right:auto}
 .hero .actions,.hero .cta-row,.hero .buttons{justify-content:center}
 @media(max-width:640px){body::before{background-size:170px 170px,auto;background-position:right -64px top 70px,center;opacity:.38}}
-</style></head>
+</style><style data-linebreak-fix>
+/* 改行位置: 文節の切れ目で折り返し、行末の孤立を避ける */
+h1,h2,h3,h4,.lead,.lead-q,.lead2,p,li,dt,dd,figcaption,blockquote{
+  line-break:strict;
+  word-break:auto-phrase;
+  overflow-wrap:break-word;
+}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
+.lead,.lead-q,.lead2{max-width:36em;margin-left:auto;margin-right:auto;text-wrap:pretty}
+/* 質問・選択肢・結果文も文節単位で */
+[class*="question"],[class*="choice"],[class*="option"],[class*="result"] p,[class*="desc"]{
+  line-break:strict;word-break:auto-phrase;text-wrap:pretty;overflow-wrap:break-word;
+}
+@media (max-width:640px){
+  .lead,.lead-q,.lead2{max-width:32em}
+}
+</style>
+</head>
 <body>
 <main class="wrap">
 
@@ -301,7 +319,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <div class="hero">
       <div class="hero-copy">
         <p class="hero-kicker">全9問のセルフチェック</p>
-        <h1 class="title">あなたの<br><span class="grad">垢抜けタイプ</span>は、<br>どれ？</h1>
+        <h1 class="title">あなたの<span class="grad">垢抜けタイプ</span>は、<br>どれ？</h1>
         <p class="lead">似合う色も、雰囲気も、人それぞれ。<br>
         普段の好みや何気ない習慣から、<strong>あなたらしい垢抜けの方向</strong>を8つのタイプで見つけていきます。</p>
         <button class="start-btn" id="start-btn" type="button">診断をはじめる</button>
@@ -343,7 +361,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
     </div>
 
     <div class="intro">
-      <h2>垢抜けに、正解はない。<br>でも「似合う方向」は<br>ある。</h2>
+      <h2>垢抜けに、正解はない。<br>でも「似合う方向」はある。</h2>
       <div class="intro-body">
         <p>流行りのメイクやコーデを真似しても、なんだかしっくりこない。そんな経験、ありませんか？　それはセンスの問題ではなく、<strong>自分の雰囲気と方向が合っていない</strong>だけかもしれません。</p>
         <p>透明感を活かす人もいれば、引き算で凛と決まる人、華やかさがそのまま魅力になる人もいます。この診断では、普段の好みや習慣から「あなたはどの方向に伸ばすと一番らしく見えるか」を探っていきます。</p>
