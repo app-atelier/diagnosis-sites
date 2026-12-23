@@ -209,7 +209,10 @@ h1 .hl{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){ .fade{animation:none} .bar i{transition:none} }
 footer{text-align:center;color:var(--sub);font-size:12px;font-weight:700;margin-top:36px;line-height:1.8}
 </style>
-</head>
+<style data-bg-decor>
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22190%22%20height%3D%22190%22%20viewBox%3D%220%200%20190%20190%22%3E%3Cpath%20d%3D%22M10%20150%20C60%2060%20120%20170%20175%2055%22%20fill%3D%22none%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%222%209%22%20stroke-linecap%3D%22round%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%2255%22%20r%3D%2210%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%222%22%20stroke-opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22175%22%20cy%3D%2255%22%20r%3D%223%22%20fill%3D%22%23f97316%22%20fill-opacity%3D%220.7%22%20stroke%3D%22%23f97316%22%20stroke-width%3D%222%22%20stroke-opacity%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2245%22%20r%3D%2216%22%20fill%3D%22none%22%20fill-opacity%3D%220%22%20stroke%3D%22%230284c7%22%20stroke-width%3D%222%22%20stroke-opacity%3D%220.25%22%2F%3E%3C%2Fsvg%3E"),radial-gradient(520px 340px at 105% -5%,#0284c726,transparent 65%),radial-gradient(460px 320px at -10% 105%,#f9731622,transparent 65%);background-size:190px 190px,auto,auto;opacity:.6}
+@media(max-width:640px){body::before{background-size:150px 150px,auto,auto;opacity:.45}}
+</style></head>
 <body>
 <main class="wrap">
 
