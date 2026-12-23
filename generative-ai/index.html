@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>生成AI診断｜あなたにピッタリな生成AIは？</title>
+<meta name="description" content="全9問。普段の使い方や困りごとから、あなたにピッタリな生成AIを8タイプで紹介します。まず試す使い方やプロンプト例もあわせてどうぞ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa; --paper:#ffffff; --ink:#22213a; --sub:#63617e; --line:#e3e2ef;
+  --accent:#6c3ce9; --accent-ink:#ffffff; --mint:#0ea58c;
+  --chip:#efeafd; --shadow:0 10px 30px rgba(34,33,58,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12121e; --paper:#1c1b2e; --ink:#efedfa; --sub:#a8a5c4; --line:#2e2c47;
+    --accent:#a583ff; --accent-ink:#17142b; --mint:#2dd4bf;
+    --chip:#282342; --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;
+  background:var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  line-height:1.65;
+}
+main{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- start ---------- */
+.hero{display:grid;gap:28px;padding:34px 2px 10px}
+@media (min-width:640px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:48px}}
+.hero .site-label{color:var(--sub);font-size:.88rem;font-weight:700;letter-spacing:.08em;margin:0}
+.hero h1{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;
+  font-size:clamp(1.9rem,6.4vw,2.7rem);line-height:1.45;margin:14px 0 16px;letter-spacing:.02em}
+.hero h1 .hl{box-shadow:inset 0 -.42em 0 rgba(14,165,140,.32);padding:0 .05em}
+.hero p.lead{color:var(--sub);margin:0 0 24px;font-size:1rem;line-height:1.9}
+.hero .meta{color:var(--sub);font-size:.9rem;margin:0 0 18px}
+.hero .meta b{color:var(--ink);font-weight:700}
+.start-btn{
+  display:inline-block;min-width:min(320px,100%);border:0;border-radius:999px;padding:16px 34px;
+  background:var(--accent);color:var(--accent-ink);font-size:1.05rem;font-weight:700;
+  transition:opacity .15s ease, transform .15s ease;
+}
+.start-btn:hover{opacity:.92}
+.start-btn:active{transform:scale(.985)}
+.note{color:var(--sub);font-size:.86rem;margin-top:14px;line-height:1.8}
+.hero-art{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px}
+.hero-art svg{display:block;width:100%;height:auto}
+.about{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
+.about h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:1.25rem;margin:0 0 6px}
+.about dl{margin:0}
+.about .row{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media (min-width:560px){.about .row{grid-template-columns:180px 1fr;gap:20px}}
+.about dt{font-weight:700}
+.about dd{margin:0;color:var(--sub);font-size:.95rem;line-height:1.85}
+.about-note{color:var(--sub);font-size:.9rem;line-height:1.9;margin:20px 0 0}
+
+/* ---------- quiz ---------- */
+.progress-wrap{margin:10px 0 22px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--sub);margin-bottom:8px}
+.progress-head b{color:var(--ink);font-size:1.05rem}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+.q-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.q-card h2{font-size:1.3rem;line-height:1.5;margin:0 0 20px}
+.choices{display:grid;gap:12px}
+.choice{
+  text-align:left;background:var(--bg);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;padding:15px 16px;font-size:1rem;
+  display:flex;gap:12px;align-items:center;transition:border-color .15s, background .15s;
+}
+.choice .mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--chip);
+  color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:.9rem}
+@media (prefers-color-scheme: dark){.choice .mark{color:#c9b8ff}}
+.choice:hover{border-color:var(--accent)}
+.choice.picked{border-color:var(--accent);background:var(--chip)}
+.quiz-nav{margin-top:18px;display:flex;justify-content:flex-start}
+.back-btn{background:none;border:0;color:var(--sub);font-weight:700;padding:10px 6px}
+.back-btn:disabled{opacity:.35;cursor:default}
+
+/* ---------- result ---------- */
+.result-head{text-align:center;margin:8px 0 18px}
+.result-head p{color:var(--sub);margin:0;font-size:.95rem}
+.card{
+  border-radius:24px;padding:30px 24px 26px;color:#fff;
+  position:relative;overflow:hidden;text-align:left;
+}
+.card::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 88% -10%, rgba(255,255,255,.35), transparent 55%);pointer-events:none}
+.card .code{display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.65);
+  font-weight:800;letter-spacing:.22em;padding:4px 14px 4px 16px;border-radius:999px;font-size:.95rem}
+.card h2{font-size:clamp(1.7rem,6.5vw,2.3rem);margin:14px 0 2px;line-height:1.3}
+.card .type-name{margin:0 0 6px;font-weight:700;font-size:1.02rem;opacity:.96}
+.card .catch{margin:0 0 20px;opacity:.94;font-size:1rem}
+.card h3{font-size:.85rem;letter-spacing:.14em;margin:0 0 8px;opacity:.9}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.97rem}
+.card .foot{margin-top:18px;font-size:.8rem;opacity:.85;letter-spacing:.06em}
+.detail{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;margin-top:18px}
+.detail p{margin:0 0 16px;color:var(--sub);font-size:.97rem}
+.detail p:last-child{margin-bottom:0}
+.detail .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.1em;
+  color:var(--accent);background:var(--chip);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+@media (prefers-color-scheme: dark){.detail .tag{color:#c9b8ff}}
+.detail .prompt{
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;color:var(--ink);font-size:.95rem;line-height:1.8;
+}
+.detail .prompt::before{content:"「";color:var(--accent);font-weight:800}
+.detail .prompt::after{content:"」";color:var(--accent);font-weight:800}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.act{border-radius:14px;padding:15px 10px;font-weight:800;font-size:1rem;border:2px solid var(--line);
+  background:var(--paper);color:var(--ink);text-align:center;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;min-height:54px}
+.act.x{background:#111;color:#fff;border-color:#111}
+.act.line{background:#06c755;color:#fff;border-color:#06c755}
+.act.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.act:active{transform:scale(.985)}
+.toast{min-height:1.6em;text-align:center;color:var(--accent);font-weight:700;font-size:.92rem;margin:10px 0 0}
+@media (prefers-color-scheme: dark){.toast{color:#c9b8ff}}
+
+/* ---------- compatibility ---------- */
+.compat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;margin-top:22px}
+.compat h2{font-size:1.2rem;margin:0 0 6px}
+.compat p{color:var(--sub);margin:0 0 16px;font-size:.95rem}
+.compat .mycode{font-weight:800;color:var(--ink)}
+.compat-form{display:flex;gap:10px;flex-wrap:wrap}
+.compat-form input{
+  flex:1 1 160px;min-height:52px;border:2px solid var(--line);border-radius:14px;
+  padding:10px 16px;font-size:1.1rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--bg);color:var(--ink);font-family:inherit;
+}
+.compat-form button{flex:0 0 auto;border:0;border-radius:14px;padding:0 26px;min-height:52px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1rem}
+.compat-result{margin-top:18px}
+.compat-result .pair{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.compat-result .who{background:var(--chip);border-radius:14px;padding:12px 16px;min-width:128px}
+.compat-result .who .c{font-weight:800;letter-spacing:.16em;font-size:.85rem;color:var(--accent)}
+@media (prefers-color-scheme: dark){.compat-result .who .c{color:#c9b8ff}}
+.compat-result .who .n{font-weight:800}
+.compat-result .pct{font-size:2rem;font-weight:900;color:var(--accent)}
+@media (prefers-color-scheme: dark){.compat-result .pct{color:#c9b8ff}}
+.compat-result .pct small{display:block;font-size:.72rem;color:var(--sub);letter-spacing:.12em}
+.compat-result .comment{margin-top:14px;color:var(--sub);font-size:.97rem}
+.compat-error{color:#d33;font-weight:700;font-size:.92rem;margin-top:12px}
+
+/* ---------- PR ---------- */
+.pr{margin-top:34px}
+.pr h2{font-size:.95rem;color:var(--sub);margin:0 0 12px;font-weight:700}
+.pr h2 .pr-badge{background:var(--sub);color:var(--paper);font-size:.7rem;font-weight:800;
+  border-radius:5px;padding:2px 7px;letter-spacing:.1em;margin-right:8px;vertical-align:2px}
+.pr-grid{display:grid;gap:10px}
+@media (min-width:560px){.pr-grid{grid-template-columns:repeat(3,1fr)}}
+.pr-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pr-item .kind{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+@media (prefers-color-scheme: dark){.pr-item .kind{color:#c9b8ff}}
+.pr-item h3{font-size:.95rem;margin:4px 0 4px;line-height:1.45}
+.pr-item p{margin:0;font-size:.85rem;color:var(--sub)}
+footer{margin-top:40px;color:var(--sub);font-size:.8rem;text-align:center;line-height:1.8}
+@media (prefers-reduced-motion: reduce){
+  .bar i,.start-btn,.act{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===== スタート ===== -->
+  <section id="screen-start">
+    <div class="hero">
+      <div>
+        <p class="site-label">生成AI診断</p>
+        <h1>生成AIにも、<br><span class="hl">合う・合わない</span>がある。</h1>
+        <p class="lead">文章が得意なAI、調べものが得意なAI、絵やコードを作るのが得意なAI。普段の使い方や困りごとから、あなたにピッタリの相棒を探してみましょう。</p>
+        <p class="meta"><b>全9問</b>　・　1分ほど　・　結果は8タイプ</p>
+        <button class="start-btn" id="btn-start" type="button">診断を始める</button>
+        <p class="note">あまり考え込まず、いつもの自分に近いものを選んでください。結果は終わるまでお楽しみ。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 240" role="img" aria-label="">
+          <rect x="34" y="42" width="168" height="72" rx="18" fill="var(--chip)"/>
+          <path d="M70 114l-6 26 34-26z" fill="var(--chip)"/>
+          <rect x="56" y="64" width="104" height="10" rx="5" fill="var(--accent)" opacity=".8"/>
+          <rect x="56" y="86" width="72" height="10" rx="5" fill="var(--sub)" opacity=".45"/>
+          <rect x="128" y="132" width="158" height="66" rx="18" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M248 198l8 24-36-24z" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="150" y="152" width="96" height="10" rx="5" fill="var(--mint)" opacity=".85"/>
+          <rect x="150" y="172" width="60" height="10" rx="5" fill="var(--sub)" opacity=".45"/>
+          <path d="M252 34l5.5 15.5L273 55l-15.5 5.5L252 76l-5.5-15.5L231 55l15.5-5.5z" fill="var(--accent)"/>
+          <path d="M44 168l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="var(--mint)" opacity=".85"/>
+          <circle cx="292" cy="104" r="5" fill="var(--accent)" opacity=".6"/>
+          <circle cx="28" cy="96" r="4" fill="var(--mint)" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="about">
+      <h2>この診断でわかること</h2>
+      <dl>
+        <div class="row">
+          <dt>あなたに合うAI</dt>
+          <dd>任せたい作業や、AIに求める性格から、相性のいい生成AIをタイプごとに紹介します。</dd>
+        </div>
+        <div class="row">
+          <dt>まず試す使い方</dt>
+          <dd>そのまま使えるプロンプトの例つきで、最初の一歩がわかるようにしました。</dd>
+        </div>
+        <div class="row">
+          <dt>友達との使い分け</dt>
+          <dd>結果コードを交換すると、2人でAIを使い分けたときの相性がわかります。得意分野が違うペアほど、組み合わせの幅が広がります。</dd>
+        </div>
+      </dl>
+      <p class="about-note">結果は、今の使い方に合わせた目安です。各サービスの機能や料金は変わることがあるので、使い始める前に公式サイトも確認してみてください。</p>
+    </div>
+  </section>
+
+  <!-- ===== 質問 ===== -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="progress-wrap">
+      <div class="progress-head"><span><b id="q-num">Q1</b> / 9問</span><span id="q-left">あと8問</span></div>
+      <div class="bar"><i id="q-bar"></i></div>
+    </div>
+    <div class="q-card">
+      <h2 id="q-text"></h2>
+      <div class="choices" id="q-choices"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="back-btn" id="btn-back" type="button">← 前の質問に戻る</button>
+    </div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="result-head"><p>あなたにピッタリな生成AIは…</p></div>
+
+    <div class="card" id="result-card">
+      <span class="code" id="r-code"></span>
+      <h2 id="r-ai"></h2>
+      <p class="type-name" id="r-name"></p>
+      <p class="catch" id="r-catch"></p>
+      <h3>こんな使い方、してない？</h3>
+      <ul id="r-aruaru"></ul>
+      <p class="foot">生成AI診断</p>
+    </div>
+
+    <div class="detail">
+      <span class="tag">なぜ合うのか</span>
+      <p id="r-why"></p>
+      <span class="tag">まず試す使い方</span>
+      <p id="r-try"></p>
+      <span class="tag">プロンプト例</span>
+      <p class="prompt" id="r-prompt"></p>
+      <span class="tag">気をつけたい点</span>
+      <p id="r-caution"></p>
+      <span class="tag">次に相性がいいAI</span>
+      <p id="r-second"></p>
+    </div>
+
+    <div class="actions">
+      <a class="act x" id="share-x" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="act line" id="share-line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <button class="act" id="btn-copy" type="button">シェア文をコピー</button>
+      <button class="act" id="btn-save" type="button">結果画像を保存</button>
+      <button class="act primary" id="btn-retry" type="button" style="grid-column:1/-1">もう一度診断する</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+
+    <div class="compat">
+      <h2>友達と相性比較</h2>
+      <p>あなたのコードは <span class="mycode" id="my-code"></span>。友達の結果コード（3文字）を入れると、2人でAIを使い分けたときの相性がわかります。自分のコードを友達に送れば、向こうからも相性を見られます。</p>
+      <form class="compat-form" id="compat-form">
+        <input id="friend-code" type="text" maxlength="3" placeholder="例：GPT" autocomplete="off"
+               autocapitalize="characters" aria-label="友達の結果コード">
+        <button type="submit">相性を見る</button>
+      </form>
+      <div class="compat-result hidden" id="compat-result"></div>
+      <p class="compat-error hidden" id="compat-error"></p>
+    </div>
+
+    <div class="pr">
+      <h2><span class="pr-badge">PR</span><span id="pr-title">このタイプと相性のいい道具</span></h2>
+      <div class="pr-grid" id="pr-grid"></div>
+    </div>
+
+    <footer>生成AI診断 ― 結果はAI選びの目安です。各サービスの機能・料金は公式サイトでご確認ください。</footer>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+/* ============ タイプ定義（8タイプ） ============ */
+var TYPES = {
+  GPT: {
+    ai: "ChatGPT", aiShort: "ChatGPT", name: "万能の壁打ち相手タイプ", color: ["#0e8a6d", "#0b6e8f"],
+    catch: "アイデア出しから相談まで、何でも話せる相棒。",
+    aruaru: [
+      "思いついたことを、まずAIに投げて整理している",
+      "「他に案ある？」と聞いて、選択肢を増やすのが好き",
+      "調べものも文章も、とりあえず一か所で済ませたい"
+    ],
+    why: "幅広い作業を一つの窓口でこなしたいあなたには、会話のキャッチボールが得意なChatGPTが合っています。ざっくりした相談から具体的な文章づくりまで、同じスレッドで流れを保ったまま進められるのが強みです。",
+    tryUse: "まずは「壁打ち相手」として、考えがまとまっていない段階から投げてみてください。条件や好みを伝えながら案を絞っていくと、会話の中で答えが育っていきます。",
+    prompt: "週末に友達と集まる企画を考えています。予算は一人3,000円ほど、雨でも楽しめる案を5つ出して、それぞれの良さも教えてください。",
+    caution: "何でも答えてくれる分、事実確認が必要な情報は鵜呑みにしないこと。大事な数字や日付は、公式情報で裏取りする習慣をつけると安心です。",
+    pr: [
+      {kind:"書籍", title:"プロンプトの書き方入門書", desc:"聞き方のコツがわかると、壁打ちの質が一段上がります。"},
+      {kind:"ガジェット", title:"音声入力対応マイク・イヤホン", desc:"声で話しかけると、相談のハードルがぐっと下がります。"},
+      {kind:"アプリ", title:"メモ・タスク管理アプリ", desc:"AIとの会話で出た案を、すぐ行動に移せる形で残せます。"}
+    ]
+  },
+  CLD: {
+    ai: "Claude", aiShort: "Claude", name: "丁寧な文章職人タイプ", color: ["#c2571b", "#a83a5e"],
+    catch: "言葉選びにこだわる、文章磨きの相棒。",
+    aruaru: [
+      "AIの文章の「なんか違う」ニュアンスに敏感",
+      "長い資料や文章を、じっくり読み解いてほしい",
+      "落ち着いたトーンで相談に乗ってくれる相手が好き"
+    ],
+    why: "文章の自然さや読みやすさを大事にするあなたには、丁寧な言葉選びが得意なClaudeが合っています。長めの文章の推敲や、複雑な内容を整理して説明する場面で力を発揮します。",
+    tryUse: "書きかけの文章を渡して、トーンを指定して直してもらうのがおすすめです。「やわらかく」「簡潔に」など、目指す雰囲気を伝えるほど仕上がりが近づきます。",
+    prompt: "次の文章を、丁寧だけど堅すぎないトーンに直してください。直した理由も簡単に教えてください。（ここに文章を貼る）",
+    caution: "丁寧さゆえに、答えが長くなりがちです。短くしてほしいときは「3行で」「箇条書きで」と長さや形式も一緒に指定しましょう。",
+    pr: [
+      {kind:"書籍", title:"文章術・推敲の本", desc:"自分の文章眼が育つと、AIへの指示も的確になります。"},
+      {kind:"アプリ", title:"長文を扱えるメモ・執筆アプリ", desc:"下書きとAIの提案を並べて比べられる環境が便利です。"},
+      {kind:"講座", title:"ライティング講座", desc:"構成や表現の引き出しが増え、文章の幅が広がります。"}
+    ]
+  },
+  GEM: {
+    ai: "Gemini", aiShort: "Gemini", name: "日常に溶け込む相棒タイプ", color: ["#2f5cff", "#7a3df0"],
+    catch: "Googleのサービスと一緒に、日常を手伝う存在。",
+    aruaru: [
+      "GmailやGoogleドライブを毎日開いている",
+      "写真や動画を見せて質問できたら便利だと思う",
+      "予定やメールの整理を、誰かに任せたい"
+    ],
+    why: "Googleのサービスを日常的に使うあなたには、Geminiが自然に溶け込みます。メールやドキュメントとの連携に加えて、画像を見せながらの質問など、日常のあれこれを横断して手伝ってもらえます。",
+    tryUse: "まずは普段の調べものや文章の下書きから。使っているGoogleのサービスと組み合わせると、「探す・まとめる・書く」の流れが短くなります。",
+    prompt: "この写真に写っているものを説明して、SNSに投稿するときのキャプション案を3つ考えてください。",
+    caution: "連携機能はプランや設定によって使える範囲が変わります。仕事の情報を扱うときは、所属先のルールも確認しておきましょう。",
+    pr: [
+      {kind:"ガジェット", title:"スマホ用スタンド・充電まわり", desc:"日常の相棒として使うなら、すぐ手が届く環境づくりから。"},
+      {kind:"アプリ", title:"カレンダー・タスク管理アプリ", desc:"予定とAIの提案をつなげると、段取りが楽になります。"},
+      {kind:"書籍", title:"Googleサービス活用本", desc:"連携の幅を知ると、使いどころが一気に増えます。"}
+    ]
+  },
+  PPL: {
+    ai: "Perplexity", aiShort: "Perplexity", name: "出典まで確かめる調べものタイプ", color: ["#0b7ea4", "#175cd3"],
+    catch: "「その情報、どこから？」を大事にする人。",
+    aruaru: [
+      "AIの答えを見ると、まず根拠が気になる",
+      "検索結果を何ページも開いて比べるのが面倒",
+      "最新情報を、出典つきで知りたい"
+    ],
+    why: "答えの根拠まで確かめたいあなたには、出典を示しながら答えるPerplexityが合っています。Webの情報を集めて要約してくれるので、調べものの初動が速くなります。",
+    tryUse: "気になるテーマを質問して、出典リンクをたどって確認する流れがおすすめです。追加で深掘り質問を重ねると、調査が一本の線につながります。",
+    prompt: "生成AIの活用事例について、最近の動向を出典つきでまとめてください。業界ごとに分けて教えてください。",
+    caution: "出典があるからといって、要約が常に正確とは限りません。重要な判断の前には、元の記事や公式発表にも目を通しましょう。",
+    pr: [
+      {kind:"アプリ", title:"あとで読む・ブックマーク管理アプリ", desc:"出典を集めて整理する習慣と相性が良い道具です。"},
+      {kind:"書籍", title:"情報リテラシー・ファクトチェックの本", desc:"情報の見極め方が身につくと、調べものがもっと速くなります。"},
+      {kind:"ガジェット", title:"大画面モニター", desc:"出典と要約を並べて見比べる作業が快適になります。"}
+    ]
+  },
+  COP: {
+    ai: "Microsoft Copilot", aiShort: "Copilot", name: "仕事文書を片づける実務タイプ", color: ["#175cd3", "#0b4a8f"],
+    catch: "Word・Excel・会議の相棒は、仕事場の中にいる。",
+    aruaru: [
+      "資料づくりと会議の議事録に時間を取られている",
+      "Excelの関数や表の整え方で手が止まる",
+      "仕事のファイルの中で、そのままAIに手伝ってほしい"
+    ],
+    why: "Microsoft 365で仕事を回しているあなたには、WordやExcel、Teamsの中で使えるCopilotが合っています。文書の下書きや表の分析、会議の要約など、普段の作業の流れの中で手伝ってもらえます。",
+    tryUse: "まずは会議の要約や、文書のたたき台づくりから。ゼロから書く時間を減らして、確認と仕上げに集中できるようになります。",
+    prompt: "この会議の内容を、決定事項と宿題（担当者・期限つき）に分けて要約してください。",
+    caution: "使える機能は契約プランや組織の設定によって異なります。社内情報を扱う前に、所属先の利用ルールを確認しましょう。",
+    pr: [
+      {kind:"書籍", title:"Excel・PowerPoint活用本", desc:"AIと組み合わせると、資料づくりの速度が変わります。"},
+      {kind:"ガジェット", title:"会議用マイク・ヘッドセット", desc:"音声がきれいだと、文字起こしや要約の精度も上がります。"},
+      {kind:"講座", title:"業務効率化・Office講座", desc:"定型作業の型ができると、AIへの任せ方も上手くなります。"}
+    ]
+  },
+  NLM: {
+    ai: "NotebookLM", aiShort: "NotebookLM", name: "資料を読み込む学習タイプ", color: ["#0e9f6e", "#0b7ea4"],
+    catch: "手元の資料だけを根拠に、静かに答えてほしい人。",
+    aruaru: [
+      "PDFや資料が溜まって、読む時間が足りない",
+      "AIの答えが、資料のどこに基づくか知りたい",
+      "試験勉強や調査で、範囲を絞って学びたい"
+    ],
+    why: "手元の資料を根拠に答えてほしいあなたには、自分で入れた資料をもとに答えるNotebookLMが合っています。範囲が絞られている分、答えの出どころを確かめながら学べます。",
+    tryUse: "まずは気になる資料を数点入れて、要約や質問から始めてみてください。資料同士の共通点や違いを聞くのも得意な使い方です。",
+    prompt: "この資料の要点を5つにまとめ、初心者がつまずきそうな用語を説明してください。",
+    caution: "入れた資料の範囲で答えるため、資料にないことはわかりません。最新情報が必要なときは、調べもの用のAIと使い分けましょう。",
+    pr: [
+      {kind:"ガジェット", title:"電子ペーパー・タブレット", desc:"資料を読む・書き込む環境があると学習が進みます。"},
+      {kind:"アプリ", title:"PDF管理・スキャンアプリ", desc:"紙の資料も取り込めるようになると、活用の幅が広がります。"},
+      {kind:"書籍", title:"読解・要約の技術の本", desc:"要約の良し悪しがわかると、AIの答えも活かしやすくなります。"}
+    ]
+  },
+  IMG: {
+    ai: "画像生成AI（Midjourneyなど）", aiShort: "画像生成AI", name: "絵で伝えるクリエイティブタイプ", color: ["#dd2590", "#7a3df0"],
+    catch: "頭の中のイメージを、そのまま絵にしたい人。",
+    aruaru: [
+      "文章より、まずビジュアルで伝えたい",
+      "SNSや資料に使う画像選びでいつも悩む",
+      "頭の中の世界観を、形にして見てみたい"
+    ],
+    why: "イメージを絵で表現したいあなたには、画像生成AIが合っています。言葉で雰囲気を伝えるだけで、イラストや写真風の画像を何パターンも試せるのが魅力です。",
+    tryUse: "まずは「何を・どんな雰囲気で・どんな画風で」の3点を入れて生成してみてください。気に入った方向を言葉で微調整していくのが上達のコツです。",
+    prompt: "夕方の海辺を歩く猫、水彩画風、やわらかい光、映画のワンシーンのような構図",
+    caution: "生成した画像を公開・商用利用するときは、サービスの規約と、実在の人物や作品に似すぎていないかを確認しましょう。",
+    pr: [
+      {kind:"書籍", title:"構図・色彩のデザイン入門書", desc:"絵の見方がわかると、指示の言葉も具体的になります。"},
+      {kind:"ガジェット", title:"ペンタブレット・スタイラスペン", desc:"生成した絵に手を入れて、自分の作品に仕上げられます。"},
+      {kind:"アプリ", title:"画像編集アプリ", desc:"色味や切り抜きの仕上げで、完成度が一段上がります。"}
+    ]
+  },
+  COD: {
+    ai: "コード生成AI（Cursorなど）", aiShort: "コード生成AI", name: "作って直す開発パートナータイプ", color: ["#344054", "#6c3ce9"],
+    catch: "実装もバグ修正も、隣で一緒に進めたい人。",
+    aruaru: [
+      "作りたいものはあるのに、実装で手が止まる",
+      "エラーメッセージとにらめっこする時間が長い",
+      "コードの意味を、誰かに説明してほしい"
+    ],
+    why: "ものづくりの手を動かしたいあなたには、エディタの中で一緒にコードを書けるコード生成AIが合っています。実装の下書きからバグの原因探しまで、開発の流れの中で相談できます。",
+    tryUse: "まずは小さな機能の実装や、既存コードの説明から任せてみてください。やりたいことを具体的に伝えるほど、提案の精度が上がります。",
+    prompt: "この関数の処理を初心者にもわかるように説明して、改善できる点があれば理由つきで提案してください。",
+    caution: "生成されたコードは、そのまま本番に入れずに動作確認とレビューを。秘密情報や認証まわりは、特に慎重に扱いましょう。",
+    pr: [
+      {kind:"書籍", title:"プログラミング入門・設計の本", desc:"基礎があると、AIの提案の良し悪しを判断できます。"},
+      {kind:"ガジェット", title:"打ちやすいキーボード", desc:"毎日触る道具こそ、開発の快適さに直結します。"},
+      {kind:"講座", title:"Web開発・アプリ開発講座", desc:"作るものの幅が広がると、AIとの分業も楽しくなります。"}
+    ]
+  }
+};
+
+/* ============ 質問（9問） ============ */
+/* 各選択肢: [文, メインタイプ, サブタイプ] メイン2点・サブ1点 */
+var QUESTIONS = [
+  { q: "AIにまず任せたいのは？", choices: [
+    ["アイデア出しや相談の壁打ち", "GPT", "CLD"],
+    ["調べものや情報収集", "PPL", "GEM"],
+    ["文章を書く・直す", "CLD", "GPT"],
+    ["イラストや画像づくり", "IMG", "GEM"]
+  ]},
+  { q: "普段多い作業は？", choices: [
+    ["Word・Excel・PowerPointでの資料づくり", "COP", "GPT"],
+    ["PDFや長い資料を読む", "NLM", "CLD"],
+    ["プログラミングやWeb制作", "COD", "GPT"],
+    ["Gmailや予定など日常の整理", "GEM", "COP"]
+  ]},
+  { q: "AIの答えで一番大事なのは？", choices: [
+    ["出典や根拠が確かめられること", "PPL", "NLM"],
+    ["自然で読みやすい日本語", "CLD", "GPT"],
+    ["速く、たくさんの案が出てくること", "GPT", "GEM"],
+    ["そのまま仕事に使える完成度", "COP", "CLD"]
+  ]},
+  { q: "作ってみたいものは？", choices: [
+    ["イラスト・写真風の画像やデザイン", "IMG", "GEM"],
+    ["小説・エッセイ・ブログの文章", "CLD", "GPT"],
+    ["アプリやWebサイト", "COD", "IMG"],
+    ["写真・動画を使ったコンテンツ", "GEM", "IMG"]
+  ]},
+  { q: "新しいことを学ぶなら？", choices: [
+    ["資料を読み込ませて質問しながら", "NLM", "PPL"],
+    ["Webで検索して深掘りしながら", "PPL", "GEM"],
+    ["会話しながら段階的に教えてもらう", "GPT", "CLD"],
+    ["実際にコードを書いて動かしながら", "COD", "GPT"]
+  ]},
+  { q: "普段よく使う環境は？", choices: [
+    ["Gmail・GoogleドライブなどGoogle系", "GEM", "NLM"],
+    ["Microsoft 365（Word・Excel・Teams）", "COP", "GPT"],
+    ["エディタやGitHubなど開発まわり", "COD", "CLD"],
+    ["SNSや画像投稿アプリ", "IMG", "GEM"]
+  ]},
+  { q: "AIの性格として惹かれるのは？", choices: [
+    ["親しみやすく、何でも話せる", "GPT", "GEM"],
+    ["落ち着いていて、言葉選びが丁寧", "CLD", "NLM"],
+    ["根拠を示して、率直に答えてくれる", "PPL", "CLD"],
+    ["手元の資料に忠実で、余計なことを言わない", "NLM", "PPL"]
+  ]},
+  { q: "今いちばん困っているのは？", choices: [
+    ["会議や資料作成に時間がかかる", "COP", "NLM"],
+    ["読まなければいけない資料が多すぎる", "NLM", "CLD"],
+    ["デザインや絵のセンスに自信がない", "IMG", "COP"],
+    ["実装やバグ修正で手が止まる", "COD", "GPT"]
+  ]},
+  { q: "理想のAIとの付き合い方は？", choices: [
+    ["毎日なんでも相談できる相棒", "GPT", "COP"],
+    ["じっくり文章を磨く編集者", "CLD", "PPL"],
+    ["日常のあれこれを先回りして手伝う秘書", "GEM", "GPT"],
+    ["頭の中のイメージを形にする職人", "IMG", "COD"]
+  ]}
+];
+
+/* ============ 相性 ============ */
+/* グループ: 会話系 / 調べもの系 / 制作・実務系 の組み合わせで判定 */
+var GROUPS = { GPT:"talk", CLD:"talk", GEM:"talk", PPL:"research", NLM:"research", COP:"make", IMG:"make", COD:"make" };
+var PAIR_COMMENTS = {
+  "talk-talk": "会話の相棒同士。相談や文章づくりの好みが近く、AIの使い方の話で盛り上がる組み合わせ。たまに調べもの用のAIも混ぜると、答えの裏取りまで完璧です。",
+  "research-research": "根拠を大事にする2人。情報の集め方や確かめ方で気が合う組み合わせ。集めた情報を文章や絵に変える相棒がいると、成果物まで一気に進みます。",
+  "make-make": "手を動かすのが好きな2人。資料・絵・コードと、作るものは違っても「形にする」熱量は同じ。お互いの成果物を見せ合うと刺激になります。",
+  "research-talk": "調べる人と、話してまとめる人の黄金コンビ。出典つきで集めた情報を、会話の中で文章や企画に変えていく流れが自然に生まれます。",
+  "make-talk": "作る人と、相談に乗る人の組み合わせ。アイデアを壁打ちで固めてから制作に入ると、迷いが減って完成までが速くなります。",
+  "make-research": "制作と調査のコンビ。作る前に根拠や事例を集める分担ができると、説得力のある成果物になります。役割分担がはっきりした相性の良さです。"
+};
+function compatScore(a, b){
+  if (a === b) return { pct: 88, comment: "まったく同じタイプ！AIの使い方の悩みも喜びも分かり合える、共感度MAXの組み合わせ。おすすめのプロンプトを交換すると、2人とも一気に上達します。" };
+  var ga = GROUPS[a], gb = GROUPS[b];
+  var key = [ga, gb].sort().join("-");
+  var base = { "research-talk": 92, "make-talk": 86, "make-research": 84, "talk-talk": 78, "research-research": 80, "make-make": 82 }[key];
+  /* ペアごとに少しだけ個性を出す（決定的） */
+  var h = 0, s = [a, b].sort().join("");
+  for (var i = 0; i < s.length; i++) h += s.charCodeAt(i) * (i + 3);
+  var pct = Math.max(70, Math.min(97, base + (h % 7) - 3));
+  return { pct: pct, comment: PAIR_COMMENTS[key] };
+}
+
+/* ============ 状態 ============ */
+var answers = []; /* 選択肢index */
+var current = 0;
+var myCode = null;
+var secondCode = null;
+
+var $ = function(id){ return document.getElementById(id); };
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({top:0});
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("q-num").textContent = "Q" + (current + 1);
+  $("q-left").textContent = current === QUESTIONS.length - 1 ? "最後の質問" : "あと" + (QUESTIONS.length - current - 1) + "問";
+  $("q-bar").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("q-text").textContent = q.q;
+  $("btn-back").disabled = current === 0;
+  var box = $("q-choices");
+  box.innerHTML = "";
+  var marks = ["A","B","C","D"];
+  q.choices.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice" + (answers[current] === i ? " picked" : "");
+    b.innerHTML = '<span class="mark">' + marks[i] + '</span><span></span>';
+    b.querySelector("span:last-child").textContent = c[0];
+    b.addEventListener("click", function(){
+      answers[current] = i;
+      b.classList.add("picked");
+      setTimeout(function(){
+        if (current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+        else finish();
+      }, 180);
+    });
+    box.appendChild(b);
+  });
+}
+
+function finish(){
+  var score = {};
+  Object.keys(TYPES).forEach(function(k){ score[k] = 0; });
+  QUESTIONS.forEach(function(q, qi){
+    var c = q.choices[answers[qi]];
+    score[c[1]] += 2;
+    score[c[2]] += 1;
+  });
+  /* 同点は質問順で先にメイン選択されたタイプを優先 */
+  var order = [];
+  QUESTIONS.forEach(function(q, qi){
+    var main = q.choices[answers[qi]][1];
+    if (order.indexOf(main) === -1) order.push(main);
+  });
+  Object.keys(TYPES).forEach(function(k){ if (order.indexOf(k) === -1) order.push(k); });
+  var ranked = order.slice().sort(function(a, b){ return score[b] - score[a]; });
+  myCode = ranked[0];
+  secondCode = ranked[1];
+  renderResult(myCode);
+  show("screen-result");
+}
+
+function shareText(){
+  var t = TYPES[myCode];
+  return "私にピッタリな生成AIは【" + myCode + "：" + t.aiShort + "】でした！\n" +
+         t.catch + "\n" +
+         "生成AI診断をやってみました。あなたのコードも教えて、相性を見てみよう。\n" +
+         "#生成AI診断";
+}
+
+function renderResult(code){
+  var t = TYPES[code];
+  var card = $("result-card");
+  card.style.background = "linear-gradient(135deg," + t.color[0] + "," + t.color[1] + ")";
+  $("r-code").textContent = code;
+  $("r-ai").textContent = t.ai;
+  $("r-name").textContent = t.name;
+  $("r-catch").textContent = t.catch;
+  var ul = $("r-aruaru");
+  ul.innerHTML = "";
+  t.aruaru.forEach(function(a){
+    var li = document.createElement("li");
+    li.textContent = a;
+    ul.appendChild(li);
+  });
+  $("r-why").textContent = t.why;
+  $("r-try").textContent = t.tryUse;
+  $("r-prompt").textContent = t.prompt;
+  $("r-caution").textContent = t.caution;
+  var s = TYPES[secondCode];
+  $("r-second").textContent = s.ai + "（" + secondCode + "）― " + s.catch + " 本命と使い分けると、できることの幅が広がります。";
+  $("my-code").textContent = code;
+  $("toast").textContent = "";
+  $("compat-result").classList.add("hidden");
+  $("compat-error").classList.add("hidden");
+  $("friend-code").value = "";
+
+  var text = encodeURIComponent(shareText());
+  $("share-x").href = "https://twitter.com/intent/tweet?text=" + text;
+  $("share-line").href = "https://line.me/R/msg/text/?" + text;
+
+  $("pr-title").textContent = t.name + "と相性のいい道具";
+  var grid = $("pr-grid");
+  grid.innerHTML = "";
+  t.pr.forEach(function(p){
+    var d = document.createElement("div");
+    d.className = "pr-item";
+    d.innerHTML = '<div class="kind"></div><h3></h3><p></p>';
+    d.querySelector(".kind").textContent = p.kind;
+    d.querySelector("h3").textContent = p.title;
+    d.querySelector("p").textContent = p.desc;
+    grid.appendChild(d);
+  });
+}
+
+/* ============ 結果画像（Canvas） ============ */
+function wrapText(ctx, text, maxWidth){
+  var lines = [], line = "";
+  for (var i = 0; i < text.length; i++){
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = text[i]; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function saveImage(){
+  var t = TYPES[myCode];
+  var W = 1080, H = 1350;
+  var cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, t.color[0]); g.addColorStop(1, t.color[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var rg = ctx.createRadialGradient(W * .92, -80, 60, W * .92, -80, 640);
+  rg.addColorStop(0, "rgba(255,255,255,.35)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+  var font = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+  var x = 84, y = 120;
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.font = "700 40px " + font;
+  ctx.fillText("生成AI診断", x, y); y += 96;
+
+  /* コードバッジ */
+  ctx.font = "800 52px " + font;
+  var codeW = ctx.measureText(myCode).width + 84;
+  ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 3;
+  ctx.fillStyle = "rgba(255,255,255,.2)";
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y - 58, codeW, 84, 42); else ctx.rect(x, y - 58, codeW, 84);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff";
+  ctx.fillText(myCode, x + 42, y); y += 120;
+
+  ctx.font = "800 88px " + font;
+  wrapText(ctx, t.ai, W - x * 2).forEach(function(l){ ctx.fillText(l, x, y); y += 108; });
+  ctx.font = "700 48px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.96)";
+  wrapText(ctx, t.name, W - x * 2).forEach(function(l){ ctx.fillText(l, x, y); y += 66; });
+  y += 4;
+  ctx.font = "500 44px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.95)";
+  wrapText(ctx, t.catch, W - x * 2).forEach(function(l){ ctx.fillText(l, x, y); y += 62; });
+  y += 40;
+
+  ctx.font = "700 36px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.9)";
+  ctx.fillText("こんな使い方、してない？", x, y); y += 34;
+
+  t.aruaru.forEach(function(a){
+    ctx.font = "500 42px " + font;
+    var lines = wrapText(ctx, a, W - x * 2 - 64);
+    var boxH = lines.length * 58 + 44;
+    ctx.fillStyle = "rgba(255,255,255,.16)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, W - x * 2, boxH, 26); else ctx.rect(x, y, W - x * 2, boxH);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    var ty = y + 62;
+    lines.forEach(function(l){ ctx.fillText(l, x + 32, ty); ty += 58; });
+    y += boxH + 24;
+  });
+
+  ctx.font = "500 34px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.fillText("生成AI診断", x, H - 72);
+
+  var a = document.createElement("a");
+  a.download = "seisei-ai-" + myCode + ".png";
+  a.href = cv.toDataURL("image/png");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("結果画像を保存しました");
+}
+
+function toast(msg){
+  $("toast").textContent = msg;
+  setTimeout(function(){ if ($("toast").textContent === msg) $("toast").textContent = ""; }, 3200);
+}
+
+/* ============ イベント ============ */
+$("btn-start").addEventListener("click", function(){
+  answers = []; current = 0;
+  show("screen-quiz");
+  renderQuestion();
+});
+$("btn-back").addEventListener("click", function(){
+  if (current > 0){ current--; renderQuestion(); }
+});
+$("btn-retry").addEventListener("click", function(){
+  answers = []; current = 0; myCode = null; secondCode = null;
+  show("screen-start");
+});
+$("btn-copy").addEventListener("click", function(){
+  var text = shareText();
+  function done(){ toast("シェア文をコピーしました"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { toast("コピーできませんでした。長押しで選択してください"); }
+    ta.remove();
+  }
+});
+$("btn-save").addEventListener("click", saveImage);
+
+$("compat-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var code = $("friend-code").value.trim().toUpperCase();
+  var err = $("compat-error"), box = $("compat-result");
+  if (!TYPES[code]){
+    box.classList.add("hidden");
+    err.textContent = "そのコードは見つかりませんでした。友達の結果カードにある3文字のコードを入れてください。";
+    err.classList.remove("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  var r = compatScore(myCode, code);
+  box.innerHTML =
+    '<div class="pair">' +
+      '<div class="who"><div class="c"></div><div class="n"></div></div>' +
+      '<div class="pct"><small>相性</small><span></span></div>' +
+      '<div class="who"><div class="c"></div><div class="n"></div></div>' +
+    '</div><p class="comment"></p>';
+  var whos = box.querySelectorAll(".who");
+  whos[0].querySelector(".c").textContent = myCode;
+  whos[0].querySelector(".n").textContent = TYPES[myCode].aiShort;
+  whos[1].querySelector(".c").textContent = code;
+  whos[1].querySelector(".n").textContent = TYPES[code].aiShort;
+  box.querySelector(".pct span").textContent = r.pct + "%";
+  box.querySelector(".comment").textContent = r.comment;
+  box.classList.remove("hidden");
+});
+</script>
+</body>
+</html>
