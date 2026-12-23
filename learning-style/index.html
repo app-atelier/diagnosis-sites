@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>学習スタイル診断｜あなたに合う勉強の仕方は？</title>
+<meta name="description" content="全9問。普段の勉強の仕方から、あなたに合う覚え方やつまずきやすい場面を8タイプで紹介します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --ink:#20263a; --sub:#626a82; --line:#e2e6ef;
+  --accent:#3556c9; --accent-ink:#ffffff; --amber:#e9a23b;
+  --chip:#eef1fb; --shadow:0 10px 30px rgba(32,38,58,.08);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12141d; --paper:#1b1f2e; --ink:#eef0fa; --sub:#a7aec9; --line:#2c3350;
+    --accent:#8aa6ff; --accent-ink:#12141d; --amber:#e9a23b;
+    --chip:#232a47; --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;
+  background:var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  line-height:1.65;
+}
+main{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ---------- start ---------- */
+.hero{display:grid;gap:28px;padding:34px 2px 10px}
+@media (min-width:640px){.hero{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:48px}}
+.hero .site-label{color:var(--sub);font-size:.88rem;font-weight:700;letter-spacing:.08em;margin:0}
+.hero h1{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;
+  font-size:clamp(1.9rem,6.4vw,2.7rem);line-height:1.45;margin:14px 0 16px;letter-spacing:.02em}
+.hero h1 .hl{box-shadow:inset 0 -.42em 0 rgba(233,162,59,.35);padding:0 .05em}
+.hero p.lead{color:var(--sub);margin:0 0 24px;font-size:1rem;line-height:1.9}
+.hero .meta{color:var(--sub);font-size:.9rem;margin:0 0 18px}
+.hero .meta b{color:var(--ink);font-weight:700}
+.start-btn{
+  display:inline-block;min-width:min(320px,100%);border:0;border-radius:999px;padding:16px 34px;
+  background:var(--accent);color:var(--accent-ink);font-size:1.05rem;font-weight:700;
+  transition:opacity .15s ease, transform .15s ease;
+}
+.start-btn:hover{opacity:.92}
+.start-btn:active{transform:scale(.985)}
+.note{color:var(--sub);font-size:.86rem;margin-top:14px;line-height:1.8}
+.hero-art{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px}
+.hero-art svg{display:block;width:100%;height:auto}
+.about{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
+.about h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:1.25rem;margin:0 0 6px}
+.about dl{margin:0}
+.about .row{display:grid;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
+@media (min-width:560px){.about .row{grid-template-columns:180px 1fr;gap:20px}}
+.about dt{font-weight:700}
+.about dd{margin:0;color:var(--sub);font-size:.95rem;line-height:1.85}
+.about-note{color:var(--sub);font-size:.9rem;line-height:1.9;margin:20px 0 0}
+
+/* ---------- quiz ---------- */
+.progress-wrap{margin:10px 0 22px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--sub);margin-bottom:8px}
+.progress-head b{color:var(--ink);font-size:1.05rem}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s ease}
+.q-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.q-card h2{font-size:1.3rem;line-height:1.5;margin:0 0 20px}
+.choices{display:grid;gap:12px}
+.choice{
+  text-align:left;background:var(--bg);color:var(--ink);
+  border:2px solid var(--line);border-radius:14px;padding:15px 16px;font-size:1rem;
+  display:flex;gap:12px;align-items:center;transition:border-color .15s, background .15s;
+}
+.choice .mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--chip);
+  color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:.9rem}
+@media (prefers-color-scheme: dark){.choice .mark{color:#b9c8ff}}
+.choice:hover{border-color:var(--accent)}
+.choice.picked{border-color:var(--accent);background:var(--chip)}
+.quiz-nav{margin-top:18px;display:flex;justify-content:flex-start}
+.back-btn{background:none;border:0;color:var(--sub);font-weight:700;padding:10px 6px}
+.back-btn:disabled{opacity:.35;cursor:default}
+
+/* ---------- result ---------- */
+.result-head{text-align:center;margin:8px 0 18px}
+.result-head p{color:var(--sub);margin:0;font-size:.95rem}
+.card{
+  border-radius:24px;padding:30px 24px 26px;color:#fff;
+  position:relative;overflow:hidden;text-align:left;
+}
+.card::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 88% -10%, rgba(255,255,255,.35), transparent 55%);pointer-events:none}
+.card .code{display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.65);
+  font-weight:800;letter-spacing:.22em;padding:4px 14px 4px 16px;border-radius:999px;font-size:.95rem}
+.card h2{font-size:clamp(1.7rem,6.5vw,2.3rem);margin:14px 0 6px;line-height:1.3}
+.card .catch{margin:0 0 20px;opacity:.94;font-size:1rem}
+.card h3{font-size:.85rem;letter-spacing:.14em;margin:0 0 8px;opacity:.9}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.97rem}
+.card .foot{margin-top:18px;font-size:.8rem;opacity:.85;letter-spacing:.06em}
+.detail{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;margin-top:18px}
+.detail h3{margin:0 0 6px;font-size:1.02rem}
+.detail p{margin:0 0 16px;color:var(--sub);font-size:.97rem}
+.detail p:last-child{margin-bottom:0}
+.detail .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.1em;
+  color:var(--accent);background:var(--chip);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+@media (prefers-color-scheme: dark){.detail .tag{color:#b9c8ff}}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.act{border-radius:14px;padding:15px 10px;font-weight:800;font-size:1rem;border:2px solid var(--line);
+  background:var(--paper);color:var(--ink);text-align:center;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;min-height:54px}
+.act.x{background:#111;color:#fff;border-color:#111}
+.act.line{background:#06c755;color:#fff;border-color:#06c755}
+.act.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.act:active{transform:scale(.985)}
+.toast{min-height:1.6em;text-align:center;color:var(--accent);font-weight:700;font-size:.92rem;margin:10px 0 0}
+@media (prefers-color-scheme: dark){.toast{color:#b9c8ff}}
+
+/* ---------- compatibility ---------- */
+.compat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;margin-top:22px}
+.compat h2{font-size:1.2rem;margin:0 0 6px}
+.compat p{color:var(--sub);margin:0 0 16px;font-size:.95rem}
+.compat .mycode{font-weight:800;color:var(--ink)}
+.compat-form{display:flex;gap:10px;flex-wrap:wrap}
+.compat-form input{
+  flex:1 1 160px;min-height:52px;border:2px solid var(--line);border-radius:14px;
+  padding:10px 16px;font-size:1.1rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--bg);color:var(--ink);font-family:inherit;
+}
+.compat-form button{flex:0 0 auto;border:0;border-radius:14px;padding:0 26px;min-height:52px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1rem}
+.compat-result{margin-top:18px}
+.compat-result .pair{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.compat-result .who{background:var(--chip);border-radius:14px;padding:12px 16px;min-width:128px}
+.compat-result .who .c{font-weight:800;letter-spacing:.16em;font-size:.85rem;color:var(--accent)}
+@media (prefers-color-scheme: dark){.compat-result .who .c{color:#b9c8ff}}
+.compat-result .who .n{font-weight:800}
+.compat-result .pct{font-size:2rem;font-weight:900;color:var(--accent)}
+@media (prefers-color-scheme: dark){.compat-result .pct{color:#b9c8ff}}
+.compat-result .pct small{display:block;font-size:.72rem;color:var(--sub);letter-spacing:.12em}
+.compat-result .comment{margin-top:14px;color:var(--sub);font-size:.97rem}
+.compat-error{color:#d33;font-weight:700;font-size:.92rem;margin-top:12px}
+
+/* ---------- PR ---------- */
+.pr{margin-top:34px}
+.pr h2{font-size:.95rem;color:var(--sub);margin:0 0 12px;font-weight:700}
+.pr h2 .pr-badge{background:var(--sub);color:var(--paper);font-size:.7rem;font-weight:800;
+  border-radius:5px;padding:2px 7px;letter-spacing:.1em;margin-right:8px;vertical-align:2px}
+.pr-grid{display:grid;gap:10px}
+@media (min-width:560px){.pr-grid{grid-template-columns:repeat(3,1fr)}}
+.pr-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pr-item .kind{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+@media (prefers-color-scheme: dark){.pr-item .kind{color:#b9c8ff}}
+.pr-item h3{font-size:.95rem;margin:4px 0 4px;line-height:1.45}
+.pr-item p{margin:0;font-size:.85rem;color:var(--sub)}
+footer{margin-top:40px;color:var(--sub);font-size:.8rem;text-align:center}
+@media (prefers-reduced-motion: reduce){
+  .bar i,.start-btn,.act{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===== スタート ===== -->
+  <section id="screen-start">
+    <div class="hero">
+      <div>
+        <p class="site-label">学習スタイル診断</p>
+        <h1>勉強の仕方にも、<br><span class="hl">合う・合わない</span>がある。</h1>
+        <p class="lead">同じ教材でも、図で見るとすっと入る人、声に出すと覚える人、問題を解くうちにわかってくる人がいます。普段の勉強の様子から、あなたに合った覚え方を探してみましょう。</p>
+        <p class="meta"><b>全9問</b>　・　1分ほど　・　結果は8タイプ</p>
+        <button class="start-btn" id="btn-start" type="button">診断を始める</button>
+        <p class="note">あまり考え込まず、いつもの自分に近いものを選んでください。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 240" role="img" aria-label="">
+          <rect x="52" y="34" width="216" height="172" rx="10" fill="var(--chip)"/>
+          <rect x="52" y="34" width="216" height="172" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>
+          <line x1="160" y1="34" x2="160" y2="206" stroke="var(--line)" stroke-width="2"/>
+          <rect x="74" y="62" width="62" height="9" rx="4.5" fill="var(--accent)" opacity=".75"/>
+          <rect x="74" y="86" width="62" height="7" rx="3.5" fill="var(--sub)" opacity=".45"/>
+          <rect x="74" y="104" width="48" height="7" rx="3.5" fill="var(--sub)" opacity=".45"/>
+          <rect x="74" y="130" width="62" height="16" rx="4" fill="var(--amber)" opacity=".55"/>
+          <rect x="74" y="158" width="54" height="7" rx="3.5" fill="var(--sub)" opacity=".45"/>
+          <circle cx="214" cy="84" r="24" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".7"/>
+          <circle cx="214" cy="84" r="7" fill="var(--amber)"/>
+          <path d="M186 140h56M186 158h40M186 176h50" stroke="var(--sub)" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+          <g transform="rotate(32 252 178)">
+            <rect x="244" y="118" width="16" height="92" rx="4" fill="var(--amber)"/>
+            <path d="M244 210h16l-8 18z" fill="var(--ink)" opacity=".8"/>
+            <rect x="244" y="118" width="16" height="14" rx="4" fill="var(--accent)"/>
+          </g>
+          <circle cx="44" cy="52" r="6" fill="var(--amber)" opacity=".8"/>
+          <circle cx="282" cy="44" r="4" fill="var(--accent)" opacity=".6"/>
+          <circle cx="36" cy="196" r="4" fill="var(--accent)" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="about">
+      <h2>この診断でわかること</h2>
+      <dl>
+        <div class="row">
+          <dt>自分に合う覚え方</dt>
+          <dd>見る・聞く・書く・解く。どの入り方だと知識が残りやすいか、タイプごとに紹介します。</dd>
+        </div>
+        <div class="row">
+          <dt>つまずきやすい場面</dt>
+          <dd>やる気が途切れがちなパターンと、そのときの立て直し方のヒントもあわせてどうぞ。</dd>
+        </div>
+        <div class="row">
+          <dt>友達との勉強の相性</dt>
+          <dd>結果コードを交換すると、一緒に勉強したときの組み合わせがわかります。教え合うのが向くペアもあれば、黙々と並走するのが合うペアもあります。</dd>
+        </div>
+      </dl>
+      <p class="about-note">結果は、その日の気分や勉強する内容によって少し変わることもあります。今の自分の傾向を知って、勉強法を見直すきっかけとして使ってみてください。</p>
+    </div>
+  </section>
+
+  <!-- ===== 質問 ===== -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="progress-wrap">
+      <div class="progress-head"><span><b id="q-num">Q1</b> / 9問</span><span id="q-left">あと8問</span></div>
+      <div class="bar"><i id="q-bar"></i></div>
+    </div>
+    <div class="q-card">
+      <h2 id="q-text"></h2>
+      <div class="choices" id="q-choices"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="back-btn" id="btn-back" type="button">← 前の質問に戻る</button>
+    </div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="result-head"><p>あなたの学習スタイルは…</p></div>
+
+    <div class="card" id="result-card">
+      <span class="code" id="r-code"></span>
+      <h2 id="r-name"></h2>
+      <p class="catch" id="r-catch"></p>
+      <h3>よくある場面</h3>
+      <ul id="r-aruaru"></ul>
+      <p class="foot">学習スタイル診断</p>
+    </div>
+
+    <div class="detail">
+      <span class="tag">強み</span>
+      <p id="r-strength"></p>
+      <span class="tag">おすすめの勉強法</span>
+      <p id="r-method"></p>
+      <span class="tag">つまずきポイント</span>
+      <p id="r-caution"></p>
+    </div>
+
+    <div class="actions">
+      <a class="act x" id="share-x" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="act line" id="share-line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <button class="act" id="btn-copy" type="button">シェア文をコピー</button>
+      <button class="act" id="btn-save" type="button">結果画像を保存</button>
+      <button class="act primary" id="btn-retry" type="button" style="grid-column:1/-1">もう一度診断する</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+
+    <div class="compat">
+      <h2>友達と相性比較</h2>
+      <p>あなたのコードは <span class="mycode" id="my-code"></span>。友達の結果コード（3文字）を入れると、一緒に勉強したときの相性がわかります。自分のコードを友達に送れば、向こうからも相性を見られます。</p>
+      <form class="compat-form" id="compat-form">
+        <input id="friend-code" type="text" maxlength="3" placeholder="例：VIS" autocomplete="off"
+               autocapitalize="characters" aria-label="友達の結果コード">
+        <button type="submit">相性を見る</button>
+      </form>
+      <div class="compat-result hidden" id="compat-result"></div>
+      <p class="compat-error hidden" id="compat-error"></p>
+    </div>
+
+    <div class="pr">
+      <h2><span class="pr-badge">PR</span><span id="pr-title">このタイプと相性のいい勉強道具</span></h2>
+      <div class="pr-grid" id="pr-grid"></div>
+    </div>
+
+    <footer>学習スタイル診断 ― 結果は勉強法を見直すための目安です。</footer>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+
+/* ============ タイプ定義（8タイプ） ============ */
+var TYPES = {
+  VIS: {
+    name: "図解マスター型", color: ["#2f5cff", "#6a3df0"],
+    catch: "見て、つないで、全体像から覚える人。",
+    aruaru: [
+      "文字だけの説明書は読む気にならないけど、図があると一気にわかる",
+      "ノートの余白に矢印や囲みを描きがち",
+      "「で、全体としてはどうなってるの？」が口ぐせ"
+    ],
+    strength: "バラバラの知識を一枚の地図にまとめるのが得意。全体像が見えた瞬間に、細部まで一気に腑に落ちます。",
+    method: "マインドマップや相関図で全体を先に描いてから細部へ。色分け・図解の多い教材、ホワイトボードに書き出す勉強が向いています。",
+    caution: "きれいな図を描くこと自体が目的化しがち。図は「思い出すための道具」と割り切って、描いたら目を閉じて再現できるか確認を。",
+    pr: [
+      {kind:"教材", title:"図解・イラスト多めの入門書", desc:"全体像がつかめる構成の本から入ると定着が速いタイプです。"},
+      {kind:"文具", title:"ホワイトボード＆カラーペンセット", desc:"大きく描いて消せる環境が、図解思考をそのまま形にします。"},
+      {kind:"アプリ", title:"マインドマップ作成アプリ", desc:"知識のつながりを枝分かれで整理。復習も一画面で見渡せます。"}
+    ]
+  },
+  AUD: {
+    name: "音読リピート型", color: ["#f06423", "#e83e6b"],
+    catch: "声に出して、耳から体に染み込ませる人。",
+    aruaru: [
+      "黙読より音読のほうが、なぜか頭に残る",
+      "好きな曲の歌詞は一度で覚えるのに、暗記物は苦手",
+      "勉強中、気づくとブツブツ言っている"
+    ],
+    strength: "リズムと音で覚える力が高いタイプ。声に出した分だけ記憶が強くなり、発音や語感も一緒に身につきます。",
+    method: "音読・シャドーイング・録音して聞き返す、が三種の神器。通勤や家事の時間に音声教材を流すのも効果的です。",
+    caution: "声を出せない環境だと勉強が止まりがち。図書館用に「頭の中で音読する」など、静かな日の代替手段を用意しておくと安心です。",
+    pr: [
+      {kind:"教材", title:"音声付き教材・オーディオブック", desc:"耳から入れる学習はこのタイプの本領。移動時間が勉強時間になります。"},
+      {kind:"ガジェット", title:"ノイズキャンセリングイヤホン", desc:"自分の声と教材の音に集中できる環境づくりに。"},
+      {kind:"アプリ", title:"録音＆再生ができる音読アプリ", desc:"自分の音読を聞き返すと、弱いところが耳でわかります。"}
+    ]
+  },
+  WRT: {
+    name: "書き殴りノート型", color: ["#0e9f6e", "#0b7ea4"],
+    catch: "手で書いて、書いて、書きまくって覚える人。",
+    aruaru: [
+      "書かないと覚えた気がしない",
+      "新しいノートとペンを買うと、やる気が3割増しになる",
+      "スマホのメモより、紙の走り書きのほうが頭に残る"
+    ],
+    strength: "手を動かすことで思考が整理されるタイプ。書く過程で「わかってない部分」が自然とあぶり出されます。",
+    method: "要点を自分の言葉で書き直す、計算や単語はひたすら書く。きれいさより量とスピードを優先した「殴り書きノート」が合っています。",
+    caution: "清書に時間をかけすぎると、書くことが作業になってしまいます。ノートは見返すためより「書く瞬間」のためにある、と割り切りを。",
+    pr: [
+      {kind:"文具", title:"書き心地のいいノート＆ペン", desc:"手が止まらない道具選びが、そのまま勉強量に直結します。"},
+      {kind:"教材", title:"書き込み式ワークブック", desc:"余白にどんどん書き込める形式がこのタイプに最適です。"},
+      {kind:"ガジェット", title:"電子ペーパー・手書きタブレット", desc:"紙の書き味で、量を気にせず書き殴れる相棒に。"}
+    ]
+  },
+  PRC: {
+    name: "問題演習ガンガン型", color: ["#d92d20", "#f79009"],
+    catch: "読むより解く。実戦で一気に伸びる人。",
+    aruaru: [
+      "教科書を最初から読むのは苦行。まず問題を解きたい",
+      "間違えた問題ほど、なぜか記憶に残る",
+      "模試や過去問の点数が上がるとモチベが爆上がりする"
+    ],
+    strength: "アウトプットの中で学ぶのが最速なタイプ。間違いから学ぶ力が強く、実戦形式ほど力を発揮します。",
+    method: "過去問・問題集を回して、間違えたところだけ解説を読む「逆引き学習」。タイマーで時間を計ると集中力も上がります。",
+    caution: "基礎が抜けたまま演習だけ進めると、同じミスを繰り返しがち。間違いノートで弱点を言語化する一手間を挟んでください。",
+    pr: [
+      {kind:"教材", title:"過去問題集・演習問題集", desc:"解いて覚えるこのタイプには、問題数の多さが正義です。"},
+      {kind:"アプリ", title:"一問一答・クイズ形式の学習アプリ", desc:"スキマ時間にサクサク解ける形式と相性抜群です。"},
+      {kind:"文具", title:"タイマー（ポモドーロ対応）", desc:"時間を計って解く実戦感が、集中と得点力を引き上げます。"}
+    ]
+  },
+  PLN: {
+    name: "計画表きっちり型", color: ["#175cd3", "#1849a9"],
+    catch: "計画を立てて、着実に積み上げる人。",
+    aruaru: [
+      "勉強前にまず計画表を作らないと落ち着かない",
+      "チェックリストを消していく快感がたまらない",
+      "「今日の分」が終わると、ちゃんと休める"
+    ],
+    strength: "継続力と自己管理が武器。ゴールから逆算して日々のタスクに落とし込むのが上手で、長期戦に強いタイプです。",
+    method: "週間計画＋毎日のチェックリストで進捗を見える化。復習日も計画に組み込むと、忘却曲線に勝てます。",
+    caution: "計画通りにいかない日があると、一気にやる気が崩れがち。「予備日」を最初から計画に入れておくのがコツです。",
+    pr: [
+      {kind:"文具", title:"スタディプランナー・計画手帳", desc:"進捗が見える手帳が、継続のエンジンになります。"},
+      {kind:"アプリ", title:"学習記録・習慣化アプリ", desc:"積み上げがグラフになると、やめられなくなります。"},
+      {kind:"教材", title:"逆算式カリキュラム付き講座", desc:"計画が用意されている教材は、このタイプと相性が良いです。"}
+    ]
+  },
+  SPR: {
+    name: "集中スプリント型", color: ["#7a5af8", "#dd2590"],
+    catch: "短時間で一気に燃やす、爆発力の人。",
+    aruaru: [
+      "長時間ダラダラより、25分全集中のほうが進む",
+      "締め切りが近づくと、なぜか神がかり的に集中できる",
+      "環境を変えると（カフェ等）スイッチが入る"
+    ],
+    strength: "瞬発力と集中の深さが武器。短い時間で密度の濃い学習ができ、追い込まれるほど力を発揮します。",
+    method: "25分集中＋5分休憩のポモドーロ、場所を変える、締め切りを自分で設定する。短いスプリントを何本も回すのが合っています。",
+    caution: "「やる気が出たらやる」だと波が大きくなりがち。開始の合図（タイマー・場所・飲み物）を固定して、スイッチを仕組み化しましょう。",
+    pr: [
+      {kind:"ガジェット", title:"ポモドーロタイマー", desc:"短時間集中のリズムを、道具に任せて自動化できます。"},
+      {kind:"アプリ", title:"集中タイマー・スマホロックアプリ", desc:"スプリント中の誘惑を物理的に断つ味方です。"},
+      {kind:"教材", title:"1回15分で終わる短時間講座", desc:"短く区切られた教材ほど、このタイプは完走できます。"}
+    ]
+  },
+  TCH: {
+    name: "教えて定着型", color: ["#dc6803", "#b54708"],
+    catch: "人に説明して、自分の理解を固める人。",
+    aruaru: [
+      "誰かに説明しようとすると、自分の理解の穴に気づく",
+      "勉強会や質問できる環境があると一気に進む",
+      "ひとりで黙々とやる勉強は、どうも続かない"
+    ],
+    strength: "言語化と対話で理解が深まるタイプ。教える側に回ることで、知識が「使える形」に整理されます。",
+    method: "学んだことを誰かに説明する、SNSやブログにまとめる、勉強仲間と教え合う。アウトプット前提でインプットすると定着が段違いです。",
+    caution: "相手がいないと勉強が止まりがち。ぬいぐるみやAI相手の「一人説明会」でも効果はあるので、代役を用意しておきましょう。",
+    pr: [
+      {kind:"サービス", title:"オンライン勉強会・コミュニティ", desc:"教え合える相手がいる環境が、このタイプの燃料です。"},
+      {kind:"アプリ", title:"AIに質問・説明できる学習アプリ", desc:"いつでも説明の相手になってくれる存在は心強い味方。"},
+      {kind:"教材", title:"講師に質問できる通信講座", desc:"疑問を言葉にしてぶつけられる講座と相性が良いです。"}
+    ]
+  },
+  FLX: {
+    name: "ながら吸収型", color: ["#0694a2", "#2f5cff"],
+    catch: "日常の中で、ゆるく確実に吸収する人。",
+    aruaru: [
+      "机に向かうより、移動中や家事中のほうが頭に入る",
+      "「勉強するぞ」と構えると、逆に手が止まる",
+      "気づいたら毎日少しずつ続いているのが強み"
+    ],
+    strength: "生活に学習を溶け込ませるのが上手。無理のない継続で、気づけば大きな差がつくタイプです。",
+    method: "音声教材の聞き流し、スマホで一問一答、寝る前の5分復習。生活動線に「小さな勉強」を散りばめるのが合っています。",
+    caution: "ながら学習は「聞いたつもり」になりがち。週1回だけ、机で確認テストをする日を作ると定着が安定します。",
+    pr: [
+      {kind:"教材", title:"聞き流し用音声教材", desc:"移動・家事の時間が、そのまま学習時間に変わります。"},
+      {kind:"アプリ", title:"スキマ時間向け学習アプリ", desc:"1分からできる形式が、ながら吸収と相性抜群です。"},
+      {kind:"ガジェット", title:"片耳イヤホン・骨伝導イヤホン", desc:"周りの音も聞こえるので、日常に溶け込ませやすい相棒です。"}
+    ]
+  }
+};
+
+/* ============ 質問（9問） ============ */
+/* 各選択肢: [文, メインタイプ, サブタイプ] メイン2点・サブ1点 */
+var QUESTIONS = [
+  { q: "新しいことを学ぶとき、まず何をする？", choices: [
+    ["図や表で全体像をつかむ", "VIS", "PLN"],
+    ["動画や音声でざっと聞く", "AUD", "FLX"],
+    ["とりあえず問題を解いてみる", "PRC", "SPR"],
+    ["計画を立ててから始める", "PLN", "WRT"]
+  ]},
+  { q: "覚えたことが一番頭に残るのは、どんなとき？", choices: [
+    ["何度も書いたとき", "WRT", "PRC"],
+    ["声に出して読んだとき", "AUD", "TCH"],
+    ["誰かに説明できたとき", "TCH", "AUD"],
+    ["テストで間違えたとき", "PRC", "SPR"]
+  ]},
+  { q: "理想の勉強時間の使い方は？", choices: [
+    ["25分集中して、休憩を挟む", "SPR", "PRC"],
+    ["決めた時間に、決めた分だけ", "PLN", "WRT"],
+    ["移動中や家事のついでに少しずつ", "FLX", "AUD"],
+    ["ノートが埋まるまで書き続ける", "WRT", "VIS"]
+  ]},
+  { q: "教材を選ぶとき、一番大事なのは？", choices: [
+    ["図解やイラストのわかりやすさ", "VIS", "WRT"],
+    ["問題数の多さと解説の詳しさ", "PRC", "PLN"],
+    ["音声が付いていること", "AUD", "FLX"],
+    ["質問できる相手がいること", "TCH", "VIS"]
+  ]},
+  { q: "勉強が続かないときの理由は、だいたい？", choices: [
+    ["計画が崩れて、やる気が消える", "PLN", "SPR"],
+    ["ひとりだと退屈で飽きる", "TCH", "FLX"],
+    ["机に向かうのが面倒になる", "FLX", "SPR"],
+    ["文字ばかりで頭に入ってこない", "VIS", "AUD"]
+  ]},
+  { q: "試験や締め切りが近づいてきたら？", choices: [
+    ["過去問を回して実戦モード", "PRC", "SPR"],
+    ["要点を一枚の図にまとめる", "VIS", "PLN"],
+    ["ひたすら書いて体に覚えさせる", "WRT", "PRC"],
+    ["音読して耳から叩き込む", "AUD", "WRT"]
+  ]},
+  { q: "友達と一緒に勉強するなら、どんな形？", choices: [
+    ["教え合って理解を深めたい", "TCH", "AUD"],
+    ["黙々と各自進めて、進捗を報告し合う", "PLN", "SPR"],
+    ["問題を出し合って競い合う", "PRC", "TCH"],
+    ["カフェでゆるく、ながら勉強", "FLX", "VIS"]
+  ]},
+  { q: "「今日は勉強した！」と感じるのは？", choices: [
+    ["チェックリストが全部消えたとき", "PLN", "WRT"],
+    ["短時間でも深く集中できたとき", "SPR", "PRC"],
+    ["ノートが何ページも進んだとき", "WRT", "VIS"],
+    ["生活の中で自然に触れられたとき", "FLX", "AUD"]
+  ]},
+  { q: "一番しっくりくる言葉はどれ？", choices: [
+    ["「見ればわかる」", "VIS", "TCH"],
+    ["「声に出せば覚える」", "AUD", "FLX"],
+    ["「解けば身につく」", "PRC", "SPR"],
+    ["「続ければ勝てる」", "PLN", "FLX"]
+  ]}
+];
+
+/* ============ 相性 ============ */
+/* グループ: 入力系 / 出力系 / 管理系 の組み合わせで判定 */
+var GROUPS = { VIS:"in", AUD:"in", FLX:"in", WRT:"out", PRC:"out", TCH:"out", PLN:"mgmt", SPR:"mgmt" };
+var PAIR_COMMENTS = {
+  "in-in":   "同じ「入れる」得意同士。教材の共有やおすすめ交換が盛り上がる組み合わせ。たまに問題を解いてアウトプットも挟むと、2人とも一気に伸びます。",
+  "out-out": "アウトプット大好き同士。問題の出し合い・教え合いで熱量が上がる組み合わせ。競いすぎて疲れないよう、休憩の声かけを忘れずに。",
+  "mgmt-mgmt":"ペース管理が上手な2人。計画を共有すれば、どちらかが崩れても立て直せる安定感があります。たまには計画外の寄り道も楽しんで。",
+  "in-out":  "入れる人と出す人の黄金コンビ。インプット担当が集めた知識を、アウトプット担当が問題や説明で固める流れが自然に生まれます。",
+  "in-mgmt": "吸収力と計画力の組み合わせ。ゆるく集めた知識を、計画表に落とし込むことで着実に積み上がります。ペース配分の相談役として相性良好。",
+  "mgmt-out":"計画と実戦のコンビ。演習の予定を一緒に決めると、サボりにくく、成果も見えやすい組み合わせです。"
+};
+function compatScore(a, b){
+  if (a === b) return { pct: 88, comment: "まったく同じタイプ！勉強法の悩みも喜びも分かり合える、共感度MAXの組み合わせ。同じ教材で進めると、つまずきポイントまで共有できます。" };
+  var ga = GROUPS[a], gb = GROUPS[b];
+  var key = [ga, gb].sort().join("-");
+  var base = { "in-out": 92, "in-mgmt": 84, "mgmt-out": 86, "in-in": 78, "out-out": 80, "mgmt-mgmt": 82 }[key];
+  /* ペアごとに少しだけ個性を出す（決定的） */
+  var h = 0, s = [a, b].sort().join("");
+  for (var i = 0; i < s.length; i++) h += s.charCodeAt(i) * (i + 3);
+  var pct = Math.max(70, Math.min(97, base + (h % 7) - 3));
+  return { pct: pct, comment: PAIR_COMMENTS[key] };
+}
+
+/* ============ 状態 ============ */
+var answers = []; /* 選択肢index */
+var current = 0;
+var myCode = null;
+
+var $ = function(id){ return document.getElementById(id); };
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({top:0});
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("q-num").textContent = "Q" + (current + 1);
+  $("q-left").textContent = current === QUESTIONS.length - 1 ? "最後の質問" : "あと" + (QUESTIONS.length - current - 1) + "問";
+  $("q-bar").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("q-text").textContent = q.q;
+  $("btn-back").disabled = current === 0;
+  var box = $("q-choices");
+  box.innerHTML = "";
+  var marks = ["A","B","C","D"];
+  q.choices.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice" + (answers[current] === i ? " picked" : "");
+    b.innerHTML = '<span class="mark">' + marks[i] + '</span><span></span>';
+    b.querySelector("span:last-child").textContent = c[0];
+    b.addEventListener("click", function(){
+      answers[current] = i;
+      b.classList.add("picked");
+      setTimeout(function(){
+        if (current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+        else finish();
+      }, 180);
+    });
+    box.appendChild(b);
+  });
+}
+
+function finish(){
+  var score = {};
+  Object.keys(TYPES).forEach(function(k){ score[k] = 0; });
+  QUESTIONS.forEach(function(q, qi){
+    var c = q.choices[answers[qi]];
+    score[c[1]] += 2;
+    score[c[2]] += 1;
+  });
+  /* 同点は質問順で先にメイン選択されたタイプを優先 */
+  var best = null, bestScore = -1;
+  var order = [];
+  QUESTIONS.forEach(function(q, qi){
+    var main = q.choices[answers[qi]][1];
+    if (order.indexOf(main) === -1) order.push(main);
+  });
+  Object.keys(TYPES).forEach(function(k){ if (order.indexOf(k) === -1) order.push(k); });
+  order.forEach(function(k){
+    if (score[k] > bestScore){ bestScore = score[k]; best = k; }
+  });
+  myCode = best;
+  renderResult(best);
+  show("screen-result");
+}
+
+function shareText(){
+  var t = TYPES[myCode];
+  return "私の学習スタイルは【" + myCode + "：" + t.name + "】でした！\n" +
+         t.catch + "\n" +
+         "学習スタイル診断をやってみました。あなたのコードも教えて、相性を見てみよう。\n" +
+         "#学習スタイル診断";
+}
+
+function renderResult(code){
+  var t = TYPES[code];
+  var card = $("result-card");
+  card.style.background = "linear-gradient(135deg," + t.color[0] + "," + t.color[1] + ")";
+  $("r-code").textContent = code;
+  $("r-name").textContent = t.name;
+  $("r-catch").textContent = t.catch;
+  var ul = $("r-aruaru");
+  ul.innerHTML = "";
+  t.aruaru.forEach(function(a){
+    var li = document.createElement("li");
+    li.textContent = a;
+    ul.appendChild(li);
+  });
+  $("r-strength").textContent = t.strength;
+  $("r-method").textContent = t.method;
+  $("r-caution").textContent = t.caution;
+  $("my-code").textContent = code;
+  $("toast").textContent = "";
+  $("compat-result").classList.add("hidden");
+  $("compat-error").classList.add("hidden");
+  $("friend-code").value = "";
+
+  var text = encodeURIComponent(shareText());
+  $("share-x").href = "https://twitter.com/intent/tweet?text=" + text;
+  $("share-line").href = "https://line.me/R/msg/text/?" + text;
+
+  $("pr-title").textContent = t.name + "と相性のいい勉強道具";
+  var grid = $("pr-grid");
+  grid.innerHTML = "";
+  t.pr.forEach(function(p){
+    var d = document.createElement("div");
+    d.className = "pr-item";
+    d.innerHTML = '<div class="kind"></div><h3></h3><p></p>';
+    d.querySelector(".kind").textContent = p.kind;
+    d.querySelector("h3").textContent = p.title;
+    d.querySelector("p").textContent = p.desc;
+    grid.appendChild(d);
+  });
+}
+
+/* ============ 結果画像（Canvas） ============ */
+function wrapText(ctx, text, maxWidth){
+  var lines = [], line = "";
+  for (var i = 0; i < text.length; i++){
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = text[i]; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function saveImage(){
+  var t = TYPES[myCode];
+  var W = 1080, H = 1350;
+  var cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, t.color[0]); g.addColorStop(1, t.color[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var rg = ctx.createRadialGradient(W * .92, -80, 60, W * .92, -80, 640);
+  rg.addColorStop(0, "rgba(255,255,255,.35)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+  var font = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif';
+  var x = 84, y = 120;
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.font = "700 40px " + font;
+  ctx.fillText("学習スタイル診断", x, y); y += 96;
+
+  /* コードバッジ */
+  ctx.font = "800 52px " + font;
+  var codeW = ctx.measureText(myCode).width + 84;
+  ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 3;
+  ctx.fillStyle = "rgba(255,255,255,.2)";
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y - 58, codeW, 84, 42); else ctx.rect(x, y - 58, codeW, 84);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff";
+  ctx.fillText(myCode, x + 42, y); y += 120;
+
+  ctx.font = "800 96px " + font;
+  wrapText(ctx, t.name, W - x * 2).forEach(function(l){ ctx.fillText(l, x, y); y += 116; });
+  y += 6;
+  ctx.font = "500 46px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.95)";
+  wrapText(ctx, t.catch, W - x * 2).forEach(function(l){ ctx.fillText(l, x, y); y += 64; });
+  y += 44;
+
+  ctx.font = "700 36px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.9)";
+  ctx.fillText("よくある場面", x, y); y += 34;
+
+  t.aruaru.forEach(function(a){
+    ctx.font = "500 42px " + font;
+    var lines = wrapText(ctx, a, W - x * 2 - 64);
+    var boxH = lines.length * 58 + 44;
+    ctx.fillStyle = "rgba(255,255,255,.16)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, W - x * 2, boxH, 26); else ctx.rect(x, y, W - x * 2, boxH);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    var ty = y + 62;
+    lines.forEach(function(l){ ctx.fillText(l, x + 32, ty); ty += 58; });
+    y += boxH + 24;
+  });
+
+  ctx.font = "500 34px " + font;
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.fillText("学習スタイル診断", x, H - 72);
+
+  var a = document.createElement("a");
+  a.download = "gakushu-style-" + myCode + ".png";
+  a.href = cv.toDataURL("image/png");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast("結果画像を保存しました");
+}
+
+function toast(msg){
+  $("toast").textContent = msg;
+  setTimeout(function(){ if ($("toast").textContent === msg) $("toast").textContent = ""; }, 3200);
+}
+
+/* ============ イベント ============ */
+$("btn-start").addEventListener("click", function(){
+  answers = []; current = 0;
+  show("screen-quiz");
+  renderQuestion();
+});
+$("btn-back").addEventListener("click", function(){
+  if (current > 0){ current--; renderQuestion(); }
+});
+$("btn-retry").addEventListener("click", function(){
+  answers = []; current = 0; myCode = null;
+  show("screen-start");
+});
+$("btn-copy").addEventListener("click", function(){
+  var text = shareText();
+  function done(){ toast("シェア文をコピーしました"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { toast("コピーできませんでした。長押しで選択してください"); }
+    ta.remove();
+  }
+});
+$("btn-save").addEventListener("click", saveImage);
+
+$("compat-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var code = $("friend-code").value.trim().toUpperCase();
+  var err = $("compat-error"), box = $("compat-result");
+  if (!TYPES[code]){
+    box.classList.add("hidden");
+    err.textContent = "そのコードは見つかりませんでした。友達の結果カードにある3文字のコードを入れてください。";
+    err.classList.remove("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  var r = compatScore(myCode, code);
+  box.innerHTML =
+    '<div class="pair">' +
+      '<div class="who"><div class="c"></div><div class="n"></div></div>' +
+      '<div class="pct"><small>相性</small><span></span></div>' +
+      '<div class="who"><div class="c"></div><div class="n"></div></div>' +
+    '</div><p class="comment"></p>';
+  var whos = box.querySelectorAll(".who");
+  whos[0].querySelector(".c").textContent = myCode;
+  whos[0].querySelector(".n").textContent = TYPES[myCode].name;
+  whos[1].querySelector(".c").textContent = code;
+  whos[1].querySelector(".n").textContent = TYPES[code].name;
+  box.querySelector(".pct span").textContent = r.pct + "%";
+  box.querySelector(".comment").textContent = r.comment;
+  box.classList.remove("hidden");
+});
+</script>
+</body>
+</html>

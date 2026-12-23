@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>週末の過ごし方診断｜あなたの土日タイプは？</title>
+<meta name="description" content="全9問・約1分。土日の過ごし方から、あなたの週末タイプを診断します。結果カードのシェアや友達との相性比較もできます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6ff; --bg2:#fff7e8; --surface:#ffffff; --surface2:#f4f9ff;
+  --ink:#17233b; --sub:#5b6b84; --line:#dbe7f5;
+  --sat:#2470e0; --sun:#f0513c; --accent:#ffb703; --accent-ink:#5c3d00;
+  --shadow:0 18px 40px rgba(23,50,100,.14);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1626; --bg2:#1a1626; --surface:#16233a; --surface2:#1b2c47;
+    --ink:#eef4ff; --sub:#a9bcd6; --line:#2a3f61;
+    --sat:#5ea0ff; --sun:#ff7a63; --accent:#ffb703; --accent-ink:#3a2700;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans JP",system-ui,sans-serif;
+  background:
+    radial-gradient(color-mix(in srgb, var(--sat) 13%, transparent) 1.6px, transparent 1.7px) 0 0/22px 22px,
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  min-height:100svh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button{font-family:inherit; cursor:pointer; min-height:44px}
+.wrap{max-width:600px;margin:0 auto;padding:20px 16px 56px}
+@media(min-width:900px){.wrap{max-width:640px;padding-top:36px}}
+
+/* ---------- hero ---------- */
+.cal-strip{display:flex;gap:6px;justify-content:center;margin:6px 0 18px}
+.cal-strip span{
+  width:40px;height:46px;border-radius:10px;background:var(--surface);
+  border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:var(--sub);line-height:1.15;
+}
+.cal-strip b{font-size:16px;color:var(--ink);font-family:"M PLUS Rounded 1c",sans-serif}
+.cal-strip .sat{border-color:var(--sat)} .cal-strip .sat b,.cal-strip .sat{color:var(--sat)}
+.cal-strip .sun{border-color:var(--sun)} .cal-strip .sun b,.cal-strip .sun{color:var(--sun)}
+.cal-strip .off{opacity:.45}
+h1{
+  font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;text-align:center;
+  font-size:clamp(30px,8.4vw,44px);line-height:1.25;margin:0 0 10px;letter-spacing:.01em;
+}
+h1 .sat{color:var(--sat)} h1 .sun{color:var(--sun)}
+.lead{text-align:center;color:var(--sub);font-size:15px;line-height:1.8;margin:0 auto 20px;max-width:30em}
+.cat-tag{text-align:center;margin-bottom:14px}
+.cat-tag span{display:inline-block;background:var(--surface);border:1.5px solid var(--line);color:var(--sat);
+  border-radius:999px;padding:5px 14px;font-size:12px;font-weight:900;letter-spacing:.08em}
+.meta-row{text-align:center;color:var(--sub);font-size:13.5px;font-weight:700;margin-bottom:22px}
+.meta-row b{color:var(--ink)}
+.hero-art{display:block;margin:0 auto 8px;width:min(340px,86vw);height:auto}
+.start-btn{
+  display:block;width:100%;border:none;border-radius:999px;padding:18px 20px;
+  background:var(--sun);
+  color:#fff;font-size:19px;font-weight:900;letter-spacing:.04em;
+  box-shadow:0 5px 0 color-mix(in srgb, var(--sun) 62%, #000);
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.start-btn:hover{filter:brightness(1.05)}
+.start-btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb, var(--sun) 62%, #000)}
+.start-note{text-align:center;color:var(--sub);font-size:12.5px;margin:12px 0 0;line-height:1.7}
+.how{margin-top:30px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.how h2{font-size:15px;margin:0 0 12px;font-family:"M PLUS Rounded 1c",sans-serif}
+.how ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--sub);font-size:14px;line-height:1.7}
+.how li{padding-left:26px;position:relative}
+.how li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:var(--sun)}
+.how b{color:var(--ink)}
+.faq{margin-top:18px}
+.faq h2{font-size:15px;margin:0 0 6px;font-family:"M PLUS Rounded 1c",sans-serif}
+.faq details{border-bottom:1.5px solid var(--line);padding:4px 2px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 2px;min-height:44px}
+.faq details p{margin:0 0 14px;color:var(--sub);font-size:14px;line-height:1.85}
+.share-title{text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-size:16px;margin:24px 0 4px}
+
+/* ---------- quiz ---------- */
+.hidden{display:none!important}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:14px;margin-bottom:8px}
+.progress-head .qnum{font-family:"M PLUS Rounded 1c",sans-serif;font-size:20px}
+.progress-head .qnum small{color:var(--sub);font-size:13px}
+.bar{height:12px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sat),var(--sun));transition:width .35s ease}
+.q-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px 22px}
+.q-tag{display:inline-block;font-size:12px;font-weight:900;color:var(--sat);background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.q-text{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(20px,5.6vw,25px);line-height:1.5;margin:0 0 20px}
+.choices{display:grid;gap:10px}
+.choice{
+  text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);
+  border-radius:16px;padding:15px 16px;font-size:15.5px;font-weight:700;line-height:1.55;
+  display:flex;gap:12px;align-items:center;transition:border-color .12s, background .12s, transform .12s;
+}
+.choice .mark{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--surface);
+  border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:var(--sub);
+}
+.choice:hover{border-color:var(--sat)}
+.choice:active{transform:scale(.99)}
+.choice.picked{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 10%,var(--surface))}
+.choice.picked .mark{background:var(--sun);border-color:var(--sun);color:#fff}
+.back-btn{
+  margin-top:16px;background:none;border:none;color:var(--sub);font-size:14px;font-weight:700;
+  padding:10px 6px;min-height:44px;
+}
+.back-btn:disabled{opacity:.35;cursor:default}
+
+/* ---------- result ---------- */
+.result-head{text-align:center;margin-bottom:16px}
+.result-head p{margin:0;color:var(--sub);font-weight:700;font-size:14px}
+.result-head h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:26px;margin:4px 0 0}
+.card{
+  border-radius:28px;padding:28px 24px 24px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.card::before,.card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
+.card::before{width:230px;height:230px;right:-80px;top:-90px}
+.card::after{width:150px;height:150px;left:-60px;bottom:-70px}
+.card>*{position:relative;z-index:1}
+.card .code-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .code{
+  font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:15px;letter-spacing:.22em;
+  background:rgba(255,255,255,.22);border:1.5px dashed rgba(255,255,255,.65);
+  padding:6px 14px;border-radius:999px;
+}
+.card .code-hint{font-size:11.5px;opacity:.92;font-weight:700;text-align:right;line-height:1.5}
+.card .type-name{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(27px,7.6vw,36px);line-height:1.35;margin:18px 0 6px}
+.card .tagline{font-size:15px;font-weight:700;opacity:.95;margin:0 0 18px;line-height:1.7}
+.card .aruaru{background:rgba(255,255,255,.16);border-radius:18px;padding:16px 18px}
+.card .aruaru h3{margin:0 0 10px;font-size:13px;letter-spacing:.12em}
+.card .aruaru ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.card .aruaru li{font-size:14.5px;font-weight:700;line-height:1.6;padding-left:24px;position:relative}
+.card .aruaru li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900}
+.card .keywords{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.card .keywords span{font-size:12px;font-weight:900;background:#fff;color:#22304d;border-radius:999px;padding:5px 12px}
+.desc{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:16px}
+.desc p{margin:0;font-size:15px;line-height:1.95}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.plan div{border-radius:16px;padding:14px 16px;background:var(--surface2);border:1.5px solid var(--line)}
+.plan h4{margin:0 0 6px;font-size:13px}
+.plan .sat-h{color:var(--sat)} .plan .sun-h{color:var(--sun)}
+.plan p{margin:0;font-size:13.5px;line-height:1.75;color:var(--sub)}
+@media(max-width:420px){.plan{grid-template-columns:1fr}}
+
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.share-btn{
+  border:none;border-radius:16px;padding:15px 10px;font-size:15px;font-weight:900;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:54px;
+}
+.share-btn.x{background:#0f1419}
+.share-btn.line{background:#06c755}
+.share-btn.sub{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.share-btn:active{transform:scale(.985)}
+.retake{
+  width:100%;margin-top:10px;border:none;border-radius:16px;padding:16px;
+  background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:900;min-height:56px;
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:#17233b;color:#fff;font-weight:700;font-size:14px;
+  padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  box-shadow:0 10px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.section{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:18px}
+.section h3{font-family:"M PLUS Rounded 1c",sans-serif;font-size:19px;margin:0 0 8px}
+.section .sub{color:var(--sub);font-size:13.5px;line-height:1.8;margin:0 0 16px}
+.compat-form{display:flex;gap:9px}
+.compat-form input{
+  flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;background:var(--surface2);
+  color:var(--ink);font-size:17px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;
+  padding:13px 14px;min-height:54px;font-family:"M PLUS Rounded 1c",sans-serif;
+}
+.compat-form input:focus{outline:none;border-color:var(--sat)}
+.compat-form button{
+  border:none;border-radius:14px;padding:0 20px;background:linear-gradient(90deg,var(--sat),var(--sun));
+  color:#fff;font-weight:900;font-size:15px;min-height:54px;flex:0 0 auto;
+}
+.compat-result{margin-top:16px;border-radius:18px;background:var(--surface2);border:1.5px solid var(--line);padding:18px;text-align:center}
+.compat-result .pair{font-weight:900;font-size:15px;line-height:1.7}
+.compat-result .pct{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:52px;line-height:1.15;
+  background:linear-gradient(90deg,var(--sat),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.compat-result .comment{color:var(--sub);font-size:14px;line-height:1.85;margin:6px 0 0}
+.compat-error{color:var(--sun);font-weight:700;font-size:13.5px;margin:12px 0 0}
+
+.pr{margin-top:26px}
+.pr-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.pr-badge{font-size:11px;font-weight:900;letter-spacing:.14em;border:1.5px solid var(--sub);color:var(--sub);border-radius:6px;padding:2px 7px}
+.pr-head h3{font-size:14px;margin:0;color:var(--sub)}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:520px){.pr-grid{grid-template-columns:1fr}}
+.pr-item{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 15px}
+.pr-item .cat{font-size:11px;font-weight:900;color:var(--sat);letter-spacing:.08em}
+.pr-item h4{margin:5px 0 5px;font-size:14.5px;line-height:1.5}
+.pr-item p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.7}
+.foot{text-align:center;color:var(--sub);font-size:12px;line-height:1.8;margin-top:38px}
+.foot p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== START ===== -->
+  <section id="screen-start">
+    <div class="cal-strip" aria-hidden="true">
+      <span class="off">月<b>–</b></span><span class="off">火<b>–</b></span><span class="off">水<b>–</b></span>
+      <span class="off">木<b>–</b></span><span class="off">金<b>–</b></span>
+      <span class="sat">土<b>SAT</b></span><span class="sun">日<b>SUN</b></span>
+    </div>
+    <p class="cat-tag"><span>ライフスタイル診断</span></p>
+    <h1>週末の過ごし方診断<br><span class="sat">土曜</span>と<span class="sun">日曜</span>、<br>あなたはどっち派？</h1>
+    <p class="lead">朝からおでかけ派？ それともおうちでごろごろ派？<br>休みの日の何気ない選択から、あなたの土日タイプを診断します。</p>
+
+    <svg class="hero-art" viewBox="0 0 340 150" role="img" aria-label="太陽とコーヒーとゲームコントローラーのイラスト">
+      <circle cx="58" cy="52" r="30" fill="#ffb703"/>
+      <g stroke="#ffb703" stroke-width="6" stroke-linecap="round">
+        <line x1="58" y1="4" x2="58" y2="14"/><line x1="14" y1="52" x2="24" y2="52"/>
+        <line x1="92" y1="52" x2="102" y2="52"/><line x1="26" y1="20" x2="33" y2="27"/><line x1="83" y1="27" x2="90" y2="20"/>
+      </g>
+      <circle cx="48" cy="48" r="3.5" fill="#5c3d00"/><circle cx="68" cy="48" r="3.5" fill="#5c3d00"/>
+      <path d="M46 60 Q58 70 70 60" fill="none" stroke="#5c3d00" stroke-width="4" stroke-linecap="round"/>
+      <g>
+        <rect x="128" y="34" width="84" height="92" rx="14" fill="#ffffff" stroke="#dbe7f5" stroke-width="3"/>
+        <rect x="128" y="34" width="84" height="26" rx="13" fill="#2470e0"/>
+        <rect x="128" y="50" width="84" height="10" fill="#2470e0"/>
+        <circle cx="148" cy="34" r="6" fill="#17233b"/><circle cx="192" cy="34" r="6" fill="#17233b"/>
+        <text x="170" y="98" text-anchor="middle" font-size="34" font-weight="800" fill="#f0513c" font-family="'M PLUS Rounded 1c',sans-serif">土日</text>
+        <text x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#5b6b84">WEEKEND</text>
+      </g>
+      <g>
+        <path d="M238 78 h52 v10 a26 26 0 0 1 -52 0 z" fill="#f0513c"/>
+        <path d="M290 82 q20 2 14 16 q-5 12 -18 10" fill="none" stroke="#f0513c" stroke-width="7"/>
+        <path d="M252 62 q5 -8 0 -16 M270 62 q5 -8 0 -16" fill="none" stroke="#a9bcd6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="232" y="118" width="64" height="7" rx="3.5" fill="#dbe7f5"/>
+      </g>
+      <ellipse cx="170" cy="140" rx="150" ry="7" fill="#17233b" opacity="0.08"/>
+    </svg>
+
+    <p class="meta-row">全<b>9</b>問　・　約<b>1</b>分　・　結果は<b>8</b>タイプ</p>
+    <button class="start-btn" id="btn-start" type="button">診断をはじめる　→</button>
+    <p class="start-note">正解はないので、直感で選んでみてね。</p>
+
+    <div class="how">
+      <h2>結果でわかること</h2>
+      <ul>
+        <li>あなたの<b>週末タイプ</b>と、そのタイプの<b>あるある</b></li>
+        <li>タイプに合った<b>土曜・日曜のおすすめの過ごし方</b></li>
+        <li>結果カードの<b>シェア・画像保存</b></li>
+        <li>友達のコードを入れて比べる<b>土日の相性</b></li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>答えに迷ったら、どうすればいい？</summary>
+        <p>一番近いものを直感で選んでください。「理想の休日」で答えると、なりたい自分のタイプが出やすくなります。</p>
+      </details>
+      <details>
+        <summary>結果はその日の気分で変わる？</summary>
+        <p>変わることがあります。アクティブな週と、ゆっくりしたい週では結果が違うことも。気分が変わったら、また診断してみてください。</p>
+      </details>
+      <details>
+        <summary>友達と結果を比べるには？</summary>
+        <p>結果カードにある4文字のコードを交換して、結果ページの相性比較に入力してください。ふたりで過ごす週末の相性が分かります。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="progress-head">
+      <span class="qnum">Q<span id="q-now">1</span> <small>/ 9</small></span>
+      <span id="q-pct">0%</span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="bar-wrap"><i id="bar-fill"></i></div>
+    <div class="q-card">
+      <span class="q-tag" id="q-tag">土曜の朝</span>
+      <p class="q-text" id="q-text"></p>
+      <div class="choices" id="choices"></div>
+    </div>
+    <button class="back-btn" id="btn-back" type="button">← ひとつ前の質問に戻る</button>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="result-head">
+      <p>あなたの週末タイプは…</p>
+      <h2>診断結果</h2>
+    </div>
+
+    <article class="card" id="result-card">
+      <div class="code-row">
+        <span class="code" id="r-code">CODE</span>
+        <span class="code-hint">このコードを友達に伝えると<br>相性比較ができるよ</span>
+      </div>
+      <h3 class="type-name" id="r-name"></h3>
+      <p class="tagline" id="r-tagline"></p>
+      <div class="aruaru">
+        <h3>このタイプのあるある</h3>
+        <ul id="r-aruaru"></ul>
+      </div>
+      <div class="keywords" id="r-keywords"></div>
+    </article>
+
+    <div class="desc">
+      <p id="r-desc"></p>
+      <div class="plan">
+        <div><h4 class="sat-h">土曜の過ごし方</h4><p id="r-sat"></p></div>
+        <div><h4 class="sun-h">日曜の過ごし方</h4><p id="r-sun"></p></div>
+      </div>
+    </div>
+
+    <h3 class="share-title">結果をシェアしよう</h3>
+    <div class="share-grid">
+      <a class="share-btn x" id="share-x" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
+      <a class="share-btn line" id="share-line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <button class="share-btn sub" id="btn-copy" type="button">シェア文をコピー</button>
+      <button class="share-btn sub" id="btn-save" type="button">結果カードを画像保存</button>
+    </div>
+    <button class="retake" id="btn-retake" type="button">もう一度診断する</button>
+
+    <div class="section" id="compat">
+      <h3>友達と土日の相性比較</h3>
+      <p class="sub">友達の結果コード（4文字）を入力すると、ふたりで過ごす週末の相性が分かります。あなたのコードは <b id="my-code"></b> です。</p>
+      <form class="compat-form" id="compat-form">
+        <input id="compat-input" type="text" maxlength="4" placeholder="例：HOME" autocomplete="off" autocapitalize="characters" aria-label="友達の結果コード">
+        <button type="submit">相性を見る</button>
+      </form>
+      <p class="compat-error hidden" id="compat-error">そのコードは見つかりませんでした。4文字のコードを確認してみてください。</p>
+      <div class="compat-result hidden" id="compat-result">
+        <div class="pair" id="compat-pair"></div>
+        <div class="pct" id="compat-pct"></div>
+        <p class="comment" id="compat-comment"></p>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pr-head"><span class="pr-badge">PR</span><h3 id="pr-title">このタイプにおすすめ</h3></div>
+      <div class="pr-grid" id="pr-grid"></div>
+    </div>
+
+  </section>
+
+  <footer class="foot">
+    <p>※診断結果はエンターテインメントとしてお楽しみください。</p>
+    <p>© 週末の過ごし方診断</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var TYPES = [
+  { code:"ASAH", name:"朝から全開・おでかけハンター", color1:"#2470e0", color2:"#00a8a8",
+    tagline:"休みの日こそ早起き。行きたい場所リストは常に渋滞中。",
+    aruaru:["金曜の夜に「明日どこ行く？」が口ぐせ","人気店は開店前に並ぶのが正義だと思っている","帰宅後に写真を見返して、もう次の計画を立てている"],
+    keywords:["開拓","朝活","フットワーク"],
+    desc:"あなたにとって週末は、平日に溜めた「行きたい」を回収する日。家でじっとしているより、外の空気を吸って新しい景色を見るほうが充電できるタイプです。思い立ったら即行動できる身軽さが魅力で、周りからは「休みの日の使い方がうまい人」と思われがち。たまには何もしない午前中を挟むと、月曜のスタートがもっと軽くなります。",
+    sat:"朝イチで気になっていた場所へ。午前中にメインを済ませると、午後はのんびりカフェで余韻を楽しめる。",
+    sun:"近場で軽くおでかけ＋早めの帰宅。夕方に翌週の行きたい場所をメモするとモチベが続く。",
+    pr:[["おでかけ","日帰り旅行・体験予約","週末の予定を前日にサクッと確保"],["グッズ","軽量ショルダーバッグ","両手が空くと開拓の機動力が上がる"],["アプリ","地図・グルメ検索アプリ","気になる店を保存してリスト化"]] },
+  { code:"HOME", name:"おうち満喫・ごろごろ職人", color1:"#f0513c", color2:"#ff8a3c",
+    tagline:"家がいちばんのテーマパーク。巣作りの完成度が幸福度。",
+    aruaru:["「今日は一歩も出ない」が最高のご褒美","毛布・クッション・飲み物の配置にこだわりがある","宅配の到着時刻に合わせて生活リズムを組んでいる"],
+    keywords:["おうち時間","巣作り","まったり"],
+    desc:"あなたは家で過ごす時間を極める達人。動画、漫画、ゲーム、昼寝……好きなものに囲まれた空間でこそ本領を発揮します。「何もしない日」を罪悪感なく楽しめるのは立派な才能。ただし日曜の夜に「何もしてない…」と感じたら、近所を15分だけ散歩する小さな外出を足すと満足度が跳ね上がります。",
+    sat:"午前中は二度寝を許可。午後から映画・ドラマを一気見する贅沢コース。",
+    sun:"デリバリーか作り置きで楽をして、夜は入浴と早寝で月曜に備える。",
+    pr:[["家電","プロジェクター","壁一面が映画館になる週末"],["グルメ","冷凍グルメ・ミールキット","外出ゼロでもごちそう気分"],["寝具","抱き枕・着る毛布","ごろごろの質が一段上がる"]] },
+  { code:"OSHI", name:"趣味と推しに全振り型", color1:"#7a4fd0", color2:"#e0459a",
+    tagline:"週末は好きなもののためにある。没頭こそ最高の休養。",
+    aruaru:["推しの配信・発売日・イベントで週末が埋まる","グッズ置き場の拡張を常に考えている","好きなものの話になると早口になる自覚がある"],
+    keywords:["没頭","推し活","収集"],
+    desc:"あなたの週末は、趣味と推しへの愛で回っています。好きなことに没頭する時間があるからこそ、平日も頑張れるタイプ。情報収集力と熱量は周囲を巻き込む力にもなります。予定がぎっしりな週ほど、合間に「何もしない30分」を置くと、楽しさが長持ちしますよ。",
+    sat:"イベント・配信・新作チェックを中心に予定を組む。戦利品の整理までがセット。",
+    sun:"感想をまとめたり、推し活コーナーを整えたり。余韻を味わう日。",
+    pr:[["収納","推し活グッズ収納ケース","コレクションをきれいに飾れる"],["配信","動画・音楽サブスク","見逃し配信を週末に一気見"],["グッズ","アクリルスタンド用ポーチ","おでかけにも推しを連れて行ける"]] },
+  { code:"WAIW", name:"友達集合・わいわい幹事型", color1:"#ff8a3c", color2:"#ffb703",
+    tagline:"誰かと笑ってなんぼ。集まる口実作りのプロ。",
+    aruaru:["グループLINEで「今週末どうする？」を最初に送る人","お店選びと予約が自然と自分の担当になっている","ひとりで過ごすと逆にそわそわする"],
+    keywords:["集合","幹事","にぎやか"],
+    desc:"あなたにとって週末の主役は「人」。友達や家族と集まって笑う時間が、いちばんのエネルギー源です。場を回す気配り上手で、誘われるとフットワークも軽いタイプ。たまには幹事を休んで、誰かの計画に乗っかるだけの週末も新鮮です。",
+    sat:"ランチ・カフェ・飲み会のフルコース。写真を撮る係もだいたいあなた。",
+    sun:"ゆるく集まるか、来週の集まりの段取り。連絡を返すのも週末の仕事。",
+    pr:[["グルメ","居酒屋・レストラン予約","人数が増えても安心の店探し"],["ゲーム","パーティーゲーム","集まった日の盛り上がり保証"],["グッズ","スマホ三脚・ライト","集合写真のクオリティが上がる"]] },
+  { code:"SOLO", name:"ひとり時間チャージ型", color1:"#3a7ca5", color2:"#5b8c5a",
+    tagline:"静かな時間が燃料。マイペースが一番の贅沢。",
+    aruaru:["予定のない土曜の朝に、静かにガッツポーズ","カフェでは端の席を自然に選んでいる","「ひとりで大丈夫？」と聞かれるけど、むしろ最高"],
+    keywords:["マイペース","静寂","充電"],
+    desc:"あなたはひとりの時間でしっかり充電できるタイプ。誰にも合わせず、自分のペースで好きなことをする週末が、月曜からの活力になります。誘いを断ることに罪悪感を持ちがちですが、充電は立派な予定。たまに気の合う人と短時間だけ会うと、ひとり時間のありがたみが増します。",
+    sat:"好きな店をひとりで巡る、読書、散歩。誰にも気兼ねしない一日。",
+    sun:"家でゆっくり。夕方に来週のひとり時間を先に確保しておく。",
+    pr:[["本","小説・漫画の新刊","静かな午後のお供に"],["カフェ","コーヒー豆・紅茶セット","家カフェの質を上げる"],["音楽","ノイズキャンセリングイヤホン","自分の世界に入るスイッチ"]] },
+  { code:"PLAN", name:"計画通り・きっちり充実型", color1:"#1f7a6d", color2:"#2470e0",
+    tagline:"金曜の夜に土日が決まる。段取りの良さが満足度。",
+    aruaru:["予約・チケット・持ち物を前日までに準備完了","予定表が埋まっていると安心する","「とりあえず集合」が少し苦手"],
+    keywords:["段取り","充実","達成感"],
+    desc:"あなたは週末を「設計」できるタイプ。やりたいことをリスト化して、無駄なく回す達成感が何よりのご褒美です。周りからは頼れる存在で、旅行の計画を任されがち。予定通りにいかない日も、空白を「予備日」と呼べば気持ちよく過ごせます。",
+    sat:"計画通りにメインイベントを消化。移動ルートまで最適化済み。",
+    sun:"午前中に用事を片付けて、午後は自由枠。夜に来週の計画を立てる。",
+    pr:[["文具","手帳・プランナー","週末の設計図を描く相棒"],["アプリ","タスク・カレンダーアプリ","予定の見える化で安心感アップ"],["旅行","旅行予約サイト","早めの予約で良い条件を確保"]] },
+  { code:"FREE", name:"気分で決める自由人型", color1:"#e0459a", color2:"#ff8a3c",
+    tagline:"予定は未定、だから面白い。偶然を楽しむ達人。",
+    aruaru:["朝起きた気分で行き先が180度変わる","「なんか面白そう」で動いて、だいたい当たりを引く","予約必須の店より、ふらっと入れる店が好き"],
+    keywords:["直感","偶然","自由"],
+    desc:"あなたは流れに乗るのが上手な自由人。決めすぎないからこそ、偶然の出会いや発見を楽しめます。周りを巻き込む柔軟さも魅力です。ただし人気店やチケット争奪戦では出遅れがちなので、「これだけは」という予定は1つだけ先に押さえるのがおすすめ。",
+    sat:"起きた時間と天気で行き先決定。気になった路地には迷わず入る。",
+    sun:"昨日の余韻次第。家でも外でも、その日の気分が正解。",
+    pr:[["おでかけ","当日予約OKの体験プラン","気分で選べる選択肢を増やす"],["グルメ","グルメ検索アプリ","ふらっと入れる店をその場で探す"],["グッズ","折りたたみ傘・ミニバッグ","身軽さが自由度を上げる"]] },
+  { code:"TASK", name:"片付けてスッキリ効率型", color1:"#5b8c5a", color2:"#1f7a6d",
+    tagline:"家事も用事も週末に一掃。月曜の自分への投資家。",
+    aruaru:["洗濯・掃除・買い出しを午前中に終わらせる快感を知っている","冷蔵庫の中身を把握して献立を組める","「来週の自分が楽になる」が行動原理"],
+    keywords:["効率","リセット","段取り"],
+    desc:"あなたは週末に生活を整えることで安心感を得るタイプ。部屋が片付き、作り置きが並ぶと、月曜からの自分がぐっと楽になります。効率の良さは周囲の信頼にもつながっています。全部を完璧にやろうとせず、土曜の午後は「遊びの時間」として先に確保するとバランスが取れます。",
+    sat:"午前中に家事と買い出しを一掃。午後はご褒美の自由時間。",
+    sun:"作り置きと来週の準備。夜は早めに切り上げてゆっくり。",
+    pr:[["家電","ロボット掃除機","掃除の時間をまるごと削減"],["食品","ミールキット・宅配食材","買い出しと献立の手間を短縮"],["収納","収納ボックス・ラベル","片付けた状態が長持ちする"]] }
+];
+
+var QUESTIONS = [
+  { tag:"土曜の朝", text:"土曜の朝、目が覚めて最初に思うのは？", choices:[
+    ["すぐ支度して出かけたい！",0,6],["二度寝して、ゆっくり起きたい",1,4],
+    ["趣味・推しの続きが気になる",2,4],["今日、誰か誘えないかな",3,6]] },
+  { tag:"土曜のお昼", text:"理想の土曜のお昼はどれ？", choices:[
+    ["行ったことない店や場所を開拓",0,6],["家で映画・動画をまったり三昧",1,2],
+    ["部屋を整えてスッキリしたい",7,5],["友達とランチやカフェへ",3,0]] },
+  { tag:"予定の立て方", text:"週末の予定は、どう決めることが多い？", choices:[
+    ["前日までに予約・行程を確定",5,7],["朝の気分でその場で決める",6,0],
+    ["だいたい決めて、あとは流れで",3,6],["予定を入れないことが予定",1,4]] },
+  { tag:"お金の使い道", text:"週末に一番お金を使いたいのは？", choices:[
+    ["体験・おでかけ・イベント",0,3],["趣味グッズや推し活",2,1],
+    ["家を快適にするもの",1,7],["美味しいごはんや飲み会",3,6]] },
+  { tag:"日曜の夜", text:"日曜の夜、「いい週末だった」と思えるのは？", choices:[
+    ["やり切った充実感があるとき",5,0],["しっかり休めた感覚があるとき",1,4],
+    ["好きなことに没頭できたとき",2,6],["みんなとたくさん笑えたとき",3,1]] },
+  { tag:"急なお誘い", text:"急に友達から「今日会わない？」と誘われたら？", choices:[
+    ["行く！すぐ準備する",3,0],["内容次第で即決する",6,3],
+    ["今日はひとりで過ごしたい",4,1],["予定と照らして調整する",5,7]] },
+  { tag:"おうち事情", text:"あなたの部屋に一番近いのは？", choices:[
+    ["週末にまとめてリセットする",7,5],["快適な巣作りが完成している",1,2],
+    ["散らかっててもあまり気にしない",6,1],["趣味・推しコーナーが充実",2,4]] },
+  { tag:"距離感", text:"週末のおでかけ、距離感は？", choices:[
+    ["遠出もウェルカム！",0,6],["近所で完結するのがベスト",4,1],
+    ["効率よく回れるルートが好き",7,5],["みんなで集まれる場所がいい",3,6]] },
+  { tag:"月曜への土産", text:"月曜の自分に残したいものは？", choices:[
+    ["写真と土産話",0,3],["回復した元気",1,4],
+    ["戦利品と次の楽しみの宿題",2,5],["片付いた部屋と来週の準備",7,5]] }
+];
+
+var answers = [], current = 0, resultType = null;
+var $ = function(id){ return document.getElementById(id); };
+
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("q-now").textContent = current + 1;
+  $("q-pct").textContent = Math.round(current / QUESTIONS.length * 100) + "%";
+  $("bar-fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("bar-wrap").setAttribute("aria-valuenow", current);
+  $("q-tag").textContent = q.tag;
+  $("q-text").textContent = q.text;
+  $("btn-back").disabled = current === 0;
+  var box = $("choices"); box.innerHTML = "";
+  var marks = ["A","B","C","D"];
+  q.choices.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "choice";
+    if (answers[current] === i) b.classList.add("picked");
+    var m = document.createElement("span"); m.className = "mark"; m.textContent = marks[i];
+    var t = document.createElement("span"); t.textContent = c[0];
+    b.appendChild(m); b.appendChild(t);
+    b.addEventListener("click", function(){
+      answers[current] = i;
+      box.querySelectorAll(".choice").forEach(function(el){ el.classList.remove("picked"); });
+      b.classList.add("picked");
+      setTimeout(function(){
+        if (current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+        else finish();
+      }, 220);
+    });
+    box.appendChild(b);
+  });
+}
+
+function finish(){
+  var score = TYPES.map(function(){ return 0; });
+  var primary = TYPES.map(function(){ return 0; });
+  answers.forEach(function(a, qi){
+    var c = QUESTIONS[qi].choices[a];
+    score[c[1]] += 2; primary[c[1]] += 1;
+    score[c[2]] += 1;
+  });
+  var best = 0;
+  for (var i = 1; i < TYPES.length; i++){
+    if (score[i] > score[best] || (score[i] === score[best] && primary[i] > primary[best])) best = i;
+  }
+  resultType = TYPES[best];
+  renderResult();
+  show("screen-result");
+}
+
+function shareText(){
+  return "私の週末タイプは【" + resultType.code + "｜" + resultType.name + "】でした！\n"
+    + resultType.tagline + "\n#週末の過ごし方診断 #土日タイプ診断";
+}
+
+function renderResult(){
+  var t = resultType;
+  var card = $("result-card");
+  card.style.background = "linear-gradient(135deg," + t.color1 + "," + t.color2 + ")";
+  $("r-code").textContent = t.code;
+  $("r-name").textContent = t.name;
+  $("r-tagline").textContent = t.tagline;
+  $("r-aruaru").innerHTML = "";
+  t.aruaru.forEach(function(a){
+    var li = document.createElement("li"); li.textContent = a; $("r-aruaru").appendChild(li);
+  });
+  $("r-keywords").innerHTML = "";
+  t.keywords.forEach(function(k){
+    var s = document.createElement("span"); s.textContent = "#" + k; $("r-keywords").appendChild(s);
+  });
+  $("r-desc").textContent = t.desc;
+  $("r-sat").textContent = t.sat;
+  $("r-sun").textContent = t.sun;
+  $("my-code").textContent = t.code;
+
+  var text = encodeURIComponent(shareText());
+  $("share-x").href = "https://twitter.com/intent/tweet?text=" + text;
+  $("share-line").href = "https://line.me/R/share?text=" + text;
+
+  $("compat-result").classList.add("hidden");
+  $("compat-error").classList.add("hidden");
+  $("compat-input").value = "";
+
+  $("pr-title").textContent = t.name + "におすすめ";
+  var grid = $("pr-grid"); grid.innerHTML = "";
+  t.pr.forEach(function(p){
+    var d = document.createElement("div"); d.className = "pr-item";
+    var cat = document.createElement("div"); cat.className = "cat"; cat.textContent = "PR｜" + p[0];
+    var h = document.createElement("h4"); h.textContent = p[1];
+    var par = document.createElement("p"); par.textContent = p[2];
+    d.appendChild(cat); d.appendChild(h); d.appendChild(par);
+    grid.appendChild(d);
+  });
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+
+$("btn-start").addEventListener("click", function(){
+  answers = []; current = 0; renderQuestion(); show("screen-quiz");
+});
+$("btn-back").addEventListener("click", function(){
+  if (current > 0){ current--; renderQuestion(); }
+});
+$("btn-retake").addEventListener("click", function(){
+  answers = []; current = 0; renderQuestion(); show("screen-quiz");
+});
+$("btn-copy").addEventListener("click", function(){
+  var text = shareText();
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("シェア文をコピーしました"); },
+      function(){ fallbackCopy(text); });
+  } else fallbackCopy(text);
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("シェア文をコピーしました"); }
+  catch(e){ toast("コピーできませんでした"); }
+  document.body.removeChild(ta);
+}
+
+/* ---- image save (canvas) ---- */
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  var chars = text.split(""), line = "", yy = y;
+  for (var i = 0; i < chars.length; i++){
+    var test = line + chars[i];
+    if (ctx.measureText(test).width > maxWidth && line){
+      ctx.fillText(line, x, yy); line = chars[i]; yy += lineHeight;
+    } else line = test;
+  }
+  if (line) ctx.fillText(line, x, yy);
+  return yy + lineHeight;
+}
+$("btn-save").addEventListener("click", function(){
+  var t = resultType, W = 1080, H = 1350;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, t.color1); g.addColorStop(1, t.color2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  ctx.beginPath(); ctx.arc(W - 60, 60, 300, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(30, H - 60, 220, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.textBaseline = "top";
+  ctx.font = "700 40px 'Noto Sans JP',sans-serif";
+  ctx.fillText("週末の過ごし方診断", 72, 72);
+  ctx.font = "800 44px 'M PLUS Rounded 1c','Noto Sans JP',sans-serif";
+  ctx.fillText("CODE : " + t.code, 72, 150);
+  ctx.font = "800 84px 'M PLUS Rounded 1c','Noto Sans JP',sans-serif";
+  var y = wrapText(ctx, t.name, 72, 250, W - 144, 112);
+  ctx.font = "700 42px 'Noto Sans JP',sans-serif";
+  y = wrapText(ctx, t.tagline, 72, y + 16, W - 144, 62);
+  y += 44;
+  ctx.fillStyle = "rgba(255,255,255,0.18)";
+  var boxY = y, boxH = 430;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(72, boxY, W - 144, boxH, 36); else ctx.rect(72, boxY, W - 144, boxH);
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.font = "900 38px 'Noto Sans JP',sans-serif";
+  ctx.fillText("このタイプのあるある", 112, boxY + 40);
+  ctx.font = "700 40px 'Noto Sans JP',sans-serif";
+  var ay = boxY + 118;
+  t.aruaru.forEach(function(a){
+    ay = wrapText(ctx, "✓ " + a, 112, ay, W - 224, 58) + 18;
+  });
+  ctx.font = "900 40px 'Noto Sans JP',sans-serif";
+  ctx.fillText(t.keywords.map(function(k){ return "#" + k; }).join("  "), 72, H - 170);
+  ctx.font = "700 36px 'Noto Sans JP',sans-serif";
+  ctx.fillText("あなたの土日タイプは？ #週末の過ごし方診断", 72, H - 104);
+  var a = document.createElement("a");
+  a.download = "weekend-type-" + t.code + ".png";
+  a.href = cv.toDataURL("image/png");
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast("結果カードを保存しました");
+});
+
+/* ---- compatibility ---- */
+var BEST = { "ASAH-FREE":96, "ASAH-WAIW":93, "HOME-SOLO":95, "HOME-OSHI":91,
+  "OSHI-SOLO":92, "WAIW-FREE":94, "PLAN-TASK":95, "PLAN-ASAH":90,
+  "TASK-HOME":89, "FREE-WAIW":94, "SOLO-HOME":95, "FREE-ASAH":96 };
+var PAIR_NOTES = {
+  "ASAH-FREE":"思い立ったら即出発のふたり。行き先は当日のノリで決めて大正解。",
+  "HOME-SOLO":"静かな週末を尊重し合える組み合わせ。同じ空間で別々に過ごすのが心地いい。",
+  "PLAN-TASK":"段取り最強コンビ。旅行も引っ越しも、このふたりなら完璧。",
+  "WAIW-FREE":"集まれば何かが起きる。予定はゆるく、笑いは多めが正解。",
+  "OSHI-SOLO":"好きなものに没頭する時間を邪魔しない、平和な関係。",
+  "HOME-OSHI":"おうちで推し活三昧。巣作りと没頭が合体した最強のインドア週末。"
+};
+function compat(a, b){
+  if (a.code === b.code) return { pct:88, note:"同じタイプ同士。週末のペースが合うので、一緒にいて一番ラクな組み合わせ。たまに新しい過ごし方を試すとマンネリ防止に。" };
+  var key1 = a.code + "-" + b.code, key2 = b.code + "-" + a.code;
+  var pct = BEST[key1] || BEST[key2];
+  if (!pct){
+    var seed = 0, s = [a.code, b.code].sort().join("");
+    for (var i = 0; i < s.length; i++) seed += s.charCodeAt(i) * (i + 3);
+    pct = 62 + (seed % 24);
+  }
+  var note = PAIR_NOTES[key1] || PAIR_NOTES[key2];
+  if (!note){
+    if (pct >= 85) note = "週末の価値観がかなり合うふたり。土曜はアクティブに、日曜はゆっくり、と役割分担すると完璧。";
+    else if (pct >= 75) note = "過ごし方は少し違うけど、刺激し合える関係。相手の週末に月1回乗っかってみると世界が広がる。";
+    else note = "正反対だからこそ面白い組み合わせ。無理に合わせず、集合時間だけ決めて自由行動がおすすめ。";
+  }
+  return { pct:pct, note:note };
+}
+$("compat-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var code = $("compat-input").value.trim().toUpperCase();
+  var friend = null;
+  TYPES.forEach(function(t){ if (t.code === code) friend = t; });
+  if (!friend){
+    $("compat-error").classList.remove("hidden");
+    $("compat-result").classList.add("hidden");
+    return;
+  }
+  $("compat-error").classList.add("hidden");
+  var r = compat(resultType, friend);
+  $("compat-pair").textContent = resultType.code + "「" + resultType.name + "」× " + friend.code + "「" + friend.name + "」";
+  $("compat-pct").textContent = r.pct + "%";
+  $("compat-comment").textContent = r.note;
+  $("compat-result").classList.remove("hidden");
+  $("compat-result").scrollIntoView({ behavior:"smooth", block:"center" });
+});
+</script>
+</body>
+</html>

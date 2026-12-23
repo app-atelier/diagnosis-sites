@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="推し活タイプ診断｜10の質問から、あなたの推し活の楽しみ方を見ていく診断です。">
+<meta name="keywords" content="推し活タイプ診断,推し活,診断,相性診断">
+<meta property="og:title" content="推し活タイプ診断">
+<meta property="og:description" content="10の質問から、あなたの推し活の楽しみ方を見ていく診断です。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<title>推し活タイプ診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7fb; --bg2:#f3f0ff; --card:#ffffff; --ink:#2b2135; --sub:#6f6478;
+  --line:#f0e2ee; --pink:#ff4d8d; --pink-d:#e91e6f; --violet:#7c5cff; --mint:#19c2a6;
+  --amber:#ff9f1c; --sky:#2ea8ff; --shadow:0 8px 28px rgba(120,60,140,.10);
+  --radius:24px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#17111f;--bg2:#1e1730;--card:#241b33;--ink:#f7f1ff;--sub:#c3b6d6;--line:#3a2d52;--shadow:0 18px 45px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,a{min-height:44px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 72px}
+.hero{text-align:center;padding:56px 0 8px;position:relative;max-width:680px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(120,60,140,.10)}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,77,141,.18)}
+h1{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(34px,7.5vw,54px);line-height:1.25;margin:0 0 18px;letter-spacing:.01em}
+h1 .grad{background:linear-gradient(92deg,var(--pink),var(--violet) 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:15.5px;line-height:2;color:var(--sub);margin:0 auto;max-width:600px;text-align:left}
+.lead b{color:var(--ink)}
+.hero-cta{margin:32px auto 8px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;padding:16px 34px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--pink-d);color:#fff;box-shadow:0 8px 20px rgba(233,30,111,.25);min-width:min(320px,88vw)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:15px;padding:13px 24px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.meta-row span{font-size:12.5px;font-weight:700;color:var(--sub);background:color-mix(in srgb,var(--card) 85%,transparent);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+section{margin-top:54px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(24px,5.6vw,36px);margin:0 0 8px;font-weight:800}
+.sec-head p{margin:0;color:var(--sub);line-height:1.75;font-size:14.5px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,4.5vw,36px)}
+/* quiz */
+#quiz{display:none}
+#quiz.on{display:block}
+.progress-wrap{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.progress{flex:1;height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));border-radius:999px;transition:width .35s}
+.q-count{font-weight:900;font-size:14px;white-space:nowrap}
+.q-count b{color:var(--pink-d);font-size:20px}
+.q-text{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(20px,5vw,27px);font-weight:800;line-height:1.5;margin:0 0 22px}
+.opts{display:grid;gap:12px}
+@media(min-width:720px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;background:color-mix(in srgb,var(--bg) 65%,var(--card));border:2px solid var(--line);border-radius:18px;padding:17px 18px;font-size:15.5px;font-weight:700;line-height:1.6;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--pink-d)}
+.opt.sel{border-color:var(--pink);background:#fff0f6}
+@media(prefers-color-scheme:dark){.opt.sel{background:#3d2136}}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.link-btn{background:none;border:0;color:var(--sub);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;padding:10px 6px}
+.link-btn:disabled{opacity:.35;cursor:default}
+.hint{font-size:12.5px;color:var(--sub)}
+/* result */
+#result{display:none}
+#result.on{display:block}
+.result-card{max-width:560px;margin:0 auto;border-radius:34px;padding:14px;color:#fff;box-shadow:0 30px 70px rgba(90,40,130,.35);position:relative;overflow:hidden}
+.result-inner{border:2px dashed rgba(255,255,255,.65);border-radius:26px;padding:30px 26px 26px;position:relative;background:rgba(255,255,255,.10)}
+.rc-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;letter-spacing:.14em}
+.rc-code{background:rgba(255,255,255,.92);color:#2b2135;border-radius:999px;padding:5px 13px;letter-spacing:.08em}
+.rc-emoji{font-size:64px;text-align:center;margin:14px 0 2px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.rc-label{text-align:center;font-size:13px;font-weight:900;letter-spacing:.3em;opacity:.92}
+.rc-name{text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(30px,8vw,42px);font-weight:800;line-height:1.25;margin:6px 0 4px;text-shadow:0 3px 14px rgba(0,0,0,.22)}
+.rc-catch{text-align:center;font-size:15px;font-weight:700;line-height:1.7;margin:0 auto 18px;max-width:420px}
+.rc-color{display:flex;justify-content:center;gap:8px;align-items:center;font-size:13px;font-weight:900;margin-bottom:18px}
+.rc-color i{width:20px;height:20px;border-radius:50%;border:2.5px solid #fff;display:inline-block}
+.rc-aruaru{background:rgba(255,255,255,.94);color:#2b2135;border-radius:20px;padding:18px 20px}
+.rc-aruaru h3{margin:0 0 10px;font-size:13px;letter-spacing:.18em;color:#e91e6f}
+.rc-aruaru ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.rc-aruaru li{font-size:14.5px;font-weight:700;line-height:1.6;padding-left:24px;position:relative}
+.rc-aruaru li::before{content:"♥";position:absolute;left:2px;color:#ff4d8d}
+.rc-bars{margin-top:18px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 38px;gap:10px;align-items:center;font-size:12.5px;font-weight:900}
+.bar{height:10px;background:rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:999px}
+.rc-foot{text-align:center;font-size:12px;font-weight:900;letter-spacing:.12em;margin-top:20px;opacity:.95}
+.sparkle{position:absolute;pointer-events:none;opacity:.85}
+.share-box{max-width:560px;margin:22px auto 0;text-align:center}
+.share-box h3{font-family:"M PLUS Rounded 1c",sans-serif;font-size:20px;margin:0 0 6px}
+.share-box p{color:var(--sub);font-size:13.5px;margin:0 0 16px;line-height:1.7}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.share-btn{border-radius:16px;padding:15px 10px;font-weight:900;font-size:15px;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit}
+.share-x{background:#111}.share-line{background:#06c755}
+.share-sub{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+.share-sub .btn{font-size:14.5px;padding:14px 10px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#2b2135;color:#fff;font-weight:800;font-size:14px;padding:14px 22px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.3);opacity:0;transition:.3s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+/* compat */
+.compat-card{border:1.5px solid var(--line);border-radius:20px;padding:20px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.compat-card h3{margin:0 0 8px;font-size:16px}
+.compat-card p{margin:0;color:var(--sub);font-size:14px;line-height:1.8}
+.code-label{display:block;font-size:13px;color:var(--sub);font-weight:700;margin-top:16px}
+.code-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.code-row input{flex:1 1 190px;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.code-row input:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:var(--pink)}
+.code-btn{flex:1 1 150px;min-width:0;padding:14px 20px;font-size:15.5px}
+.compat-result{margin-top:16px}
+.compat-result{font-weight:800;line-height:1.8;font-size:15px}
+.compat-result .pct{font-size:34px;color:var(--pink-d);font-family:"M PLUS Rounded 1c",sans-serif}
+/* おすすめ準備 */
+.pr-label{display:inline-block;background:#ffe3ef;color:#c2185b;font-size:11px;font-weight:900;letter-spacing:.12em;border-radius:6px;padding:3px 9px;vertical-align:2px;margin-left:8px}
+@media(prefers-color-scheme:dark){.pr-label{background:#4a1f38;color:#ffb9d4}}
+.reco-box{max-width:560px;margin:28px auto 0;text-align:left}
+.reco-box h3{font-size:14.5px;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reco-box .reco-note{font-size:12px;color:var(--sub);margin:0 0 12px;line-height:1.7}
+.reco-list{display:grid;gap:9px}
+.reco-item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.reco-item .reco-icon{width:36px;height:36px;border-radius:11px;font-size:18px;flex:none}
+.reco-item h4{margin:1px 0 0;font-size:14.5px}
+.reco-item p{margin:3px 0 0;font-size:12.5px;color:var(--sub);line-height:1.65}
+.about{max-width:680px;margin:56px auto 0}
+.about h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:20px;margin:0 0 12px}
+.about p{color:var(--sub);font-size:14.5px;line-height:2;margin:0 0 14px}
+.about ul{color:var(--sub);font-size:14.5px;line-height:2;margin:0;padding-left:1.3em}
+.quiz-meta{font-size:13px;color:var(--sub)}
+footer{margin-top:60px;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.9}
+footer a{color:var(--sub)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 18px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 92%,transparent) 35%);display:none}
+.sticky-cta.on{display:block}
+.sticky-cta .btn{width:100%;max-width:560px;margin:0 auto;display:flex}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- HERO -->
+  <header class="hero">
+    <h1>推し活<span class="grad">タイプ診断</span></h1>
+    <p class="lead">推しの楽しみ方は、人によって少しずつ違います。現場で熱くなる人、じっくり考察する人、自分のペースで長く見守る人。この診断では、日常の推し活の場面を思い浮かべながら10の質問に答えていただき、あなたらしい楽しみ方の傾向を見ていきます。結果は終わるまでお楽しみです。</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" id="startBtn">診断をはじめる</button>
+      <span class="quiz-meta">全10問・約1分</span>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <h2>答え方について</h2>
+    <ul>
+      <li>各質問で、いちばん近いものをひとつ選んでください。</li>
+      <li>どちらも当てはまる場合は、普段の自分に近いほうを選んでください。</li>
+      <li>正解はありません。考えすぎず、素直に答えるのがおすすめです。</li>
+    </ul>
+  </section>
+
+  <!-- 診断 -->
+  <section id="quiz" aria-live="polite">
+    <div class="panel">
+      <div class="progress-wrap">
+        <span class="q-count">Q<b id="qNum">1</b> / 10</span>
+        <div class="progress"><i id="progBar"></i></div>
+        <span class="hint" id="progPct">0%</span>
+      </div>
+      <p class="q-text" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="quiz-foot">
+        <button class="link-btn" id="backBtn">← 前の質問へ</button>
+        <span class="hint">いちばん近いものを選んでください</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result">
+    <div class="sec-head"><h2>診断結果</h2></div>
+    <div class="result-card" id="resultCard"></div>
+
+    <div class="share-box">
+      <h3>結果を共有する</h3>
+      <p>友達にも診断してもらって、結果を見比べてみてください。</p>
+      <div class="share-grid">
+        <a class="share-btn share-x" id="shareX" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
+        <a class="share-btn share-line" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      </div>
+      <div class="share-sub">
+        <button class="btn btn-ghost" id="copyBtn">シェア文をコピー</button>
+        <button class="btn btn-ghost" id="saveImgBtn">結果カードを画像保存</button>
+      </div>
+      <div style="margin-top:11px"><button class="btn btn-ghost" id="retryBtn" style="width:100%">もう一度診断する</button></div>
+    </div>
+
+    <div class="panel" style="margin-top:34px">
+      <div class="compat-card">
+        <h3>友達との相性</h3>
+        <p>友達の結果カードにあるコードを入力すると、ふたりの推し活の相性が見られます。</p>
+        <label class="code-label" for="friendCode">友達のコード</label>
+        <div class="code-row">
+          <input id="friendCode" type="text" placeholder="例）XXXX-00" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn btn-primary code-btn" id="compatBtn">相性を見る</button>
+        </div>
+        <p class="compat-result" id="compatResult" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="reco-box" id="recoBox">
+      <h3><span id="recoTitle">このタイプにおすすめ</span><span class="pr-label" style="margin-left:0">PR</span></h3>
+      <p class="reco-note">このタイプの推し活に合いそうなものを集めました。</p>
+      <div class="reco-list" id="recoList"></div>
+    </div>
+
+  </section>
+
+  <section class="about">
+    <h2>この診断について</h2>
+    <p>この診断は、推し活の正解を決めるものではありません。自分の楽しみ方を言葉にしたり、友達との違いを知ったりするきっかけとして、気軽にお楽しみください。結果はエンターテインメントとしてご覧ください。</p>
+    <p>推しの公式とは関係のない非公式のコンテンツです。公式画像・ロゴ・キャラクター画像は使用していません。</p>
+  </section>
+
+  <footer>
+    <p>© 推し活タイプ診断</p>
+  </footer>
+</div>
+
+<div class="sticky-cta" id="stickyCta"><button class="btn btn-primary" id="stickyStart">診断をはじめる</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== タイプ定義 ===== */
+var TYPES = {
+  live:{name:'現場熱狂タイプ',code:'LIVE-01',emoji:'🔥',colorName:'情熱レッドピンク',color:'#ff2e63',
+    grad:'linear-gradient(150deg,#ff2e63,#ff7a59 60%,#ffb347)',c1:'#ff2e63',c2:'#ff7a59',
+    catch:'同じ空間で同じ空気を吸う、それが生きるエネルギー。',
+    aruaru:['開演前の会場の空気だけで泣きそうになる','配信は「代替手段」と心のどこかで思っている','終演後の余韻で1週間は生きていける'],
+    bars:[['現場熱量',98],['行動力',92],['布教力',74]],
+    good:'trip',care:'solo',picks:['goods','color','bag']},
+  trip:{name:'遠征プランナータイプ',code:'TRIP-02',emoji:'🧳',colorName:'スカイブルー',color:'#2ea8ff',
+    grad:'linear-gradient(150deg,#1e7bff,#2ea8ff 55%,#38e1c6)',c1:'#1e7bff',c2:'#38e1c6',
+    catch:'チケットが取れた瞬間、ホテルと交通の比較が始まる。',
+    aruaru:['会場周辺のホテル相場をだいたい把握している','移動時間まで含めて「遠征の思い出」と呼ぶ','現地グルメのリサーチも抜かりない'],
+    bars:[['計画力',96],['現場熱量',85],['節約術',78]],
+    good:'live',care:'stream',picks:['pouch','bag','goods']},
+  craft:{name:'デコ職人タイプ',code:'CRAFT-03',emoji:'🎀',colorName:'ドリーミーパープル',color:'#9b5cff',
+    grad:'linear-gradient(150deg,#7c5cff,#c65cff 55%,#ff8fd1)',c1:'#7c5cff',c2:'#ff8fd1',
+    catch:'うちわもトレカケースも、愛は手作業で伝わる。',
+    aruaru:['100均に行くと推し活用の素材しか見えない','完成品を写真に撮って眺める時間が至福','「作れるものは作る」がモットー'],
+    bars:[['創作力',97],['こだわり',93],['現場熱量',72]],
+    good:'collect',care:'live',picks:['deco','color','storage']},
+  collect:{name:'収集コレクタータイプ',code:'COL-04',emoji:'💎',colorName:'アンバーゴールド',color:'#ff9f1c',
+    grad:'linear-gradient(150deg,#ff8a00,#ffb347 55%,#ffd93d)',c1:'#ff8a00',c2:'#ffd93d',
+    catch:'コンプリートした棚を眺める、それが最高の景色。',
+    aruaru:['ランダムグッズの確率を冷静に計算してから引く','収納グッズのレビュー動画を延々と見てしまう','「推しの棚」が部屋の聖域になっている'],
+    bars:[['収集力',95],['整理力',84],['情報収集',88]],
+    good:'craft',care:'solo',picks:['storage','bag','color']},
+  stream:{name:'配信見守りタイプ',code:'STREAM-05',emoji:'🌙',colorName:'ミントグリーン',color:'#19c2a6',
+    grad:'linear-gradient(150deg,#0dbd9a,#38e1c6 55%,#7ce8ff)',c1:'#0dbd9a',c2:'#7ce8ff',
+    catch:'おうち最前列。自分のペースで、長く推す。',
+    aruaru:['アーカイブの見どころタイムスタンプをメモしている','現場に行かなくても愛は本物だと胸を張れる','推しの供給を静かに咀嚼する時間が好き'],
+    bars:[['継続力',94],['マイペース度',96],['考察力',76]],
+    good:'deep',care:'live',picks:['storage','deco','color']},
+  deep:{name:'考察深掘りタイプ',code:'DEEP-06',emoji:'🔍',colorName:'ミッドナイトインディゴ',color:'#4a4ae0',
+    grad:'linear-gradient(150deg,#2b2b8f,#4a4ae0 55%,#7c5cff)',c1:'#2b2b8f',c2:'#7c5cff',
+    catch:'伏線回収の瞬間、鳥肌が止まらない。',
+    aruaru:['インタビューの一言から3時間考察できる','考察メモがフォルダいっぱいに溜まっている','「解釈違い」という言葉に敏感'],
+    bars:[['考察力',98],['知識量',92],['継続力',85]],
+    good:'stream',care:'share',picks:['storage','pouch','color']},
+  share:{name:'布教プレゼンタータイプ',code:'SHARE-07',emoji:'📣',colorName:'サンセットオレンジ',color:'#ff6b35',
+    grad:'linear-gradient(150deg,#ff5e3a,#ff8a3d 55%,#ffc93d)',c1:'#ff5e3a',c2:'#ffc93d',
+    catch:'推しの魅力を語らせたら右に出る者はいない。',
+    aruaru:['布教用プレイリスト・入門動画を常備している','友達が沼落ちした報告が何より嬉しい','推しの魅力を3分でプレゼンできる'],
+    bars:[['布教力',97],['発信力',93],['現場熱量',80]],
+    good:'live',care:'deep',picks:['color','bag','goods']},
+  solo:{name:'マイペース聖域タイプ',code:'SOLO-08',emoji:'🕯️',colorName:'ラベンダーグレー',color:'#9a8fc7',
+    grad:'linear-gradient(150deg,#6f639e,#9a8fc7 55%,#c9bfe8)',c1:'#6f639e',c2:'#c9bfe8',
+    catch:'推しは私だけの聖域。静かに、深く、長く。',
+    aruaru:['職場・学校ではオタクだと気づかれていない','裏アカとクローゼットに濃密なコレクション','自分のペースを乱されると一気に冷める'],
+    bars:[['マイペース度',98],['愛の深さ',90],['防衛力',88]],
+    good:'stream',care:'share',picks:['storage','color','pouch']}
+};
+var TYPE_KEYS = Object.keys(TYPES);
+
+/* ===== 質問（10問） ===== */
+var QUESTIONS = [
+ {q:'推しに沼落ちした決定的な瞬間は？',opts:[
+   ['ライブ・現場で視線が合った（気がした）瞬間',{live:3,share:1}],
+   ['作品や歌詞の伏線に気づいた瞬間',{deep:3,stream:1}],
+   ['ビジュアルと世界観に一目惚れした瞬間',{craft:2,collect:2}],
+   ['友達に布教されて気づいたら落ちていた',{share:2,solo:1,stream:1}]]},
+ {q:'週末の理想の推し活は？',opts:[
+   ['現場・イベントに参戦して熱狂する',{live:3,trip:1}],
+   ['遠征ついでに聖地巡礼と現地グルメ',{trip:3,live:1}],
+   ['うちわやトレカケースをデコる工作時間',{craft:3,collect:1}],
+   ['おうちで配信・アーカイブをじっくり見る',{stream:3,solo:1}]]},
+ {q:'チケットが当選したら、まず何をする？',opts:[
+   ['ホテルと交通手段を即比較・予約',{trip:3}],
+   ['参戦服と推しカラーコーデを考える',{craft:2,live:2}],
+   ['セトリ予想と過去公演の考察を始める',{deep:3}],
+   ['同行者・友達に喜びを共有して布教',{share:3,live:1}]]},
+ {q:'お金の使い道として一番しっくりくるのは？',opts:[
+   ['チケット・遠征費など「体験」への投資',{live:2,trip:2}],
+   ['グッズを揃えてコレクションを完成させる',{collect:3}],
+   ['デコ素材・収納など推し活環境づくり',{craft:2,collect:1}],
+   ['無理せず長く推すため、計画的に使う',{solo:2,stream:2}]]},
+ {q:'SNSでの推し活の発信スタイルは？',opts:[
+   ['現場レポ・感想を熱く投稿する',{live:2,share:2}],
+   ['デコ作品や推しの棚の写真を投稿する',{craft:2,collect:2}],
+   ['考察・解説スレッドを書くのが好き',{deep:3}],
+   ['ほぼ見る専。自分のペースで静かに推す',{solo:3,stream:1}]]},
+ {q:'グッズ売り場でつい手が伸びるのは？',opts:[
+   ['現場で使うペンライト・タオル・うちわ',{live:3}],
+   ['ランダムグッズ（コンプを目指す）',{collect:3}],
+   ['推しカラーの小物・デコ素材',{craft:2,share:1}],
+   ['飾って眺めるアクスタ・写真・トレカ',{collect:1,solo:2,stream:1}]]},
+ {q:'推しの供給（新曲・新作・配信）が来たら？',opts:[
+   ['即チェックして感想を友達に送る',{share:3}],
+   ['じっくり味わって考察メモを書く',{deep:2,stream:2}],
+   ['関連グッズ・収納の置き場所を考える',{collect:2,craft:1}],
+   ['自分のタイミングで静かに楽しむ',{solo:3}]]},
+ {q:'遠征・旅行と推し活の関係は？',opts:[
+   ['推しのためならどこへでも行く',{trip:3,live:1}],
+   ['行くなら計画を完璧に立ててから',{trip:2,deep:1}],
+   ['近場の現場中心。遠征は特別なときだけ',{live:2,solo:1}],
+   ['配信で十分。移動より推しそのものに使いたい',{stream:3}]]},
+ {q:'友達との推し活の距離感は？',opts:[
+   ['一緒に現場に行って盛り上がりたい',{live:2,share:2}],
+   ['布教して沼仲間を増やしたい',{share:3}],
+   ['考察や感想を語り合える相手がほしい',{deep:3}],
+   ['基本ひとり。干渉されないのが一番',{solo:3}]]},
+ {q:'推し活で一番大切にしているのは？',opts:[
+   ['その場でしか味わえない熱量と一体感',{live:3}],
+   ['推しの世界観を自分なりに表現すること',{craft:3}],
+   ['コレクションと記録を積み重ねること',{collect:2,deep:1}],
+   ['無理なく長く、自分のペースで続けること',{stream:2,solo:2}]]}
+];
+
+/* ===== おすすめ準備 ===== */
+var RECOMMENDATIONS = [
+ {id:'color',icon:'🎀',bg:'#9b5cff',title:'推しカラー用品',desc:'{color}で揃える小物・参戦コーデ用品。写真でも会場でも、推しカラーが目印になる。'},
+ {id:'storage',icon:'🗄️',bg:'#ff9f1c',title:'推し活収納',desc:'トレカ・アクスタ・銀テープの保護収納。飾る用と持ち歩く一軍を分けるのがコツ。'},
+ {id:'deco',icon:'✂️',bg:'#ff4d8d',title:'デコ素材・うちわ材料',desc:'うちわ文字、トレカケース、痛バッグのデコ素材。{color}系で揃えると統一感が出る。'},
+ {id:'goods',icon:'✨',bg:'#ff2e63',title:'現場グッズ',desc:'ペンライト予備電池、双眼鏡、モバイルバッテリー。現場の満足度は小さな準備で決まる。'},
+ {id:'bag',icon:'👜',bg:'#2ea8ff',title:'痛バッグ・参戦バッグ',desc:'推しグッズが見える参戦バッグと雨カバー。{color}のバッグならコーデの主役にも。'},
+ {id:'pouch',icon:'👝',bg:'#19c2a6',title:'遠征ポーチ・便利グッズ',desc:'圧縮ポーチ、ケーブル収納、折りたたみサブバッグ。荷物を分けておくと移動がぐっと楽に。'}
+];
+
+/* ===== 状態・要素 ===== */
+var answers = new Array(QUESTIONS.length).fill(-1);
+var current = 0, resultKey = null;
+var $ = function(id){return document.getElementById(id)};
+
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
+
+/* クイズ */
+function startQuiz(){
+  answers = new Array(QUESTIONS.length).fill(-1); current = 0;
+  $('result').classList.remove('on'); $('quiz').classList.add('on');
+  $('stickyCta').classList.remove('on');
+  renderQ();
+  $('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderQ(){
+  var q = QUESTIONS[current];
+  $('qNum').textContent = current+1;
+  var pct = Math.round(current/QUESTIONS.length*100);
+  $('progBar').style.width = pct+'%'; $('progPct').textContent = pct+'%';
+  $('qText').textContent = q.q;
+  $('backBtn').disabled = current===0;
+  $('opts').innerHTML = q.opts.map(function(o,i){
+    return '<button class="opt'+(answers[current]===i?' sel':'')+'" data-i="'+i+'"><span class="k">'+'ABCD'[i]+'</span><span>'+o[0]+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call($('opts').children,function(btn){
+    btn.addEventListener('click',function(){
+      answers[current] = parseInt(btn.getAttribute('data-i'),10);
+      btn.classList.add('sel');
+      setTimeout(function(){
+        if (current < QUESTIONS.length-1){ current++; renderQ(); }
+        else finishQuiz();
+      },220);
+    });
+  });
+}
+$('backBtn').addEventListener('click',function(){ if(current>0){current--;renderQ()} });
+$('startBtn').addEventListener('click',startQuiz);
+$('stickyStart').addEventListener('click',startQuiz);
+$('retryBtn').addEventListener('click',startQuiz);
+
+function finishQuiz(){
+  var scores={}; TYPE_KEYS.forEach(function(k){scores[k]=0});
+  answers.forEach(function(a,qi){
+    var pts = QUESTIONS[qi].opts[a][1];
+    Object.keys(pts).forEach(function(k){scores[k]+=pts[k]});
+  });
+  resultKey = TYPE_KEYS.slice().sort(function(a,b){return scores[b]-scores[a]})[0];
+  $('quiz').classList.remove('on');
+  renderResult();
+  $('result').classList.add('on');
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function shareText(){
+  var t=TYPES[resultKey];
+  return '私の推し活タイプは【'+t.name+'（'+t.code+'）】'+t.emoji+'\n「'+t.catch+'」\n推しカラーは'+t.colorName+'。あなたはどのタイプ？\n#推し活タイプ診断 #推し活';
+}
+function renderResult(){
+  var t=TYPES[resultKey];
+  var sparkles='<svg class="sparkle" style="top:16px;right:22px" width="30" height="30" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff"/></svg>'
+    +'<svg class="sparkle" style="bottom:70px;left:16px" width="20" height="20" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff"/></svg>'
+    +'<svg class="sparkle" style="top:120px;left:20px" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-10-10C.4 7 2.5 3.5 6 3.5c2.2 0 3.6 1.2 6 3.4 2.4-2.2 3.8-3.4 6-3.4 3.5 0 5.6 3.5 4 7.5-2 4.5-10 10-10 10z" fill="#fff"/></svg>';
+  $('resultCard').style.background=t.grad;
+  $('resultCard').innerHTML = sparkles+'<div class="result-inner">'
+    +'<div class="rc-top"><span>推し活タイプ診断</span><span class="rc-code">'+t.code+'</span></div>'
+    +'<div class="rc-emoji">'+t.emoji+'</div>'
+    +'<div class="rc-label">あなたは</div>'
+    +'<div class="rc-name">'+t.name+'</div>'
+    +'<p class="rc-catch">「'+t.catch+'」</p>'
+    +'<div class="rc-color"><i style="background:'+t.color+'"></i>推しカラー：'+t.colorName+'</div>'
+    +'<div class="rc-aruaru"><h3>このタイプのあるある</h3><ul>'
+    + t.aruaru.map(function(a){return '<li>'+a+'</li>'}).join('')
+    +'</ul></div>'
+    +'<div class="rc-bars">'
+    + t.bars.map(function(b){return '<div class="bar-row"><span>'+b[0]+'</span><span class="bar"><i style="width:'+b[1]+'%"></i></span><span>'+b[1]+'</span></div>'}).join('')
+    +'</div>'
+    +'<div class="rc-foot">#推し活タイプ診断</div>'
+    +'</div>';
+  var txt=encodeURIComponent(shareText());
+  $('shareX').href='https://twitter.com/intent/tweet?text='+txt;
+  $('shareLine').href='https://line.me/R/msg/text/?'+txt;
+  $('friendCode').value='';
+  $('compatResult').textContent='';
+  renderRecommendations();
+}
+function compatScore(a,b){
+  if(a===b) return 88;
+  if(TYPES[a].good===b||TYPES[b].good===a) return 95;
+  if(TYPES[a].care===b||TYPES[b].care===a) return 62;
+  var seed=(a.charCodeAt(0)*7+b.charCodeAt(0)*13)%18;
+  return 72+seed;
+}
+function compatComment(a,b){
+  var s=compatScore(a,b);
+  if(a===b) return '同じタイプ同士。分かり合えるけど、熱量のぶつかり合いには注意。';
+  if(s>=90) return '推し活のペースが噛み合う最高の組み合わせ。一緒に現場へ行くと楽しさ倍増。';
+  if(s>=75) return '違いが刺激になる組み合わせ。お互いの推し方を尊重できると長続き。';
+  return '推し活の距離感が真逆かも。無理に合わせず、別々の楽しみ方を認め合うのがコツ。';
+}
+function findTypeByCode(code){
+  code = code.trim().toUpperCase();
+  for (var i=0;i<TYPE_KEYS.length;i++){
+    if (TYPES[TYPE_KEYS[i]].code === code) return TYPE_KEYS[i];
+  }
+  return null;
+}
+function renderCompat(){
+  if(!resultKey) return;
+  var code=$('friendCode').value.trim().toUpperCase();
+  if(!code){ $('compatResult').textContent='友達のコードを入力してください。'; return; }
+  var f=findTypeByCode(code);
+  if(!f){
+    $('compatResult').innerHTML='<span style="font-size:14px;color:var(--sub)">そのコードは見つかりませんでした。結果カードのコードをもう一度確認してください。</span>';
+    return;
+  }
+  $('compatResult').innerHTML='<span class="pct">'+compatScore(resultKey,f)+'%</span>　あなた × '+TYPES[f].code+'<br><span style="font-size:14px;color:var(--sub)">'+compatComment(resultKey,f)+'</span>';
+}
+$('compatBtn').addEventListener('click',renderCompat);
+$('friendCode').addEventListener('keydown',function(e){ if(e.key==='Enter') renderCompat(); });
+
+$('copyBtn').addEventListener('click',function(){
+  var txt=shareText();
+  function done(){toast('シェア文をコピーしました')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+});
+
+/* 結果カード画像保存 */
+$('saveImgBtn').addEventListener('click',function(){
+  var t=TYPES[resultKey]; if(!t) return;
+  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var x=cv.getContext('2d');
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.c1);g.addColorStop(1,t.c2);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=4;x.setLineDash([16,12]);
+  roundRect(x,44,44,W-88,H-88,48);x.stroke();x.setLineDash([]);
+  x.fillStyle='#fff';x.textAlign='center';
+  x.font='900 34px "Noto Sans JP",sans-serif';x.textAlign='left';x.fillText('推し活タイプ診断',90,130);
+  x.textAlign='right';x.fillText(t.code,W-90,130);x.textAlign='center';
+  x.font='150px sans-serif';x.fillText(t.emoji,W/2,330);
+  x.font='900 32px "Noto Sans JP",sans-serif';x.fillText('あ な た は',W/2,410);
+  x.font='800 84px "M PLUS Rounded 1c","Noto Sans JP",sans-serif';
+  wrapText(x,t.name,W/2,510,900,100);
+  x.font='700 38px "Noto Sans JP",sans-serif';
+  wrapText(x,'「'+t.catch+'」',W/2,650,860,56);
+  x.font='900 34px "Noto Sans JP",sans-serif';
+  x.fillText('推しカラー：'+t.colorName,W/2,810);
+  x.beginPath();x.arc(W/2-300,798,20,0,Math.PI*2);x.fillStyle=t.color;x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();
+  x.fillStyle='rgba(255,255,255,.95)';roundRect(x,110,860,W-220,330,36);x.fill();
+  x.fillStyle='#e91e6f';x.font='900 30px "Noto Sans JP",sans-serif';x.textAlign='left';
+  x.fillText('このタイプのあるある',160,925);
+  x.fillStyle='#2b2135';x.font='700 34px "Noto Sans JP",sans-serif';
+  t.aruaru.forEach(function(a,i){wrapText(x,'♥ '+a,160,990+i*72,W-320,46,true)});
+  x.fillStyle='#fff';x.textAlign='center';x.font='900 32px "Noto Sans JP",sans-serif';
+  x.fillText('#推し活タイプ診断 ／ あなたはどのタイプ？',W/2,1270);
+  var a=document.createElement('a');
+  a.download='oshikatsu-'+t.code+'.png';a.href=cv.toDataURL('image/png');a.click();
+  toast('結果カード画像を保存しました');
+});
+function roundRect(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+function wrapText(x,text,cx,y,maxW,lh,left){
+  var lines=[],line='';
+  for(var i=0;i<text.length;i++){var test=line+text[i];
+    if(x.measureText(test).width>maxW&&line){lines.push(line);line=text[i]}else line=test;}
+  lines.push(line);
+  lines.forEach(function(l,i){x.fillText(l,left?cx:cx,y+i*lh)});
+  return lines.length;
+}
+
+function renderRecommendations(){
+  if(!resultKey) return;
+  var t = TYPES[resultKey];
+  $('recoTitle').textContent = t.name + 'におすすめ';
+  $('recoList').innerHTML = t.picks.map(function(id){
+    var a = RECOMMENDATIONS.filter(function(r){return r.id===id})[0];
+    if(!a) return '';
+    return '<article class="reco-item">'
+      +'<div class="reco-icon" style="background:'+a.bg+'">'+a.icon+'</div>'
+      +'<div><h4>'+a.title+'</h4><p>'+a.desc.replace('{color}', t.colorName)+'</p></div></article>';
+  }).join('');
+}
+renderRecommendations();
+
+/* スティッキーCTA */
+window.addEventListener('scroll',function(){
+  var show=window.scrollY>520 && !$('quiz').classList.contains('on') && !$('result').classList.contains('on');
+  $('stickyCta').classList.toggle('on',show);
+},{passive:true});
+</script>
+</body>
+</html>

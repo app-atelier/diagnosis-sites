@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>性格コード診断｜あなたの性格を3文字で表すと？</title>
+<meta name="description" content="9問・約60秒。あなたの性格を3文字のコードで表すオリジナル診断。結果カードのシェアや友達コードとの相性比較もできます。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f4fb; --bg2:#fdf2f5; --card:#ffffff; --ink:#2d2a3a; --body:#4a4560; --sub:#76708c;
+    --line:#e8e3f3; --coral:#ef5b7f; --teal:#0d9488; --yellow:#ffc531; --violet:#7c5cff;
+    --soft:#f7f5fd; --shadow:0 12px 32px rgba(84,66,150,.10); --shadow-sm:0 4px 14px rgba(84,66,150,.08);
+    --accent:var(--violet);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16121f; --bg2:#1c1628; --card:#211b33; --ink:#f3f1fb; --body:#d8d3ea; --sub:#aaa2c4;
+      --line:#382f52; --soft:#2a2342; --shadow:0 12px 32px rgba(0,0,0,.35); --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.round{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+
+  /* ---------- hero ---------- */
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:38px 28px 32px;text-align:center;
+  }
+  .hero-tag{
+    display:inline-block;background:var(--soft);color:var(--violet);
+    border-radius:999px;padding:5px 16px;font-size:.82rem;font-weight:700;margin-bottom:16px;
+  }
+  .hero-card h1{font-size:clamp(2.2rem,8vw,3.1rem);font-weight:800;line-height:1.2;margin:0;letter-spacing:.02em}
+  .hero-card h1 .hl{color:var(--violet)}
+  .hero-card p.lead{color:var(--body);margin:18px auto 0;max-width:32em;font-size:.98rem;line-height:1.95;text-align:left}
+  @media(min-width:560px){.hero-card p.lead{text-align:center}}
+  .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 24px}
+  .meta span{background:var(--soft);border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:700;color:var(--body)}
+  .start-btn{
+    display:block;width:100%;max-width:420px;margin:0 auto;padding:16px 20px;
+    background:var(--coral);color:#fff;border:none;border-radius:999px;
+    font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.2rem;font-weight:800;
+    box-shadow:0 10px 24px rgba(239,91,127,.30);transition:transform .15s, box-shadow .15s;
+  }
+  .start-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(239,91,127,.34)}
+  .start-btn:active{transform:translateY(0);box-shadow:0 6px 16px rgba(239,91,127,.30)}
+  .note{text-align:center;color:var(--sub);font-size:.83rem;margin:14px 0 0;line-height:1.7}
+
+  /* ---------- about / axes / faq ---------- */
+  .about{margin-top:48px}
+  .about h2{font-size:1.45rem;margin:0 0 6px}
+  .about h2::after{content:"";display:block;width:38px;height:3px;border-radius:2px;background:var(--coral);margin-top:10px}
+  .about p.prose{color:var(--body);line-height:1.95;font-size:.96rem;margin:16px 0 0}
+  .axis-cards{display:grid;gap:14px;margin-top:20px}
+  .axis-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:20px 22px}
+  .axis-card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .axis-card-head .num{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--violet);color:#fff;
+    display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  }
+  .axis-card-head h3{margin:0;font-size:1.05rem}
+  .axis-card-head .letters{margin-left:auto;background:var(--soft);color:var(--violet);border-radius:999px;padding:3px 14px;font-weight:800;font-size:.85rem;letter-spacing:.08em}
+  .poles{display:grid;gap:12px}
+  @media(min-width:560px){.poles{grid-template-columns:1fr 1fr}}
+  .pole{background:var(--soft);border-radius:14px;padding:14px 16px}
+  .pole b{display:block;margin-bottom:5px;font-size:.95rem}
+  .pole p{margin:0;color:var(--body);font-size:.88rem;line-height:1.75}
+  .pole .l1{color:var(--coral)} .pole .l2{color:var(--teal)}
+  .result-list{display:grid;gap:12px;margin-top:20px}
+  @media(min-width:560px){.result-list{grid-template-columns:1fr 1fr}}
+  .result-item{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:16px 18px}
+  .result-item h3{margin:0 0 6px;font-size:.98rem}
+  .result-item p{margin:0;color:var(--body);font-size:.88rem;line-height:1.75}
+  .faq{display:grid;gap:10px;margin-top:20px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:4px 20px}
+  .faq summary{font-weight:700;padding:14px 0;cursor:pointer;line-height:1.6}
+  .faq details p{margin:0 0 16px;color:var(--body);font-size:.92rem;line-height:1.85}
+  .cta-card{
+    margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:30px 24px;text-align:center;
+  }
+  .cta-card h2{margin:0 0 8px;font-size:1.3rem}
+  .cta-card p{color:var(--body);margin:0 0 20px;line-height:1.85;font-size:.94rem}
+
+  /* ---------- quiz ---------- */
+  .hidden{display:none !important}
+  .progress-row{display:flex;align-items:center;gap:12px;margin:10px 0 20px}
+  .progress-track{flex:1;height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:var(--violet);border-radius:999px;transition:width .35s ease}
+  .progress-num{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;white-space:nowrap;color:var(--sub)}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px 24px}
+  .qnum{font-size:.8rem;font-weight:700;color:var(--violet)}
+  .qtext{font-size:clamp(1.25rem,5vw,1.55rem);font-weight:800;line-height:1.55;margin:8px 0 22px}
+  .choices{display:grid;gap:12px}
+  .choice{
+    text-align:left;background:var(--card);color:var(--ink);
+    border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;
+    display:flex;gap:14px;align-items:flex-start;width:100%;
+    transition:border-color .15s, background .15s;
+  }
+  .choice:hover{border-color:var(--violet);background:var(--soft)}
+  .choice:active{background:var(--soft)}
+  .choice .ab{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+  }
+  .choice:nth-child(1) .ab{background:rgba(239,91,127,.14);color:var(--coral)}
+  .choice:nth-child(2) .ab{background:rgba(13,148,136,.14);color:var(--teal)}
+  .choice .ct{font-weight:700;font-size:1.02rem;line-height:1.55;padding-top:5px}
+  .choice .cs{display:block;font-weight:400;color:var(--sub);font-size:.85rem;margin-top:3px;line-height:1.6}
+  .back-btn{background:none;border:none;color:var(--sub);font-weight:700;padding:10px 6px;margin-top:14px}
+  .fade{animation:fadein .3s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.fade{animation:none}.progress-fill{transition:none}}
+
+  /* ---------- result ---------- */
+  .result-head{text-align:center;margin:6px 0 18px}
+  .result-head .rlabel{font-weight:700;color:var(--sub);font-size:.9rem}
+  .result-card{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .rc-top{background:var(--accent);color:#fff;padding:30px 22px 24px;text-align:center}
+  .barcode{display:flex;gap:3px;justify-content:center;align-items:flex-end;height:22px;margin-bottom:10px;opacity:.85}
+  .barcode i{display:block;background:#fff;width:4px;border-radius:2px}
+  .barcode i:nth-child(3n){width:8px}
+  .rc-code{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(3.6rem,16vw,5.2rem);font-weight:800;letter-spacing:.12em;line-height:1.05}
+  .rc-name{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(1.4rem,6vw,1.9rem);font-weight:800;margin-top:6px}
+  .rc-catch{margin:10px auto 0;max-width:30em;font-size:.95rem;line-height:1.75;opacity:.96}
+  .rc-body{padding:24px}
+  .rc-body h3{margin:0 0 12px;font-size:1.05rem}
+  .aruaru{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .aruaru li{background:var(--soft);border-radius:14px;padding:12px 14px 12px 44px;position:relative;line-height:1.65;font-size:.95rem;color:var(--body)}
+  .aruaru li::before{content:"✓";position:absolute;left:13px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+  .axes{margin-top:22px;display:grid;gap:14px}
+  .axis .axis-labels{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:5px;color:var(--sub)}
+  .axis .axis-labels .win{color:var(--accent)}
+  .axis-track{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;display:flex}
+  .axis-fill{height:100%;background:var(--accent);transition:width .8s ease}
+  .axis-fill.right{margin-left:auto}
+  .advice{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px;line-height:1.8;font-size:.95rem;color:var(--body)}
+  .advice b{color:var(--accent)}
+
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
+  .act-btn{
+    border:1px solid var(--line);border-radius:16px;padding:15px 10px;font-weight:800;
+    font-family:"M PLUS Rounded 1c",sans-serif;font-size:1rem;background:var(--card);color:var(--ink);
+    box-shadow:var(--shadow-sm);transition:transform .12s;
+  }
+  .act-btn:hover{transform:translateY(-1px)}
+  .act-btn:active{transform:translateY(0)}
+  .act-btn.x{background:#2d2a3a;color:#fff;border-color:#2d2a3a}
+  .act-btn.line{background:#06c755;color:#fff;border-color:#06c755}
+  .act-btn.wide{grid-column:1/-1}
+  .toast{text-align:center;font-weight:700;color:var(--teal);min-height:1.5em;margin:8px 0 0;font-size:.9rem}
+
+  /* ---------- compatibility ---------- */
+  .compat{
+    margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:26px 24px;
+  }
+  .compat h2{margin:0 0 6px;font-size:1.35rem}
+  .compat p{color:var(--body);margin:0 0 16px;line-height:1.8;font-size:.93rem}
+  .compat-row{display:flex;gap:10px;flex-wrap:wrap}
+  .compat input{
+    flex:1;min-width:150px;font:inherit;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+    font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;text-align:center;
+    padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);
+    min-height:56px;
+  }
+  .compat input:focus{outline:2px solid var(--violet);outline-offset:2px}
+  .compat-go{
+    background:var(--violet);color:#fff;border:none;border-radius:14px;
+    padding:12px 22px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.05rem;
+    box-shadow:0 8px 20px rgba(124,92,255,.28);
+  }
+  .compat-error{color:var(--coral);font-weight:700;font-size:.88rem;margin-top:10px;min-height:1.3em}
+  .compat-result{margin-top:8px;text-align:center}
+  .compat-vs{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.15rem;line-height:1.7}
+  .compat-score{font-family:"M PLUS Rounded 1c",sans-serif;font-size:3.6rem;font-weight:800;line-height:1.15;color:var(--coral)}
+  .compat-score small{font-size:1.3rem}
+  .compat-rank{display:inline-block;background:var(--yellow);color:#2d2a3a;border-radius:999px;padding:4px 16px;font-weight:800;font-size:.9rem}
+  .compat-msg{text-align:left;line-height:1.85;margin:16px 0 0;font-size:.95rem;color:var(--body)}
+  .compat-share{margin-top:16px;width:100%}
+
+  /* ---------- PR ---------- */
+  .pr{margin-top:34px}
+  .pr h2{font-size:1rem;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .pr-badge{background:var(--sub);color:#fff;font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 8px;letter-spacing:.1em}
+  .pr p.pr-sub{color:var(--sub);font-size:.82rem;margin:0 0 12px}
+  .pr-list{display:grid;gap:10px}
+  @media(min-width:620px){.pr-list{grid-template-columns:repeat(3,1fr)}}
+  .pr-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm)}
+  .pr-item .pr-tag{font-size:.7rem;font-weight:800;color:var(--violet);letter-spacing:.08em}
+  .pr-item h3{margin:5px 0 6px;font-size:.95rem;line-height:1.5}
+  .pr-item p{margin:0;color:var(--sub);font-size:.82rem;line-height:1.65}
+
+  footer{margin-top:44px;text-align:center;color:var(--sub);font-size:.78rem;line-height:1.85}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== スタート ===== -->
+  <section id="screen-start">
+    <div class="hero-card">
+      <span class="hero-tag">性格診断</span>
+      <h1>性格<span class="hl">コード</span>診断</h1>
+      <p class="lead">日常の場面についての9つの質問に答えると、あなたの性格の傾向が3文字のコードとタイプ名でわかります。結果では「あるある」や強み・気をつけたい点、友達のコードとの相性も見られます。</p>
+      <div class="meta">
+        <span>全9問</span>
+        <span>約1分</span>
+        <span>全8タイプ</span>
+      </div>
+      <button class="start-btn" type="button" data-start>診断スタート</button>
+      <p class="note">深く考えず、普段の自分に近いほうを選んでください。</p>
+    </div>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">性格コード診断とは</h2>
+      <p class="prose">性格コード診断は、人の個性を「人との関わり方」「物事の決め方」「進め方」という3つの視点でとらえ、その組み合わせから8つのタイプに分けて、性格の傾向を読み解く診断です。それぞれの視点には2つの方向があり、1文字ずつ並べた3文字が、あなたのコードになります。</p>
+      <p class="prose">「あなたはこういう人」と決めつけるものではなく、自分の考え方や行動のクセを知ったり、人との違いを楽しんだりするための手がかりとして使ってみてください。質問はどれも日常の場面ばかりなので、直感で答えていくうちに、あっという間に終わります。</p>
+    </section>
+
+    <section class="about" aria-labelledby="axes-title">
+      <h2 id="axes-title">コードをつくる3つの指標</h2>
+      <p class="prose">結果に表示される3文字は、それぞれの指標であなたがどちらに寄っているかを表しています。意味を知っておくと、結果がぐっと読みやすくなります。</p>
+      <div class="axis-cards">
+        <div class="axis-card">
+          <div class="axis-card-head"><span class="num">1</span><h3>人との関わり方</h3><span class="letters">O ⇄ D</span></div>
+          <div class="poles">
+            <div class="pole"><b><span class="l1">O</span> オープン</b><p>人と過ごすことで元気が湧き、気持ちを外へ向けるのが得意なタイプです。</p></div>
+            <div class="pole"><b><span class="l2">D</span> ディープ</b><p>ひとりの時間でしっかり充電し、物事をじっくり味わうタイプです。</p></div>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-card-head"><span class="num">2</span><h3>物事の決め方</h3><span class="letters">L ⇄ H</span></div>
+          <div class="poles">
+            <div class="pole"><b><span class="l1">L</span> ロジック</b><p>理由や数字を確かめて、納得してから決めたいタイプです。</p></div>
+            <div class="pole"><b><span class="l2">H</span> ハート</b><p>ときめきや人の気持ちを大切にして、感覚で決めるタイプです。</p></div>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-card-head"><span class="num">3</span><h3>物事の進め方</h3><span class="letters">P ⇄ F</span></div>
+          <div class="poles">
+            <div class="pole"><b><span class="l1">P</span> プラン</b><p>先の見通しを立てて、段取りよく進めると安心するタイプです。</p></div>
+            <div class="pole"><b><span class="l2">F</span> フロー</b><p>その場の流れに合わせて、柔軟に動くのが心地よいタイプです。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="result-title">
+      <h2 id="result-title">結果でわかること</h2>
+      <div class="result-list">
+        <div class="result-item"><h3>コードとタイプ名</h3><p>3文字のコードと、それを表すタイプ名がカードで表示されます。</p></div>
+        <div class="result-item"><h3>このタイプのあるある</h3><p>日常でついやってしまう行動や、周りから言われがちなことを紹介します。</p></div>
+        <div class="result-item"><h3>指標のバランス</h3><p>3つの指標それぞれで、どちらにどれくらい寄っているかが割合でわかります。</p></div>
+        <div class="result-item"><h3>友達との相性</h3><p>友達のコードを入力すると、2人の相性と、うまくいくコツが見られます。</p></div>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <div class="faq">
+        <details>
+          <summary>結果は当たりますか？</summary>
+          <p>性格診断は、あなたを決めつけるものではなく、傾向を知るための手がかりです。同じタイプでも一人ひとり違いますし、その日の気分で答えが変わることもあります。「こういう面があるかも」と、自分を見つめ直すきっかけとして気軽にご覧ください。</p>
+        </details>
+        <details>
+          <summary>何問ありますか？どのくらい時間がかかりますか？</summary>
+          <p>質問は全9問です。日常の場面について、2つの選択肢から近いほうを選ぶだけなので、約1分で診断できます。</p>
+        </details>
+        <details>
+          <summary>結果はシェアできますか？</summary>
+          <p>診断が終わると、あなたのコードとタイプ名の結果カードが表示されます。XやLINEへのシェア、結果画像の保存ができますので、友達とコードを見せ合って、相性比較も楽しんでみてください。</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="cta-card">
+      <h2>さっそく診断してみる</h2>
+      <p>9つの質問に、直感で答えるだけです。<br>あなたの性格は、どんな3文字になるでしょうか。</p>
+      <button class="start-btn" type="button" data-start>診断スタート</button>
+    </div>
+  </section>
+
+  <!-- ===== 質問 ===== -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-num" id="progress-num">Q1 / 9</div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <h2 class="qtext" id="qtext"></h2>
+      <div class="choices" id="choices"></div>
+    </div>
+    <button class="back-btn hidden" id="btn-back" type="button">← ひとつ前の質問に戻る</button>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="result-head">
+      <div class="rlabel">診断結果</div>
+    </div>
+
+    <article class="result-card" id="result-card">
+      <div class="rc-top">
+        <div class="barcode" aria-hidden="true"><i style="height:100%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:100%"></i><i style="height:65%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:100%"></i></div>
+        <div class="rc-code" id="rc-code">---</div>
+        <div class="rc-name" id="rc-name"></div>
+        <p class="rc-catch" id="rc-catch"></p>
+      </div>
+      <div class="rc-body">
+        <h3>このタイプのあるある</h3>
+        <ul class="aruaru" id="rc-aruaru"></ul>
+        <div class="axes" id="rc-axes"></div>
+        <p class="advice" id="rc-advice"></p>
+      </div>
+    </article>
+
+    <div class="actions">
+      <button class="act-btn x" id="btn-share-x" type="button">Xでシェア</button>
+      <button class="act-btn line" id="btn-share-line" type="button">LINEで送る</button>
+      <button class="act-btn" id="btn-copy" type="button">シェア文をコピー</button>
+      <button class="act-btn" id="btn-save" type="button">結果画像を保存</button>
+      <button class="act-btn wide" id="btn-redo" type="button">もう一度診断する</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+
+    <section class="compat" aria-labelledby="compat-title">
+      <h2 id="compat-title">友達と相性比較</h2>
+      <p>友達の性格コード（3文字）を入力すると、あなたとの相性がわかります。友達にも診断してもらって、コードを聞いてみてください。</p>
+      <form class="compat-row" id="compat-form">
+        <input id="compat-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+               maxlength="3" placeholder="例：OLP" aria-label="友達の性格コード（3文字）">
+        <button class="compat-go" type="submit">相性を見る</button>
+      </form>
+      <p class="compat-error" id="compat-error" role="alert"></p>
+      <div class="compat-result hidden" id="compat-result">
+        <div class="compat-vs" id="compat-vs"></div>
+        <div class="compat-score" id="compat-score"></div>
+        <span class="compat-rank" id="compat-rank"></span>
+        <p class="compat-msg" id="compat-msg"></p>
+        <button class="act-btn compat-share" id="btn-compat-copy" type="button">相性結果をコピー</button>
+      </div>
+    </section>
+
+    <section class="pr" aria-labelledby="pr-title">
+      <h2 id="pr-title"><span class="pr-badge">PR</span><span id="pr-heading">あなたにおすすめ</span></h2>
+      <p class="pr-sub">タイプに合わせて選んだアイテム・サービスのご紹介です。</p>
+      <div class="pr-list" id="pr-list"></div>
+    </section>
+  </section>
+
+  <footer>
+    <p>性格コード診断は、日常の選択から性格の傾向を楽しむためのオリジナル診断です。<br>MBTI®公式の検査とは関係がなく、心理検査としての正確さを保証するものではありません。</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 軸: 0=O(オープン)/D(ディープ) 1=L(ロジック)/H(ハート) 2=P(プラン)/F(フロー) */
+  var QUESTIONS = [
+    { axis:0, text:"休日の朝、目が覚めたらまず思うのは？",
+      a:{t:"友達を誘ってどこか出かけたい", s:"誰かと過ごすとエネルギーが湧く", pole:"O"},
+      b:{t:"今日は自分の世界に没頭したい", s:"ひとり時間でしっかり充電する", pole:"D"} },
+    { axis:1, text:"欲しいものが2つあって迷ったら、決め手は？",
+      a:{t:"スペックとコスパを比較して決める", s:"レビューや数字を見て納得したい", pole:"L"},
+      b:{t:"ときめいたほうを選ぶ", s:"「なんか好き」という感覚を信じる", pole:"H"} },
+    { axis:2, text:"旅行の計画を立てるとき、あなたは？",
+      a:{t:"行きたい場所と時間をざっくり決めておく", s:"予定が見えていると安心する", pole:"P"},
+      b:{t:"現地の気分で決めるのが楽しい", s:"偶然の出会いこそ旅の醍醐味", pole:"F"} },
+    { axis:0, text:"グループで集まったときの自分の役割は？",
+      a:{t:"話題を振ったり場を回したりする", s:"気づけば中心で話していることが多い", pole:"O"},
+      b:{t:"聞き役・観察役に回ることが多い", s:"みんなの様子を見ているのが好き", pole:"D"} },
+    { axis:1, text:"友達から悩み相談を受けたとき、まずすることは？",
+      a:{t:"解決策や選択肢を一緒に考える", s:"「こうしたらどう？」が自然に出る", pole:"L"},
+      b:{t:"とにかく気持ちに寄り添って聞く", s:"答えより、わかってもらうことが大事", pole:"H"} },
+    { axis:2, text:"締切のある作業、進め方は？",
+      a:{t:"早めに始めてコツコツ進める", s:"ギリギリは心臓に悪い", pole:"P"},
+      b:{t:"締切直前の集中力で一気に仕上げる", s:"追い込まれてからが本番", pole:"F"} },
+    { axis:0, text:"SNSとの付き合い方は？",
+      a:{t:"日常や推しを発信するのが楽しい", s:"反応をもらえると嬉しい", pole:"O"},
+      b:{t:"見る専・保存専で静かに楽しむ", s:"発信はたまに、で十分", pole:"D"} },
+    { axis:1, text:"映画や物語で心を掴まれるのは？",
+      a:{t:"伏線回収や構成の巧さ", s:"「なるほど！」という知的快感", pole:"L"},
+      b:{t:"登場人物の気持ちの動き", s:"気づけば感情移入して泣いている", pole:"H"} },
+    { axis:2, text:"部屋やデスクの状態は？",
+      a:{t:"物の定位置が決まっていて整っている", s:"探し物が少ないのが快適", pole:"P"},
+      b:{t:"散らかって見えても、どこに何があるか把握している", s:"自分のルールで回っている", pole:"F"} }
+  ];
+
+  var AXES = [
+    { left:"O", leftName:"オープン", right:"D", rightName:"ディープ" },
+    { left:"L", leftName:"ロジック", right:"H", rightName:"ハート" },
+    { left:"P", leftName:"プラン",   right:"F", rightName:"フロー" }
+  ];
+
+  var TYPES = {
+    "OLP": { name:"司令塔プロデューサー", color:"#7c5cff",
+      catch:"場を読み、段取りを組み、みんなをゴールまで連れていく頼れる司令塔。",
+      aruaru:["グループ旅行のしおり、気づけば自分が作っている",
+              "「とりあえず決めよう」と議論を着地させるのが得意",
+              "予定が崩れても代替案がすぐ浮かぶ"],
+      advice:"<b>強み：</b>推進力と段取り力。<b>気をつけたい点：</b>全部背負い込みがち。たまには人に任せて、自分の充電時間も予定に入れてみて。",
+      pr:[["タスク管理アプリ","予定・ToDo・共有をひとつに。段取り上手なあなたの司令室に。","効率化"],
+          ["高機能ビジネスバッグ","PCも小物も定位置に収まる収納力で、移動中もスマートに。","ガジェット"],
+          ["チーム運営の実践書","人を動かす段取りと伝え方を、現場目線で学べる一冊。","学び"]] },
+    "OLF": { name:"現場の切り込み隊長", color:"#ff5a76",
+      catch:"考えるより先に動く。現場の空気を変える突破力が武器。",
+      aruaru:["「まずやってみよう」が口癖",
+              "トラブルのときほど冷静に、でも大胆に動ける",
+              "計画書より現場の肌感覚を信じている"],
+      advice:"<b>強み：</b>初動の速さと度胸。<b>気をつけたい点：</b>勢いで進めて後工程が大変になることも。着手前に30秒だけ全体像を確認すると無敵。",
+      pr:[["アクションカメラ","思い立ったらすぐ撮れる。あなたの現場の熱量をそのまま記録。","ガジェット"],
+          ["速乾スポーツウェア","動き回る日も快適。洗ってすぐ乾くので連日使いもOK。","ファッション"],
+          ["意思決定の入門書","直感の速さに根拠を足して、判断の精度を上げる一冊。","学び"]] },
+    "OHP": { name:"みんなのムードメーカー", color:"#f59e0b",
+      catch:"その場にいるだけで空気が明るくなる、計画上手な盛り上げ役。",
+      aruaru:["誕生日や記念日を覚えていて、サプライズを仕掛けがち",
+              "飲み会の店選びと予約はだいたい自分",
+              "誰かが輪から外れていると、さりげなく声をかける"],
+      advice:"<b>強み：</b>人を喜ばせる企画力と気配り。<b>気をつけたい点：</b>みんなを優先して自分の希望は後回しになりがち。自分の「やりたい」も予定に入れて。",
+      pr:[["パーティーグッズ","集まりを一気に華やかに。写真映えする小物で盛り上がり倍増。","イベント"],
+          ["ギフトカタログ","相手に合わせて選べる贈り物。サプライズの強い味方。","ギフト"],
+          ["写真プリントサービス","みんなとの思い出を形に。アルバム作りがはかどります。","思い出"]] },
+    "OHF": { name:"天然バズメーカー", color:"#ec4899",
+      catch:"何気ない一言や行動が、なぜか周りを巻き込んで大きな波になる。",
+      aruaru:["思いつきで始めたことが、いつの間にかみんなの恒例行事に",
+              "笑いのツボが独特で、説明できない面白さがある",
+              "予定は未定。でも結果的に楽しい一日になっている"],
+      advice:"<b>強み：</b>人を惹きつける天性の明るさ。<b>気をつけたい点：</b>約束や締切はうっかり忘れがち。リマインダーを味方につけると安心感もプラス。",
+      pr:[["スマホ用リングライト","発信のクオリティが一段アップ。盛れる光でバズを後押し。","発信"],
+          ["推し活グッズ収納","増えていくグッズを可愛く整理。見せる収納で気分も上がる。","推し活"],
+          ["動画編集アプリ","直感操作でサクッと編集。思いつきをすぐ形にできます。","発信"]] },
+    "DLP": { name:"静かな戦略家", color:"#2563eb",
+      catch:"表には出ないけれど、頭の中では何手も先まで盤面が見えている。",
+      aruaru:["発言は少ないが、言うときは核心を突く",
+              "買う前に比較表を頭の中で作っている",
+              "ひとりの時間がないと、静かにバッテリー切れになる"],
+      advice:"<b>強み：</b>分析力と先読み力。<b>気をつけたい点：</b>考えがまとまるまで黙ってしまい、誤解されることも。途中経過を一言共有すると伝わりやすい。",
+      pr:[["ノイズキャンセリングイヤホン","周りの音を消して、自分の思考に集中できる静けさを。","ガジェット"],
+          ["電子書籍リーダー","目に優しく大量の本を持ち歩ける。読書の相棒に。","学び"],
+          ["思考整理ノートアプリ","頭の中の盤面をそのまま図に。戦略の言語化が進みます。","効率化"]] },
+    "DLF": { name:"マイペース研究者", color:"#00a99a",
+      catch:"好きなことを、好きなペースで、どこまでも深掘りする探求者。",
+      aruaru:["ハマると関連情報を片っ端から調べ尽くす",
+              "「それ、知ってる」が多いのはだいたい深夜の調べ物の成果",
+              "興味のないことには驚くほど無頓着"],
+      advice:"<b>強み：</b>没頭力と知識の深さ。<b>気をつけたい点：</b>深掘りしすぎてアウトプットが後回しに。小さく発信すると、仲間が見つかるかも。",
+      pr:[["オンライン講座","気になる分野を体系的に学べる。深掘り欲を満たす講座が豊富。","学び"],
+          ["高性能キーボード","長時間の調べ物・執筆も快適な打鍵感。作業環境を格上げ。","ガジェット"],
+          ["資料整理クラウド","集めた情報をタグで整理。あとから探す手間が激減します。","効率化"]] },
+    "DHP": { name:"寄り添いカウンセラー", color:"#8b5cf6",
+      catch:"人の気持ちの変化に敏感で、安心できる居場所を作るのが上手。",
+      aruaru:["相談を受けることが多く、秘密もたくさん預かっている",
+              "相手の好みや苦手をよく覚えている",
+              "自分のことより、まず周りの様子が気になる"],
+      advice:"<b>強み：</b>共感力と信頼感。<b>気をつけたい点：</b>人の感情を受け止めすぎて疲れてしまうことも。自分の気持ちを置く場所も作ってあげて。",
+      pr:[["アロマディフューザー","部屋の空気を整えて、ほっと一息つける時間を。","リラックス"],
+          ["手帳・ジャーナル","気持ちを書き出して整理する習慣に。心のメンテナンスに。","セルフケア"],
+          ["ハーブティーセット","誰かとゆっくり話す時間のお供に。ほっとする一杯を。","リラックス"]] },
+    "DHF": { name:"夢想アーティスト", color:"#db2777",
+      catch:"頭の中にいつも物語やイメージが流れている、感性の人。",
+      aruaru:["ぼーっとしているようで、頭の中は大忙し",
+              "色・音・言葉の組み合わせに人一倍敏感",
+              "締切前夜に突然、最高のアイデアが降りてくる"],
+      advice:"<b>強み：</b>独創的な感性と発想力。<b>気をつけたい点：</b>現実の手続きや片付けが苦手分野。仕組み化できる部分はツールに任せて、感性に集中を。",
+      pr:[["水彩・イラスト画材セット","思い浮かんだイメージをすぐ形に。発色の良さが創作を後押し。","創作"],
+          ["音楽制作アプリ","頭の中のメロディをその場で記録・編集できる手軽さ。","創作"],
+          ["美術館・展覧会チケット","本物の作品に触れて感性を刺激。次のアイデアの種に。","体験"]] }
+  };
+
+  var state = { idx:0, answers:[] }; /* answers: pole letters */
+  var myCode = null, myType = null, compatText = "";
+
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+      $(s).classList.toggle("hidden", s !== id);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[state.idx];
+    $("progress-fill").style.width = (state.idx / QUESTIONS.length * 100) + "%";
+    $("progress-num").textContent = "Q" + (state.idx + 1) + " / " + QUESTIONS.length;
+    $("qnum").textContent = "QUESTION " + ("0" + (state.idx + 1)).slice(-2);
+    $("qtext").textContent = q.text;
+    var box = $("choices");
+    box.innerHTML = "";
+    [q.a, q.b].forEach(function(opt, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.innerHTML = '<span class="ab">' + (i === 0 ? "A" : "B") + '</span>' +
+        '<span class="ct">' + opt.t + '<span class="cs">' + opt.s + '</span></span>';
+      btn.addEventListener("click", function(){ answer(opt.pole); });
+      box.appendChild(btn);
+    });
+    $("btn-back").classList.toggle("hidden", state.idx === 0);
+    var card = $("qcard");
+    card.classList.remove("fade"); void card.offsetWidth; card.classList.add("fade");
+  }
+
+  function answer(pole){
+    state.answers[state.idx] = pole;
+    if (state.idx < QUESTIONS.length - 1){
+      state.idx++;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  }
+
+  function computeCode(answers){
+    return AXES.map(function(axis, i){
+      var left = 0, right = 0;
+      QUESTIONS.forEach(function(q, qi){
+        if (q.axis !== i) return;
+        if (answers[qi] === axis.left) left++; else right++;
+      });
+      return { letter: left >= right ? axis.left : axis.right, left:left, right:right };
+    });
+  }
+
+  function finish(){
+    var parts = computeCode(state.answers);
+    myCode = parts.map(function(p){ return p.letter; }).join("");
+    myType = TYPES[myCode];
+    document.documentElement.style.setProperty("--accent", myType.color);
+
+    $("rc-code").textContent = myCode;
+    $("rc-name").textContent = myType.name;
+    $("rc-catch").textContent = myType.catch;
+
+    var ul = $("rc-aruaru"); ul.innerHTML = "";
+    myType.aruaru.forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
+    });
+
+    var axesBox = $("rc-axes"); axesBox.innerHTML = "";
+    parts.forEach(function(p, i){
+      var axis = AXES[i];
+      var total = p.left + p.right;
+      var leftPct = Math.round(p.left / total * 100);
+      var wrap = document.createElement("div"); wrap.className = "axis";
+      var fillSide = p.letter === axis.left
+        ? '<div class="axis-fill" style="width:' + leftPct + '%"></div>'
+        : '<div class="axis-fill right" style="width:' + (100 - leftPct) + '%"></div>';
+      wrap.innerHTML =
+        '<div class="axis-labels">' +
+          '<span class="' + (p.letter === axis.left ? "win" : "") + '">' + axis.left + " " + axis.leftName + " " + leftPct + '%</span>' +
+          '<span class="' + (p.letter === axis.right ? "win" : "") + '">' + (100 - leftPct) + "% " + axis.rightName + " " + axis.right + '</span>' +
+        '</div><div class="axis-track">' + fillSide + '</div>';
+      axesBox.appendChild(wrap);
+    });
+
+    $("rc-advice").innerHTML = myType.advice;
+    $("pr-heading").textContent = myType.name + "のあなたにおすすめ";
+    var prList = $("pr-list"); prList.innerHTML = "";
+    myType.pr.forEach(function(item){
+      var d = document.createElement("div"); d.className = "pr-item";
+      d.innerHTML = '<div class="pr-tag">PR ・ ' + item[2] + '</div><h3>' + item[0] + '</h3><p>' + item[1] + '</p>';
+      prList.appendChild(d);
+    });
+
+    $("compat-result").classList.add("hidden");
+    $("compat-error").textContent = "";
+    $("compat-input").value = "";
+    $("toast").textContent = "";
+    show("screen-result");
+  }
+
+  function shareText(){
+    return "私の性格コードは【" + myCode + "】" + myType.name + "でした！\n" +
+      myType.catch + "\n#性格コード診断";
+  }
+
+  function toast(msg){
+    $("toast").textContent = msg;
+    setTimeout(function(){ if ($("toast").textContent === msg) $("toast").textContent = ""; }, 3000);
+  }
+
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg); }
+      catch(e){ toast("コピーできませんでした。長押しで選択してコピーしてね。"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---- 結果画像の生成 ---- */
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+    var chars = text.split(""), line = "", yy = y;
+    for (var i = 0; i < chars.length; i++){
+      var test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line){
+        ctx.fillText(line, x, yy); line = chars[i]; yy += lineHeight;
+      } else { line = test; }
+    }
+    if (line) ctx.fillText(line, x, yy);
+    return yy + lineHeight;
+  }
+
+  function saveImage(){
+    var W = 1080, H = 1350;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var font = '"M PLUS Rounded 1c","Noto Sans JP",sans-serif';
+
+    ctx.fillStyle = myType.color; ctx.fillRect(0, 0, W, H);
+    /* ドット柄 */
+    ctx.fillStyle = "rgba(255,255,255,.18)";
+    for (var dx = 40; dx < W; dx += 64)
+      for (var dy = 40; dy < H; dy += 64){
+        ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+    /* 白カード */
+    var cx = 70, cy = 90, cw = W - 140, ch = H - 180, r = 48;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(cx + r, cy);
+    ctx.arcTo(cx + cw, cy, cx + cw, cy + ch, r);
+    ctx.arcTo(cx + cw, cy + ch, cx, cy + ch, r);
+    ctx.arcTo(cx, cy + ch, cx, cy, r);
+    ctx.arcTo(cx, cy, cx + cw, cy, r);
+    ctx.closePath(); ctx.fill();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#5b6584";
+    ctx.font = "700 34px " + font;
+    ctx.fillText("性 格 コ ー ド 診 断", W / 2, cy + 90);
+
+    ctx.fillStyle = myType.color;
+    ctx.font = "800 230px " + font;
+    ctx.fillText(myCode, W / 2, cy + 330);
+
+    ctx.fillStyle = "#17203a";
+    ctx.font = "800 72px " + font;
+    ctx.fillText(myType.name, W / 2, cy + 440);
+
+    ctx.font = "500 40px " + font;
+    ctx.fillStyle = "#3c4568";
+    var y = wrapText(ctx, myType.catch, W / 2, cy + 530, cw - 140, 58);
+
+    y += 30;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#17203a";
+    ctx.font = "800 42px " + font;
+    ctx.fillText("このタイプのあるある", cx + 80, y);
+    y += 30;
+    ctx.font = "500 40px " + font;
+    myType.aruaru.forEach(function(t){
+      y += 62;
+      ctx.fillStyle = myType.color;
+      ctx.beginPath(); ctx.arc(cx + 105, y - 14, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 30px " + font; ctx.textAlign = "center";
+      ctx.fillText("✓", cx + 105, y - 3);
+      ctx.textAlign = "left"; ctx.fillStyle = "#17203a"; ctx.font = "500 40px " + font;
+      y = wrapText(ctx, t, cx + 150, y, cw - 230, 56) - 20;
+    });
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#5b6584";
+    ctx.font = "700 34px " + font;
+    ctx.fillText("#性格コード診断", W / 2, cy + ch - 60);
+
+    canvas.toBlob(function(blob){
+      if (!blob){ toast("画像を作れませんでした。スクショで保存してね。"); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "seikaku-code-" + myCode + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast("結果画像を保存しました");
+    }, "image/png");
+  }
+
+  /* ---- 相性比較 ---- */
+  function compatibility(a, b){
+    /* 軸ごとの一致/不一致パターンで決まるスコアとメッセージ */
+    var same = [a[0] === b[0], a[1] === b[1], a[2] === b[2]];
+    var score, rank, msg;
+    if (a === b){
+      score = 90; rank = "鏡みたいな相性";
+      msg = "まったく同じコード同士。考え方もペースも似ているから、言葉少なでも通じ合える関係です。ただし苦手なことも同じなので、2人で沼にハマらないよう、たまに第三者の意見を入れるとバランスが取れます。";
+    } else if (same[0] && same[1] && !same[2]){
+      score = 94; rank = "最高の相棒";
+      msg = "エネルギーの向け方も判断の仕方も同じで、進め方だけが違う理想の組み合わせ。計画役と実行役、みたいに役割分担が自然に決まります。お互いのペースを尊重すれば、長く続く関係に。";
+    } else if (same[0] && !same[1] && same[2]){
+      score = 88; rank = "補い合える相性";
+      msg = "理屈派と気持ち派が、同じペースで歩める組み合わせ。片方が冷静に整理し、もう片方が場の温度を保つので、チームとしても恋人・友達としても安定感があります。意見が割れたら「どっちも正しい」を合言葉に。";
+    } else if (!same[0] && same[1] && same[2]){
+      score = 86; rank = "世界が広がる相性";
+      msg = "外向きと内向きが、価値観とペースを共有している組み合わせ。片方が新しい世界へ連れ出し、もう片方が深く味わう。1人では行かなかった場所、やらなかった体験が増えていく関係です。";
+    } else if (same[0] && !same[1] && !same[2]){
+      score = 78; rank = "刺激し合う相性";
+      msg = "似たテンションで過ごせるのに、考え方と進め方は正反対。最初は「なんでそうなるの？」の連続でも、それが新鮮な刺激になります。違いを面白がれるかどうかが鍵。";
+    } else if (!same[0] && same[1] && !same[2]){
+      score = 76; rank = "学び合える相性";
+      msg = "判断の軸は同じなのに、過ごし方とペースが違う2人。話せば分かり合えるのに、日常のリズムが合わずすれ違うことも。予定の立て方だけ先に決めておくと、ぐっと楽になります。";
+    } else if (!same[0] && !same[1] && same[2]){
+      score = 74; rank = "化学反応の相性";
+      msg = "ペースだけが同じで、あとは真逆。だからこそ一緒にいると予想外の化学反応が起きる組み合わせです。共通の趣味や目標があると、その反応は一気に良い方向へ進みます。";
+    } else {
+      score = 68; rank = "正反対だから面白い";
+      msg = "3つの軸すべてが正反対の、まさに凸と凹。価値観の違いに戸惑う場面も多いけれど、自分にないものを全部持っている相手でもあります。理解しようとする姿勢さえあれば、誰より成長できる関係に。";
+    }
+    return { score:score, rank:rank, msg:msg };
+  }
+
+  /* ---- イベント ---- */
+  document.querySelectorAll("[data-start]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state = { idx:0, answers:[] };
+      show("screen-quiz");
+      renderQuestion();
+    });
+  });
+  $("btn-back").addEventListener("click", function(){
+    if (state.idx > 0){ state.idx--; renderQuestion(); }
+  });
+  $("btn-redo").addEventListener("click", function(){
+    state = { idx:0, answers:[] };
+    show("screen-quiz");
+    renderQuestion();
+  });
+  $("btn-share-x").addEventListener("click", function(){
+    window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+  });
+  $("btn-share-line").addEventListener("click", function(){
+    window.open("https://line.me/R/msg/text/?" + encodeURIComponent(shareText()), "_blank", "noopener");
+  });
+  $("btn-copy").addEventListener("click", function(){
+    copyText(shareText(), "シェア文をコピーしました");
+  });
+  $("btn-save").addEventListener("click", function(){
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(saveImage);
+    } else { saveImage(); }
+  });
+  $("btn-compat-copy").addEventListener("click", function(){
+    if (compatText) copyText(compatText, "相性結果をコピーしました");
+  });
+
+  $("compat-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var raw = $("compat-input").value.trim().toUpperCase();
+    var friend = TYPES[raw];
+    if (!friend){
+      $("compat-error").textContent = "コードが見つかりませんでした。3文字のコード（例：OLP）を入力してください。";
+      $("compat-result").classList.add("hidden");
+      return;
+    }
+    $("compat-error").textContent = "";
+    var r = compatibility(myCode, raw);
+    $("compat-vs").innerHTML =
+      "あなた【" + myCode + "】" + myType.name + "<br>× 友達【" + raw + "】" + friend.name;
+    $("compat-score").innerHTML = r.score + "<small>点</small>";
+    $("compat-rank").textContent = r.rank;
+    $("compat-msg").textContent = r.msg;
+    $("compat-result").classList.remove("hidden");
+    compatText = "性格コード相性診断\n私【" + myCode + "】" + myType.name +
+      " × 友達【" + raw + "】" + friend.name + "\n相性 " + r.score + "点（" + r.rank + "）\n#性格コード診断";
+    $("compat-result").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+})();
+</script>
+</body>
+</html>

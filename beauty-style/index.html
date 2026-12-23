@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>垢抜けタイプ診断｜9問でわかるあなたの垢抜けの方向性</title>
+<meta name="description" content="9問・約60秒。あなたの雰囲気に合った垢抜けの方向性を8タイプで診断します。結果カードのシェアや友達との相性比較もできます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2fb; --bg2:#ece7fa; --card:#ffffff; --ink:#2b2742; --sub:#6d6789;
+    --line:#e3def2; --accent:#e85d8a; --accent2:#7c5cd6; --accent-ink:#ffffff;
+    --soft:#f1edfd; --shadow:0 18px 44px rgba(80,60,160,.14);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17142a; --bg2:#1f1a3a; --card:#241e42; --ink:#f2efff; --sub:#b3abd4;
+      --line:#3a3266; --accent:#f078a5; --accent2:#a78bfa; --soft:#2c2560;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    background:var(--bg);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+  h1,h2,h3{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif;margin:0}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+  .hidden{display:none!important}
+
+  /* ---------- start ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;
+    padding:34px 0 10px;
+  }
+  .hero-copy{text-align:left}
+  .hero-kicker{font-size:.88rem;font-weight:700;color:var(--accent);margin:0 0 14px}
+  h1.title{
+    font-family:"Zen Old Mincho",serif;
+    font-size:clamp(2.3rem,7vw,3.6rem);font-weight:900;line-height:1.32;margin:0 0 18px;
+    letter-spacing:.02em;text-wrap:balance;
+  }
+  h1.title .grad{
+    background:linear-gradient(transparent 68%, rgba(232,93,138,.32) 68%);
+    padding:0 .06em;
+  }
+  .lead{color:var(--sub);font-size:1.02rem;line-height:1.95;margin:0;max-width:480px}
+  .lead strong{color:var(--ink)}
+  .start-btn{
+    margin-top:30px;border:none;border-radius:999px;min-height:58px;
+    padding:15px 46px;font-size:1.08rem;font-weight:800;color:var(--accent-ink);
+    font-family:"M PLUS Rounded 1c",sans-serif;letter-spacing:.05em;
+    background:var(--accent);
+    box-shadow:0 8px 20px rgba(232,93,138,.28);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .start-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(232,93,138,.34)}
+  .start-btn:active{transform:translateY(0)}
+  .meta-line{margin:16px 0 0;font-size:.88rem;color:var(--sub);font-weight:500}
+  .hero-art-wrap{
+    background:var(--soft);border:1.5px solid var(--line);
+    border-radius:999px 999px 26px 26px;padding:34px 26px 10px;
+  }
+  .hero-art{width:100%;max-width:340px;margin:0 auto;display:block}
+
+  .intro{
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;
+    margin-top:56px;padding-top:40px;border-top:1.5px solid var(--line);
+  }
+  .intro h2{
+    font-family:"Zen Old Mincho",serif;font-weight:900;
+    font-size:clamp(1.45rem,4.5vw,1.9rem);line-height:1.55;text-wrap:balance;
+  }
+  .intro-body p{color:var(--sub);line-height:2;margin:0 0 16px;font-size:.98rem}
+  .intro-body p:last-child{margin-bottom:0}
+  .intro-body strong{color:var(--ink)}
+
+  .gets{margin-top:52px}
+  .gets h2{font-size:1.15rem;margin-bottom:6px}
+  .gets-lead{color:var(--sub);font-size:.94rem;line-height:1.8;margin:0 0 10px}
+  .gets-list{list-style:none;margin:0;padding:0}
+  .gets-list li{
+    display:grid;grid-template-columns:3.2em 11em 1fr;gap:14px;align-items:baseline;
+    padding:17px 2px;border-bottom:1.5px solid var(--line);
+  }
+  .gets-list li:first-child{border-top:1.5px solid var(--line)}
+  .gets-list .no{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:var(--accent);font-size:.92rem}
+  .gets-list b{font-size:1rem}
+  .gets-list span{color:var(--sub);line-height:1.75;font-size:.94rem}
+
+  .faq{margin-top:52px}
+  .faq h2{font-size:1.15rem;margin-bottom:10px}
+  .faq details{border-bottom:1.5px solid var(--line)}
+  .faq details:first-of-type{border-top:1.5px solid var(--line)}
+  .faq summary{
+    cursor:pointer;font-weight:700;padding:17px 2px;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.3rem;font-weight:500;color:var(--accent);flex:none}
+  .faq details[open] summary::after{content:"−"}
+  .faq details p{margin:0;padding:0 2px 18px;color:var(--sub);line-height:1.9;font-size:.95rem;max-width:640px}
+
+  /* ---------- quiz ---------- */
+  .quiz-head{display:flex;align-items:center;gap:14px;margin:10px 0 8px}
+  .back-btn{
+    border:1.5px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:999px;min-height:44px;padding:8px 18px;font-weight:700;font-size:.9rem;flex:none;
+  }
+  .back-btn:disabled{opacity:.35;cursor:default}
+  .progress-wrap{flex:1}
+  .progress-label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--sub);margin-bottom:6px}
+  .progress{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+  .progress-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s ease}
+  .q-card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:30px 24px 26px;margin-top:18px;
+  }
+  .q-num{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:var(--accent);font-size:.95rem;letter-spacing:.12em}
+  .q-text{font-size:clamp(1.25rem,5vw,1.55rem);font-weight:800;line-height:1.55;margin:8px 0 22px;font-family:"M PLUS Rounded 1c",sans-serif}
+  .choices{display:grid;gap:12px}
+  .choice{
+    text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:16px;min-height:60px;padding:15px 18px;font-size:1rem;font-weight:500;line-height:1.55;
+    display:flex;align-items:center;gap:12px;transition:border-color .15s,background .15s,transform .1s;
+  }
+  .choice .mark{
+    flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;font-size:.78rem;font-weight:800;color:var(--sub);
+    font-family:"M PLUS Rounded 1c",sans-serif;
+  }
+  .choice:hover{border-color:var(--accent2);background:var(--soft)}
+  .choice:active{transform:scale(.99)}
+  .choice.picked{border-color:var(--accent);background:var(--soft)}
+  .choice.picked .mark{background:var(--accent);border-color:var(--accent);color:#fff}
+  .quiz-tip{text-align:center;color:var(--sub);font-size:.85rem;margin-top:18px}
+
+  /* ---------- result ---------- */
+  .result-head{text-align:center;margin:14px 0 20px}
+  .result-head .kicker{font-weight:800;color:var(--accent2);letter-spacing:.14em;font-size:.85rem}
+  .result-head h2{font-size:clamp(1.5rem,6vw,2rem);margin-top:6px}
+  .type-card{
+    border-radius:28px;padding:34px 26px 28px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:0 24px 50px rgba(60,40,130,.35);text-align:center;
+  }
+  .type-card::before,.type-card::after{
+    content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16);
+  }
+  .type-card::before{width:240px;height:240px;top:-110px;right:-70px}
+  .type-card::after{width:170px;height:170px;bottom:-90px;left:-50px}
+  .type-card>*{position:relative;z-index:1}
+  .type-code{
+    display:inline-block;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:6px 18px;font-weight:800;letter-spacing:.18em;font-size:.95rem;
+    font-family:"M PLUS Rounded 1c",sans-serif;
+  }
+  .type-name{font-size:clamp(1.65rem,6.8vw,2.7rem);font-weight:800;line-height:1.3;margin:16px 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.18);text-wrap:balance}
+  .type-catch{font-size:1.02rem;font-weight:700;opacity:.95;margin:0}
+  .aruaru{
+    background:rgba(255,255,255,.94);color:#2b2742;border-radius:18px;
+    padding:18px 20px;margin:24px auto 0;max-width:520px;text-align:left;
+  }
+  .aruaru h3{font-size:.92rem;letter-spacing:.08em;margin-bottom:10px}
+  .aruaru ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .aruaru li{line-height:1.6;font-size:.97rem;padding-left:1.5em;position:relative}
+  .aruaru li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--accent)}
+  .meters{max-width:520px;margin:22px auto 0;display:grid;gap:10px;text-align:left}
+  .meter{display:grid;grid-template-columns:4.6em 1fr 2.2em;align-items:center;gap:10px;font-size:.85rem;font-weight:700}
+  .meter .track{display:block;height:9px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden}
+  .meter .fill{display:block;height:100%;border-radius:999px;background:#fff;width:0;transition:width .8s ease}
+  .meter .val{text-align:right;font-family:"M PLUS Rounded 1c",sans-serif}
+
+  .detail{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px;margin-top:20px;
+  }
+  .detail h3{font-size:1.05rem;margin-bottom:10px}
+  .detail p{color:var(--sub);line-height:1.9;margin:0;font-size:.97rem}
+  .detail ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .detail li{line-height:1.75;font-size:.97rem;padding-left:1.6em;position:relative;color:var(--sub)}
+  .detail li b{color:var(--ink)}
+  .detail li::before{content:"";position:absolute;left:.15em;top:.62em;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .second-type{margin-top:16px;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.7;color:var(--sub)}
+  .second-type b{color:var(--ink)}
+
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .act-btn{
+    border:none;border-radius:16px;min-height:56px;padding:14px 12px;
+    font-size:1rem;font-weight:800;font-family:"M PLUS Rounded 1c",sans-serif;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .12s ease,opacity .12s;
+  }
+  .act-btn:hover{transform:translateY(-1px)}
+  .act-btn:active{transform:translateY(0)}
+  .btn-x{background:#14141c;color:#fff}
+  .btn-line{background:#06c755;color:#fff}
+  .btn-copy{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+  .btn-save{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#fff}
+  .retry-btn{
+    width:100%;margin-top:12px;background:none;border:none;color:var(--accent2);
+    font-weight:800;font-size:1rem;min-height:48px;font-family:"M PLUS Rounded 1c",sans-serif;
+    text-decoration:underline;text-underline-offset:4px;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--ink);color:var(--bg);
+    padding:13px 24px;border-radius:999px;font-weight:700;font-size:.92rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;
+    box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .compat{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px;margin-top:26px;
+  }
+  .compat h3{font-size:1.15rem;margin-bottom:8px}
+  .compat .desc{color:var(--sub);line-height:1.8;font-size:.94rem;margin:0 0 16px}
+  .compat-form{display:flex;gap:10px;flex-wrap:wrap}
+  .compat-form input{
+    flex:1;min-width:170px;min-height:54px;border:2px solid var(--line);border-radius:14px;
+    padding:12px 16px;font-size:1.05rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--card);color:var(--ink);font-family:"M PLUS Rounded 1c",sans-serif;
+  }
+  .compat-form input::placeholder{color:var(--sub);font-weight:500;letter-spacing:0;text-transform:none;font-size:.95rem}
+  .compat-btn{
+    border:none;border-radius:14px;min-height:54px;padding:12px 26px;color:#fff;font-weight:800;
+    font-size:1rem;font-family:"M PLUS Rounded 1c",sans-serif;
+    background:linear-gradient(92deg,var(--accent),var(--accent2));
+  }
+  .compat-error{color:#d6455a;font-weight:700;font-size:.9rem;margin-top:12px}
+  .compat-result{margin-top:18px;background:var(--soft);border-radius:16px;padding:20px;text-align:center}
+  .compat-pair{font-weight:800;font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.02rem;line-height:1.7}
+  .compat-score{font-size:3rem;font-weight:800;font-family:"M PLUS Rounded 1c",sans-serif;line-height:1.15;
+    background:linear-gradient(92deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .compat-score small{font-size:1.3rem}
+  .compat-comment{color:var(--sub);line-height:1.85;margin:6px auto 0;max-width:480px;font-size:.95rem}
+  .compat-share{margin-top:16px}
+
+  .pr{margin-top:30px}
+  .pr-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .pr-tag{
+    background:var(--sub);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;
+    border-radius:6px;padding:3px 8px;flex:none;
+  }
+  .pr-head h3{font-size:.98rem;color:var(--sub)}
+  .pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pr-item{
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;
+  }
+  .pr-item .cat{font-size:.75rem;font-weight:800;color:var(--accent2);letter-spacing:.06em}
+  .pr-item h4{margin:6px 0 6px;font-size:.95rem;line-height:1.5;font-family:"M PLUS Rounded 1c",sans-serif}
+  .pr-item p{margin:0;color:var(--sub);font-size:.83rem;line-height:1.7}
+  .pr-note{font-size:.75rem;color:var(--sub);margin-top:10px;line-height:1.7}
+
+  footer{margin-top:44px;text-align:center;color:var(--sub);font-size:.8rem;line-height:1.9}
+
+  @media (max-width:720px){
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:18px}
+    .hero-art-wrap{max-width:340px;margin:0 auto;width:100%}
+    .intro{grid-template-columns:1fr;gap:16px}
+    .gets-list li{grid-template-columns:2.6em 1fr}
+    .gets-list span{grid-column:2}
+  }
+  @media (max-width:560px){
+    .pr-grid{grid-template-columns:1fr}
+    .pr-item{padding:14px 16px}
+    .actions{grid-template-columns:1fr 1fr}
+    .q-card{padding:24px 18px 20px}
+    .detail,.compat{padding:20px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== スタート ===== -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">全9問のセルフチェック</p>
+        <h1 class="title">あなたの<br><span class="grad">垢抜けタイプ</span>は、<br>どれ？</h1>
+        <p class="lead">似合う色も、雰囲気も、人それぞれ。<br>
+        普段の好みや何気ない習慣から、<strong>あなたらしい垢抜けの方向</strong>を8つのタイプで見つけていきます。</p>
+        <button class="start-btn" id="start-btn" type="button">診断をはじめる</button>
+        <p class="meta-line">全9問 ・ 約1分 ・ 結果は8タイプ</p>
+      </div>
+      <div class="hero-art-wrap">
+      <svg class="hero-art" viewBox="0 0 300 190" role="img" aria-label="鏡とコスメのイラスト">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f078a5"/><stop offset="1" stop-color="#7c5cd6"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdfaff"/><stop offset="1" stop-color="#e6defc"/>
+          </linearGradient>
+        </defs>
+        <circle cx="52" cy="42" r="5" fill="#f4b8cd"/>
+        <circle cx="258" cy="60" r="7" fill="#c9b8f5"/>
+        <circle cx="238" cy="24" r="4" fill="#f4b8cd"/>
+        <path d="M36 96l3.5 8.5L48 108l-8.5 3.5L36 120l-3.5-8.5L24 108l8.5-3.5z" fill="#f2a7c3"/>
+        <path d="M262 118l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a78bfa"/>
+        <ellipse cx="150" cy="86" rx="62" ry="74" fill="url(#g1)"/>
+        <ellipse cx="150" cy="86" rx="50" ry="62" fill="url(#g2)"/>
+        <circle cx="150" cy="72" r="21" fill="#f6c9a8"/>
+        <path d="M129 70c0-16 9-26 21-26s21 10 21 26c0 4-2 6-4 4-5-6-9-13-17-13s-12 7-17 13c-2 2-4 0-4-4z" fill="#5b4a68"/>
+        <path d="M118 132c4-20 16-30 32-30s28 10 32 30c-10 6-21 9-32 9s-22-3-32-9z" fill="#e85d8a"/>
+        <circle cx="142" cy="74" r="2.4" fill="#3a3049"/>
+        <circle cx="158" cy="74" r="2.4" fill="#3a3049"/>
+        <path d="M144 84q6 5 12 0" stroke="#c2547a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="134" cy="82" r="4.5" fill="#f7b1c8" opacity=".8"/>
+        <circle cx="166" cy="82" r="4.5" fill="#f7b1c8" opacity=".8"/>
+        <rect x="140" y="158" width="20" height="18" rx="4" fill="#7c5cd6"/>
+        <rect x="118" y="174" width="64" height="9" rx="4.5" fill="url(#g1)"/>
+        <rect x="66" y="128" width="15" height="44" rx="4" fill="#2b2742"/>
+        <rect x="69" y="108" width="9" height="22" rx="4" fill="#e85d8a"/>
+        <rect x="218" y="138" width="26" height="34" rx="6" fill="#a78bfa"/>
+        <rect x="226" y="124" width="10" height="16" rx="3" fill="#2b2742"/>
+      </svg>
+      </div>
+    </div>
+
+    <div class="intro">
+      <h2>垢抜けに、正解はない。<br>でも「似合う方向」は<br>ある。</h2>
+      <div class="intro-body">
+        <p>流行りのメイクやコーデを真似しても、なんだかしっくりこない。そんな経験、ありませんか？　それはセンスの問題ではなく、<strong>自分の雰囲気と方向が合っていない</strong>だけかもしれません。</p>
+        <p>透明感を活かす人もいれば、引き算で凛と決まる人、華やかさがそのまま魅力になる人もいます。この診断では、普段の好みや習慣から「あなたはどの方向に伸ばすと一番らしく見えるか」を探っていきます。</p>
+      </div>
+    </div>
+
+    <div class="gets">
+      <h2>結果でわかること</h2>
+      <p class="gets-lead">答え終わると、こんな結果カードが表示されます。</p>
+      <ul class="gets-list">
+        <li><span class="no">01</span><b>あなたのタイプ</b><span>8タイプの中から、雰囲気に一番近いものと、そのキャッチコピー</span></li>
+        <li><span class="no">02</span><b>タイプのあるある</b><span>「わかる…！」となりがちな、そのタイプならではの傾向</span></li>
+        <li><span class="no">03</span><b>垢抜けの伸ばしどころ</b><span>髪・色・シルエットなど、明日から試せる具体的なヒント</span></li>
+        <li><span class="no">04</span><b>友達との相性</b><span>結果カードのコードを使えば、友達のタイプとの相性もチェックできます</span></li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>どう答えればいい？</summary>
+        <p>深く考えなくて大丈夫。今の自分に一番近いものを、直感で選んでいくのがおすすめです。迷ったときは「普段の自分」ではなく「なりたい雰囲気」に近い方を選ぶと、結果が少し変わって面白いですよ。</p>
+      </details>
+      <details>
+        <summary>結果がしっくりこなかったら？</summary>
+        <p>結果ページには「次に近いタイプ」も表示されます。人は場面や気分で雰囲気が変わるものなので、2つのタイプを行き来しながら、自分に合う取り入れ方を探してみてください。</p>
+      </details>
+      <details>
+        <summary>友達と比べるにはどうする？</summary>
+        <p>結果カードに書かれたタイプコード（例：AK-××）をお互いに教え合うだけ。相手のコードを結果ページに入力すると、ふたりの雰囲気の相性が表示されます。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 質問 ===== -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="quiz-head">
+      <button class="back-btn" id="back-btn" type="button">← 戻る</button>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="progress-text">Q1 / 9</span><span id="progress-pct">0%</span></div>
+        <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="q-num">QUESTION 01</div>
+      <p class="q-text" id="q-text"></p>
+      <div class="choices" id="choices"></div>
+    </div>
+    <p class="quiz-tip">迷ったら「今の自分に一番近いもの」を選んでね</p>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="result-head">
+      <div class="kicker">診断結果</div>
+      <h2>あなたの垢抜けタイプは…</h2>
+    </div>
+
+    <div class="type-card" id="type-card">
+      <span class="type-code" id="type-code">AK-00</span>
+      <h3 class="type-name" id="type-name"></h3>
+      <p class="type-catch" id="type-catch"></p>
+      <div class="aruaru">
+        <h3>このタイプのあるある</h3>
+        <ul id="aruaru-list"></ul>
+      </div>
+      <div class="meters" id="meters"></div>
+    </div>
+
+    <div class="detail">
+      <h3>タイプ解説</h3>
+      <p id="type-desc"></p>
+      <div class="second-type" id="second-type"></div>
+    </div>
+
+    <div class="detail">
+      <h3>垢抜けの伸ばしどころ</h3>
+      <ul id="points-list"></ul>
+    </div>
+
+    <div class="actions">
+      <button class="act-btn btn-x" id="share-x" type="button">𝕏 でシェア</button>
+      <button class="act-btn btn-line" id="share-line" type="button">LINEで送る</button>
+      <button class="act-btn btn-copy" id="copy-btn" type="button">シェア文をコピー</button>
+      <button class="act-btn btn-save" id="save-btn" type="button">結果画像を保存</button>
+    </div>
+    <button class="retry-btn" id="retry-btn" type="button">もう一度診断する</button>
+
+    <div class="compat">
+      <h3>友達と相性比較</h3>
+      <p class="desc">友達の結果カードのタイプコード（例：AK-××）を入れると、ふたりの雰囲気の相性がわかります。</p>
+      <form class="compat-form" id="compat-form">
+        <input id="friend-code" type="text" inputmode="text" autocomplete="off" maxlength="8"
+               placeholder="友達のコードを入力" aria-label="友達のタイプコード">
+        <button class="compat-btn" type="submit">相性を見る</button>
+      </form>
+      <p class="compat-error hidden" id="compat-error"></p>
+      <div class="compat-result hidden" id="compat-result">
+        <div class="compat-pair" id="compat-pair"></div>
+        <div class="compat-score"><span id="compat-score-num">0</span><small>%</small></div>
+        <p class="compat-comment" id="compat-comment"></p>
+        <button class="act-btn btn-copy compat-share" id="compat-copy" type="button">相性結果をコピー</button>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pr-head"><span class="pr-tag">PR</span><h3 id="pr-title">このタイプにおすすめ</h3></div>
+      <div class="pr-grid" id="pr-grid"></div>
+      <p class="pr-note">タイプの雰囲気に合わせたアイテムカテゴリの紹介です。</p>
+    </div>
+  </section>
+
+  <footer>
+    垢抜けタイプ診断<br>
+    結果は「似合う方向性のヒント」として楽しんでね。
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="save-canvas" width="1080" height="1350" class="hidden"></canvas>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= タイプ定義 ================= */
+  var TYPES = {
+    NT:{ name:"ナチュラル透明感タイプ", catch:"素材の良さが、そのまま魅力になる人",
+      colors:["#5bb8d6","#7c9cf0"], meters:[["透明感",95],["洗練",62],["個性",48]],
+      axis:[8,3,6,3],
+      aruaru:["すっぴん風の軽い仕上がりが一番しっくりくる","白シャツや淡い色を着ると褒められがち","盛りすぎると逆に落ち着かない"],
+      desc:"作り込まなくても清潔感が伝わる、素材勝負のタイプ。色や質感を足すより、髪のまとまりや服のシワなど「整える」方向に力を入れると、もともとの良さがぐっと引き立ちます。淡い色とすっきりしたラインが味方です。",
+      points:["<b>髪と眉まわりを整える</b>：顔まわりがすっきりすると全体の印象が軽やかに","<b>淡色×すっきりシルエット</b>：白・水色・ベージュなどの明るい色が得意","<b>足し算は一点だけ</b>：アクセントは小物ひとつに絞ると透明感が際立つ"],
+      pr:[["ヘアケア","まとまり重視のヘアミスト系","髪の毛流れを整えて、軽やかな印象づくりに"],
+          ["ファッション","淡色ベーシックトップス","白や水色など、明るい色の定番アイテム"],
+          ["小物","クリアフレームの眼鏡","顔まわりをすっきり見せる軽いフレーム"]]},
+    MD:{ name:"モード洗練タイプ", catch:"引き算のセンスで、凛と決まる人",
+      colors:["#3a3f5c","#7c5cd6"], meters:[["透明感",58],["洗練",96],["個性",72]],
+      axis:[3,6,8,7],
+      aruaru:["黒やグレーでまとめると安心する","服のサイズ感やラインにこだわりがある","トレンドは取り入れるけど、流されない"],
+      desc:"色数を抑えてシルエットで魅せる、洗練のプロ。モノトーンや深い色を軸に、素材の質感やラインの美しさで差をつけるのが得意です。今っぽさを取り入れつつも、自分の軸がぶれないのが強み。",
+      points:["<b>色は3色まで</b>：モノトーン＋1色で全体が締まる","<b>サイズ感に投資</b>：ジャストサイズの定番アイテムが一番の武器","<b>質感で遊ぶ</b>：レザーやサテンなど素材の対比で奥行きを出す"],
+      pr:[["ファッション","モノトーンのジャケット系","ラインのきれいな羽織りで全体を引き締める"],
+          ["小物","シルバー系アクセサリー","クールな輝きで洗練された印象に"],
+          ["シューズ","シャープなデザインの靴","足元から全体のバランスを整える"]]},
+    SW:{ name:"甘さバランスタイプ", catch:"可愛さと大人っぽさ、両方欲しい人",
+      colors:["#f078a5","#f2a65a"], meters:[["透明感",78],["洗練",60],["個性",55]],
+      axis:[9,5,5,4],
+      aruaru:["柔らかい色や素材につい手が伸びる","可愛いだけじゃ物足りなくて、大人っぽさも欲しい","血色感のある仕上がりがしっくりくる"],
+      desc:"ふんわりした優しさと、ほどよい大人っぽさを両立できるタイプ。柔らかい色や丸みのあるデザインが似合う一方で、どこかにきちんと感を混ぜると一気に垢抜けます。甘さ6：大人4のバランスが黄金比。",
+      points:["<b>甘さ＋きちんと感</b>：柔らかいトップスにはきれいめボトムスを合わせる","<b>血色感を意識</b>：顔色が明るく見える色選びで親しみやすさアップ","<b>丸みのある小物</b>：バッグや靴のフォルムで柔らかさを足す"],
+      pr:[["ファッション","柔らか素材のニット系","ふんわりした質感で優しい雰囲気に"],
+          ["コスメ","血色感カラーのリップ系","顔まわりを明るく見せる色選びの味方"],
+          ["小物","丸みのあるミニバッグ","コーデに柔らかさをプラスする一点"]]},
+    FR:{ name:"フレッシュ爽やかタイプ", catch:"明るさと清潔感で、場が和む人",
+      colors:["#3ec6a7","#5bb8d6"], meters:[["透明感",85],["洗練",58],["個性",60]],
+      axis:[7,4,4,5],
+      aruaru:["爽やか・話しやすいと言われがち","笑顔の写真が一番自分らしいと思う","カジュアルでも清潔感は譲れない"],
+      desc:"明るい表情と清潔感が最大の武器。カジュアルなスタイルでもだらしなく見えないのは、爽やかな雰囲気のおかげです。明るい色や動きやすいデザインを取り入れると、生き生きとした魅力がさらに伝わります。",
+      points:["<b>明るい色を顔まわりに</b>：表情まで明るく見える色選びを","<b>清潔感の基本を徹底</b>：爪・靴・襟元など細部の手入れが効く","<b>動きやすさ×きれいめ</b>：カジュアル素材をきれいめシルエットで着る"],
+      pr:[["ファッション","明るいカラーのシャツ系","顔まわりを明るく見せる爽やかアイテム"],
+          ["シューズ","白スニーカー系","清潔感のある足元づくりの定番"],
+          ["ヘアケア","爽やかな香りのスタイリング剤","軽やかな印象を後押しする香り選び"]]},
+    EL:{ name:"エレガント品格タイプ", catch:"余裕と品の良さがにじみ出る人",
+      colors:["#8a6d3b","#c9a35c"], meters:[["透明感",66],["洗練",92],["個性",52]],
+      axis:[5,7,10,3],
+      aruaru:["落ち着いている・品があると言われがち","上質な素材や定番デザインに惹かれる","慌ただしい雰囲気より、ゆったりした空間が好き"],
+      desc:"きちんと感と余裕を感じさせる、大人の品格タイプ。定番のデザインや上質な素材を丁寧に着こなすのが得意で、派手さがなくても存在感があります。姿勢や所作の美しさも、垢抜けの大きな要素です。",
+      points:["<b>定番を丁寧に</b>：質の良いベーシックアイテムを長く愛用する","<b>姿勢を意識</b>：背筋が伸びるだけで全体の印象が格上げされる","<b>色は深みのあるトーン</b>：ネイビーやボルドーなど落ち着いた色が得意"],
+      pr:[["ファッション","上質素材のベーシック系","長く使える定番アイテムへの投資に"],
+          ["小物","ゴールド系アクセサリー","品のある輝きで手元や耳元を飾る"],
+          ["バッグ","きちんと感のあるトート系","通勤にも休日にも使える上品な一点"]]},
+    ST:{ name:"ストリート個性タイプ", catch:"人と被らない、自分らしさ全開の人",
+      colors:["#e85d5d","#7c5cd6"], meters:[["透明感",50],["洗練",64],["個性",97]],
+      axis:[4,6,3,10],
+      aruaru:["人と被るアイテムはちょっと避けたい","古着や一点ものを見つけるとテンションが上がる","自分の好きなものがはっきりしている"],
+      desc:"流行より「自分の好き」を優先できる、個性派タイプ。ミックスコーデや一点ものの取り入れ方が上手で、見る人に強い印象を残します。個性を活かしつつ、どこか一か所を整えると、遊び心と垢抜けが両立します。",
+      points:["<b>主役は一点に絞る</b>：個性的なアイテム以外はシンプルにまとめると際立つ","<b>清潔感の土台を守る</b>：髪や靴が整っていると個性がおしゃれに見える","<b>色の組み合わせで遊ぶ</b>：意外な配色がこのタイプの真骨頂"],
+      pr:[["ファッション","デザイン性のある一点もの系","コーデの主役になる個性派アイテム"],
+          ["シューズ","ボリューム感のあるスニーカー系","足元で存在感を出すストリートの定番"],
+          ["小物","キャップやビーニー系","被るだけで雰囲気が変わるアクセント"]]},
+    MN:{ name:"ミニマル整えタイプ", catch:"無駄を削ぎ落として、すっきり魅せる人",
+      colors:["#5a6472","#3ec6a7"], meters:[["透明感",80],["洗練",88],["個性",45]],
+      axis:[6,3,9,4],
+      aruaru:["シンプルなものほど長く使える気がする","細部の手入れが行き届いていると落ち着く","持ち物は少ないほうが気持ちいい"],
+      desc:"引き算と整えることが得意な、ミニマルタイプ。装飾を減らして清潔感と整然さで魅せるため、細部の手入れがそのまま垢抜けに直結します。少ないアイテムを丁寧に使いこなす姿勢自体が、洗練された印象を作ります。",
+      points:["<b>細部の手入れを習慣に</b>：眉・爪・靴のケアが印象を左右する","<b>ベーシックカラーで統一</b>：白・黒・グレー中心で組み合わせが楽に","<b>サイズ感はジャスト</b>：余分な布感を減らすとすっきり見える"],
+      pr:[["グルーミング","眉まわりケア用品系","顔まわりの印象を整える基本アイテム"],
+          ["ファッション","無地ベーシックアイテム系","組み合わせやすい定番を揃える"],
+          ["シューズケア","靴の手入れ用品系","足元の清潔感を保つための味方"]]},
+    GL:{ name:"華やか主役タイプ", catch:"いるだけで場が明るくなる、華のある人",
+      colors:["#e85d8a","#f2a65a"], meters:[["透明感",70],["洗練",68],["個性",88]],
+      axis:[6,10,5,8],
+      aruaru:["華がある・明るいと言われがち","イベントやライブで思いきり楽しむのが好き","写真ではつい目立つポーズを取りがち"],
+      desc:"存在感と明るさで場を華やかにする、主役タイプ。鮮やかな色や目を引くデザインを着こなす力があり、楽しそうな雰囲気そのものが魅力です。華やかさを活かしながら、色や小物の数を絞ると上品さも加わります。",
+      points:["<b>鮮やかな色を味方に</b>：顔まわりに明るい色を持ってくると華やかさ倍増","<b>アクセントは計画的に</b>：目立たせたい場所を決めて他は抑える","<b>笑顔と姿勢</b>：表情の明るさがこのタイプ最大の垢抜け要素"],
+      pr:[["ファッション","鮮やかカラーのトップス系","顔まわりを華やかに見せる主役アイテム"],
+          ["コスメ","発色の良いリップ系","表情を明るく見せる色選びに"],
+          ["小物","存在感のあるアクセサリー系","一点でコーデが決まるアクセント"]]}
+  };
+
+  /* ================= 質問（各選択肢: [主タイプ, 副タイプ]） ================= */
+  var QUESTIONS = [
+    { q:"朝、出かける前の準備で一番時間をかけるのは？", choices:[
+      ["髪のまとまりと艶感チェック","NT","MN"],
+      ["全体のシルエットとバランス確認","EL","MD"],
+      ["血色感と表情の明るさづくり","SW","FR"],
+      ["小物やアクセントの組み合わせ","ST","GL"] ]},
+    { q:"服を選ぶとき、つい手が伸びるのは？", choices:[
+      ["白や淡い色の、すっきりした服","NT","FR"],
+      ["黒・グレーなど引き締まる色の服","MD","MN"],
+      ["柔らかい素材や丸みのあるデザイン","EL","SW"],
+      ["デザイン性のある一点もの","GL","ST"] ]},
+    { q:"理想の雰囲気に一番近いのは？", choices:[
+      ["清潔感があって近づきやすい","FR","NT"],
+      ["凛として洗練されている","EL","MD"],
+      ["ふんわり優しく親しみやすい","SW","NT"],
+      ["存在感があって目を引く","GL","ST"] ]},
+    { q:"写真を撮るとき、一番気になるのは？", choices:[
+      ["姿勢と顔まわりのすっきり感","MN","NT"],
+      ["服のラインと全体のバランス","MD","EL"],
+      ["表情の柔らかさと笑顔","FR","SW"],
+      ["ポーズや小物で自分らしさを出すこと","GL","ST"] ]},
+    { q:"買い物で一番重視するのは？", choices:[
+      ["長く使える定番の質感","MN","EL"],
+      ["トレンド感と今っぽさ","MD","GL"],
+      ["肌なじみや色の柔らかさ","NT","SW"],
+      ["人と被らない個性","ST","MD"] ]},
+    { q:"周りから言われがちなのは？", choices:[
+      ["爽やかで話しやすい","FR","SW"],
+      ["落ち着いていて品がある","EL","MN"],
+      ["おしゃれでセンスがある","MD","ST"],
+      ["華があって明るい","GL","FR"] ]},
+    { q:"休日の過ごし方に一番近いのは？", choices:[
+      ["カフェでゆったり過ごす","SW","NT"],
+      ["街を歩いて新しい店を開拓する","ST","FR"],
+      ["静かな場所で自分のペースを整える","MN","EL"],
+      ["ライブやイベントで思いきり楽しむ","GL","FR"] ]},
+    { q:"垢抜けのために、まず整えたいのは？", choices:[
+      ["髪・眉・爪など細部の清潔感","MN","NT"],
+      ["服のサイズ感と色合わせ","MD","MN"],
+      ["表情と姿勢の柔らかさ","FR","SW"],
+      ["自分に似合う色とアクセント","SW","GL"] ]},
+    { q:"憧れるのは、どんな変化？", choices:[
+      ["元の良さが引き立つ自然さ","NT","FR"],
+      ["きちんと感と大人の余裕","EL","MN"],
+      ["可愛さと大人っぽさの両立","SW","GL"],
+      ["誰とも違う自分らしさ","ST","MD"] ]}
+  ];
+
+  /* ================= 状態 ================= */
+  var answers = [];           // 選択した choice index
+  var current = 0;
+  var resultCode = null;      // 例 "NT"
+  var secondCode = null;
+  var compatText = "";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { start:$("screen-start"), quiz:$("screen-quiz"), result:$("screen-result") };
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k!==name); });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* ================= 質問フロー ================= */
+  function renderQuestion(){
+    var item = QUESTIONS[current];
+    $("q-num").textContent = "QUESTION " + ("0"+(current+1)).slice(-2);
+    $("q-text").textContent = item.q;
+    $("progress-text").textContent = "Q" + (current+1) + " / " + QUESTIONS.length;
+    var pct = Math.round(answers.length / QUESTIONS.length * 100);
+    $("progress-pct").textContent = pct + "%";
+    $("progress-bar").style.width = pct + "%";
+    $("back-btn").disabled = current === 0;
+
+    var box = $("choices"); box.innerHTML = "";
+    var marks = ["A","B","C","D"];
+    item.choices.forEach(function(c, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choice" + (answers[current]===i ? " picked" : "");
+      var m = document.createElement("span"); m.className = "mark"; m.textContent = marks[i];
+      var s = document.createElement("span"); s.textContent = c[0];
+      b.appendChild(m); b.appendChild(s);
+      b.addEventListener("click", function(){ pick(i, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function pick(i, btn){
+    answers[current] = i;
+    answers.length = current + 1;
+    var all = $("choices").children;
+    for (var k=0;k<all.length;k++) all[k].classList.remove("picked");
+    btn.classList.add("picked");
+    setTimeout(function(){
+      if (current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+      else finish();
+    }, 220);
+  }
+
+  $("start-btn").addEventListener("click", function(){
+    answers = []; current = 0;
+    show("quiz"); renderQuestion();
+  });
+  $("back-btn").addEventListener("click", function(){
+    if (current > 0){ current--; renderQuestion(); }
+  });
+  $("retry-btn").addEventListener("click", function(){
+    answers = []; current = 0; resultCode = null;
+    $("compat-result").classList.add("hidden");
+    $("compat-error").classList.add("hidden");
+    $("friend-code").value = "";
+    show("start");
+  });
+
+  /* ================= 集計・結果表示 ================= */
+  function finish(){
+    var scores = {};
+    Object.keys(TYPES).forEach(function(k){ scores[k] = 0; });
+    answers.forEach(function(choiceIdx, qi){
+      var c = QUESTIONS[qi].choices[choiceIdx];
+      scores[c[1]] += 2;
+      scores[c[2]] += 1;
+    });
+    var ranked = Object.keys(scores).sort(function(a,b){ return scores[b]-scores[a]; });
+    resultCode = ranked[0];
+    secondCode = ranked[1];
+    renderResult();
+    show("result");
+  }
+
+  function fullCode(code){ return "AK-" + code; }
+
+  function renderResult(){
+    var t = TYPES[resultCode];
+    var card = $("type-card");
+    card.style.background = "linear-gradient(135deg," + t.colors[0] + "," + t.colors[1] + ")";
+    $("type-code").textContent = fullCode(resultCode);
+    $("type-name").textContent = t.name;
+    $("type-catch").textContent = t.catch;
+
+    var ul = $("aruaru-list"); ul.innerHTML = "";
+    t.aruaru.forEach(function(a){
+      var li = document.createElement("li"); li.textContent = a; ul.appendChild(li);
+    });
+
+    var meters = $("meters"); meters.innerHTML = "";
+    t.meters.forEach(function(m){
+      var row = document.createElement("div"); row.className = "meter";
+      row.innerHTML = "<span></span><span class='track'><span class='fill'></span></span><span class='val'></span>";
+      row.children[0].textContent = m[0];
+      row.children[2].textContent = m[1];
+      meters.appendChild(row);
+      requestAnimationFrame(function(){
+        setTimeout(function(){ row.querySelector(".fill").style.width = m[1] + "%"; }, 60);
+      });
+    });
+
+    $("type-desc").textContent = t.desc;
+    var s = TYPES[secondCode];
+    $("second-type").innerHTML = "次に近いのは <b></b>（<b></b>）。気分やシーンで使い分けると、垢抜けの幅が広がります。";
+    $("second-type").children[0].textContent = s.name;
+    $("second-type").children[1].textContent = fullCode(secondCode);
+
+    var pl = $("points-list"); pl.innerHTML = "";
+    t.points.forEach(function(p){
+      var li = document.createElement("li"); li.innerHTML = p; pl.appendChild(li);
+    });
+
+    $("pr-title").textContent = t.name + "におすすめ";
+    var grid = $("pr-grid"); grid.innerHTML = "";
+    t.pr.forEach(function(item){
+      var d = document.createElement("div"); d.className = "pr-item";
+      var cat = document.createElement("div"); cat.className = "cat"; cat.textContent = item[0];
+      var h = document.createElement("h4"); h.textContent = item[1];
+      var p = document.createElement("p"); p.textContent = item[2];
+      d.appendChild(cat); d.appendChild(h); d.appendChild(p);
+      grid.appendChild(d);
+    });
+  }
+
+  /* ================= シェア ================= */
+  function shareText(){
+    var t = TYPES[resultCode];
+    return "私の垢抜けタイプは【" + fullCode(resultCode) + " " + t.name + "】でした。\n" +
+           "「" + t.catch + "」\n" +
+           "全9問、約1分で終わるよ。あなたのタイプも教えて！\n" +
+           "#垢抜けタイプ診断";
+  }
+
+  $("share-x").addEventListener("click", function(){
+    window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+  });
+  $("share-line").addEventListener("click", function(){
+    window.open("https://line.me/R/share?text=" + encodeURIComponent(shareText()), "_blank", "noopener");
+  });
+
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(doneMsg); }
+      catch(e){ toast("コピーできませんでした。長押しで選択してね"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+    } else fallback();
+  }
+  $("copy-btn").addEventListener("click", function(){
+    copyText(shareText(), "シェア文をコピーしました");
+  });
+  $("compat-copy").addEventListener("click", function(){
+    if (compatText) copyText(compatText, "相性結果をコピーしました");
+  });
+
+  /* ================= 結果画像の保存 ================= */
+  function wrapText(ctx, text, maxWidth){
+    var lines = [], line = "";
+    for (var i=0;i<text.length;i++){
+      var test = line + text[i];
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = text[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  $("save-btn").addEventListener("click", function(){
+    var t = TYPES[resultCode];
+    var cv = $("save-canvas"), ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height;
+
+    var grad = ctx.createLinearGradient(0,0,W,H);
+    grad.addColorStop(0,t.colors[0]); grad.addColorStop(1,t.colors[1]);
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle = "rgba(255,255,255,.16)";
+    ctx.beginPath(); ctx.arc(W-60,90,230,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40,H-80,190,0,Math.PI*2); ctx.fill();
+
+    ctx.textAlign = "center"; ctx.fillStyle = "#ffffff";
+    ctx.font = "700 40px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillText("垢抜けタイプ診断", W/2, 120);
+
+    /* コードバッジ */
+    ctx.font = "800 44px 'M PLUS Rounded 1c', sans-serif";
+    var code = fullCode(resultCode);
+    var bw = ctx.measureText(code).width + 90;
+    ctx.fillStyle = "rgba(255,255,255,.25)";
+    roundRect(ctx,(W-bw)/2,160,bw,78,39); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 3;
+    roundRect(ctx,(W-bw)/2,160,bw,78,39); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(code, W/2, 214);
+
+    /* タイプ名 */
+    ctx.font = "800 88px 'M PLUS Rounded 1c', sans-serif";
+    var nameLines = wrapText(ctx, t.name, W-160);
+    var y = 360;
+    nameLines.forEach(function(l){ ctx.fillText(l, W/2, y); y += 112; });
+
+    ctx.font = "700 42px 'Zen Kaku Gothic New', sans-serif";
+    wrapText(ctx, t.catch, W-180).forEach(function(l){ ctx.fillText(l, W/2, y+6); y += 58; });
+
+    /* あるあるカード */
+    var cardY = y + 50, cardH = 400;
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    roundRect(ctx,90,cardY,W-180,cardH,36); ctx.fill();
+    ctx.textAlign = "left"; ctx.fillStyle = "#2b2742";
+    ctx.font = "800 40px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillText("このタイプのあるある", 150, cardY+78);
+    ctx.font = "500 39px 'Zen Kaku Gothic New', sans-serif";
+    var ay = cardY + 152;
+    t.aruaru.forEach(function(a){
+      var lines = wrapText(ctx, a, W-380);
+      ctx.fillStyle = "#e85d8a"; ctx.font = "800 39px sans-serif";
+      ctx.fillText("✓", 150, ay);
+      ctx.fillStyle = "#2b2742"; ctx.font = "500 39px 'Zen Kaku Gothic New', sans-serif";
+      lines.forEach(function(l){ ctx.fillText(l, 205, ay); ay += 54; });
+      ay += 26;
+    });
+
+    ctx.textAlign = "center"; ctx.fillStyle = "#ffffff";
+    ctx.font = "700 38px 'Zen Kaku Gothic New', sans-serif";
+    ctx.fillText("#垢抜けタイプ診断", W/2, H-70);
+
+    var a = document.createElement("a");
+    a.download = "akaguke-" + resultCode.toLowerCase() + ".png";
+    a.href = cv.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast("結果画像を保存しました");
+  });
+
+  /* ================= 相性比較 ================= */
+  function parseCode(raw){
+    var v = (raw || "").toUpperCase().replace(/[\s\-]/g, "");
+    if (v.indexOf("AK") === 0) v = v.slice(2);
+    return TYPES[v] ? v : null;
+  }
+
+  $("compat-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var friend = parseCode($("friend-code").value);
+    var err = $("compat-error"), box = $("compat-result");
+    if (!friend){
+      err.textContent = "コードが見つかりませんでした。友達の結果カードのコード（AK-××）を確認してね。";
+      err.classList.remove("hidden");
+      box.classList.add("hidden");
+      return;
+    }
+    err.classList.add("hidden");
+
+    var me = TYPES[resultCode], fr = TYPES[friend];
+    var score, comment;
+    if (friend === resultCode){
+      score = 91;
+      comment = "同じタイプ同士！好みや雰囲気のツボが似ていて、一緒に買い物に行くと盛り上がる組み合わせ。お互いの得意な整え方を教え合うと、さらに垢抜けが進みそう。";
+    } else {
+      var diff = 0;
+      for (var i=0;i<4;i++) diff += Math.abs(me.axis[i] - fr.axis[i]);
+      diff = diff / 4;
+      score = Math.max(64, Math.min(97, Math.round(97 - diff * 3.4)));
+      if (score >= 88)
+        comment = "雰囲気のバランスがとても良い組み合わせ。お互いの良さを引き立て合えるので、一緒に写真を撮ると映える二人です。コーデの相談相手としても相性抜群。";
+      else if (score >= 78)
+        comment = "似ているところと違うところが程よく混ざる組み合わせ。相手のタイプの取り入れ方を真似すると、自分の垢抜けの幅が広がるはず。";
+      else if (score >= 70)
+        comment = "タイプは違っても、それが面白さになる組み合わせ。お互いの「好き」を尊重し合えると、良い刺激を与え合える二人です。";
+      else
+        comment = "正反対に近い雰囲気の二人。だからこそ、自分にない魅力を相手から学べる組み合わせ。たまに相手のスタイルを取り入れてみると新鮮な発見がありそう。";
+    }
+
+    $("compat-pair").textContent =
+      fullCode(resultCode) + " " + me.name + "　×　" + fullCode(friend) + " " + fr.name;
+    $("compat-score-num").textContent = score;
+    $("compat-comment").textContent = comment;
+    box.classList.remove("hidden");
+    box.scrollIntoView({behavior:"smooth", block:"nearest"});
+
+    compatText = "垢抜けタイプ相性チェック\n" +
+      "【" + fullCode(resultCode) + " " + me.name + "】×【" + fullCode(friend) + " " + fr.name + "】\n" +
+      "相性は " + score + "% でした！\n#垢抜けタイプ診断";
+  });
+})();
+</script>
+</body>
+</html>

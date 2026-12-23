@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>仕事・副業タイプ診断｜全9問でわかる向いている働き方</title>
+<meta name="description" content="全9問で、働き方の好みから向いている仕事・副業の方向性を8つのタイプで紹介する診断です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ff; --bg2:#dfe8ff; --card:#ffffff; --ink:#17203a; --muted:#5b6682;
+  --line:#d7def2; --navy:#1b2a52; --accent:#ff5a3c; --accent2:#ffb020; --teal:#00a99a;
+  --shadow:0 4px 20px rgba(27,42,82,.07); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1326;--bg2:#162044;--card:#18213f;--ink:#f2f5ff;--muted:#aab6d8;--line:#2c3a68;--navy:#0a1024;--shadow:0 4px 20px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh}
+button,input{font:inherit}
+button{min-height:48px;cursor:pointer}
+.wrap{max-width:680px;margin:0 auto;padding:40px 18px 64px}
+.hero{padding:8px 2px 0}
+.meta{color:var(--muted);font-size:13.5px;font-weight:700;margin:0}
+.meta span{margin:0 6px;opacity:.6}
+h1{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(30px,7vw,42px);line-height:1.3;margin:10px 0 14px;font-weight:800}
+.lead{color:var(--muted);font-size:15.5px;line-height:1.9;margin:0;font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin-top:22px}
+.howto h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:17px;margin:0 0 8px;font-weight:800}
+.howto p{color:var(--muted);font-size:14.5px;line-height:1.85;margin:0 0 20px;font-weight:500}
+.know{margin-top:26px;padding:0 2px}
+.know h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:17px;margin:0 0 10px;font-weight:800}
+.know ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.know li{color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;padding-left:22px;position:relative}
+.know li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.foot-note{color:var(--muted);font-size:12.5px;line-height:1.8;margin:28px 2px 0;font-weight:500}
+.cta{display:block;width:100%;border:none;border-radius:14px;background:var(--accent);color:#fff;font-family:"M PLUS Rounded 1c";font-weight:800;font-size:17px;padding:15px;transition:background .15s}
+.cta:hover{background:#e84a2e}
+[hidden]{display:none!important}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.qcount{font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--accent);white-space:nowrap}
+.bar{flex:1;height:8px;background:var(--bg2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .35s ease}
+.qtext{font-family:"M PLUS Rounded 1c";font-size:clamp(21px,5.4vw,27px);font-weight:800;line-height:1.5;margin:14px 0 20px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-weight:800;font-size:16px;line-height:1.55;color:var(--ink);display:flex;gap:12px;align-items:center;transition:border-color .15s,transform .15s,background .15s;width:100%}
+.opt:hover{border-color:var(--accent2);transform:translateY(-1px)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:rgba(255,90,60,.1)}
+.opt.sel .k{background:var(--accent);color:#fff;border-color:var(--accent)}
+.qnav{display:flex;justify-content:space-between;margin-top:20px}
+.ghost{background:none;border:2px solid var(--line);border-radius:999px;padding:10px 22px;font-weight:900;color:var(--muted)}
+.ghost:disabled{opacity:.35;cursor:default}
+/* result */
+.result-card{border-radius:28px;padding:30px 24px 26px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-top:24px}
+.result-card::before,.result-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.result-card::before{width:260px;height:260px;right:-90px;top:-110px}
+.result-card::after{width:160px;height:160px;left:-60px;bottom:-80px}
+.rc-in{position:relative;z-index:1}
+.rc-label{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.9}
+.rc-code{font-family:"M PLUS Rounded 1c";font-size:clamp(52px,14vw,76px);font-weight:800;line-height:1.05;letter-spacing:.04em;margin:6px 0 2px}
+.rc-name{font-family:"M PLUS Rounded 1c";font-size:clamp(24px,6vw,32px);font-weight:800;margin:0}
+.rc-catch{font-weight:800;line-height:1.75;margin:14px 0 0;font-size:16px}
+.aruaru{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:16px 18px;margin-top:20px;backdrop-filter:blur(2px)}
+.aruaru h3{margin:0 0 10px;font-size:14px;letter-spacing:.1em}
+.aruaru ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-weight:800;line-height:1.6;font-size:15px}
+.aruaru li::before{content:"✓ ";font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{background:#fff;color:#17203a;font-weight:900;font-size:13px;padding:7px 13px;border-radius:999px}
+.fit{margin-top:18px;font-weight:800;line-height:1.8;font-size:15px}
+.fit b{background:rgba(0,0,0,.22);padding:2px 10px;border-radius:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.act{border:none;border-radius:16px;padding:15px 10px;font-weight:900;font-size:15.5px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:54px;transition:transform .15s}
+.act:hover{transform:translateY(-2px)}
+.act.x{background:#111}
+.act.line{background:#06c755}
+.act.copy{background:var(--navy)}
+.act.save{background:var(--teal)}
+.act.redo{background:var(--card);color:var(--ink);border:2.5px solid var(--line);grid-column:1/-1}
+.toast{text-align:center;font-weight:900;color:var(--teal);min-height:24px;margin:12px 0 0}
+/* compatibility */
+.compat h2,.pr h2{font-family:"M PLUS Rounded 1c";font-size:22px;margin:0 0 8px;font-weight:800}
+.compat p{color:var(--muted);font-weight:700;line-height:1.75;margin:0 0 16px;font-size:14.5px}
+.mycode{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px dashed var(--accent2);border-radius:16px;padding:14px 18px;margin-bottom:16px;flex-wrap:wrap}
+.mycode small{font-weight:900;color:var(--muted)}
+.mycode strong{font-family:"M PLUS Rounded 1c";font-size:30px;letter-spacing:.06em}
+.mycode button{margin-left:auto;background:var(--accent2);border:none;border-radius:999px;padding:10px 18px;font-weight:900;color:#3a2a00}
+.friend{display:flex;gap:10px;flex-wrap:wrap}
+.friend input{flex:1;min-width:170px;border:2.5px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:900;font-size:17px;letter-spacing:.12em;text-transform:uppercase;background:var(--bg);color:var(--ink);min-height:54px}
+.friend input:focus{outline:3px solid rgba(255,176,32,.55);border-color:var(--accent2)}
+.friend button{background:var(--accent);color:#fff;border:none;border-radius:16px;padding:14px 24px;font-weight:900;font-size:16px}
+.err{color:var(--accent);font-weight:900;min-height:22px;margin:10px 0 0;font-size:14px}
+.vs{display:none;text-align:center;margin-top:8px}
+.vs.show{display:block}
+.vs-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.vs-box{background:var(--bg);border-radius:18px;padding:14px 20px;min-width:128px}
+.vs-box .c{font-family:"M PLUS Rounded 1c";font-size:28px;font-weight:800}
+.vs-box .t{font-size:13px;font-weight:900;color:var(--muted);margin-top:2px}
+.vs-heart{font-size:26px;color:var(--accent);font-weight:900}
+.score{font-family:"M PLUS Rounded 1c";font-size:64px;font-weight:800;line-height:1.1;margin:16px 0 2px;color:var(--accent)}
+.score small{font-size:24px}
+.vs-title{font-family:"M PLUS Rounded 1c";font-size:20px;font-weight:800;margin:4px 0 8px}
+.vs-text{color:var(--muted);font-weight:700;line-height:1.8;margin:0 auto;max-width:520px;font-size:15px}
+/* PR */
+.pr{margin-top:18px;padding:20px 22px}
+.pr-tag{display:inline-block;background:var(--muted);color:#fff;font-size:11px;font-weight:900;letter-spacing:.12em;padding:3px 10px;border-radius:6px;vertical-align:3px;margin-right:8px}
+.pr h2{font-size:17px;display:inline}
+.pr-list{display:grid;gap:10px;margin-top:14px}
+.pr-item{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:13px 15px}
+.pr-item .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.pr-item b{display:block;font-size:15px}
+.pr-item span{color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.6}
+.disclaimer{color:var(--muted);font-size:12.5px;line-height:1.8;text-align:center;margin:26px 8px 0;font-weight:700}
+@media(max-width:520px){
+  .panel{padding:22px 16px}
+  .friend button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- START -->
+  <section id="screen-start">
+    <div class="hero">
+      <p class="meta">全9問<span>・</span>約1分<span>・</span>全8タイプ</p>
+      <h1>仕事・副業タイプ診断</h1>
+      <p class="lead">働き方の好みや、ものごとの進め方から、あなたに合った仕事・副業の方向性を8つのタイプで紹介します。</p>
+    </div>
+    <div class="panel howto">
+      <h2>答え方</h2>
+      <p>質問ごとに、普段の自分にいちばん近いものを選んでください。正解・不正解はありません。迷ったときは、最近の自分の行動に近いほうで大丈夫です。</p>
+      <button class="cta" id="btn-start" type="button">診断を始める</button>
+    </div>
+    <div class="know">
+      <h2>この診断でわかること</h2>
+      <ul>
+        <li>あなたのタイプコードと、その特徴・あるある</li>
+        <li>向いている副業の方向性</li>
+        <li>友達のコードを入れて、一緒に働くときの相性</li>
+      </ul>
+    </div>
+    <p class="foot-note">※結果は、自分の傾向を振り返るきっかけとしてお楽しみください。適性や収入を保証するものではありません。</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" hidden>
+    <div class="panel" style="margin-top:10px">
+      <div class="qhead">
+        <span class="qcount" id="qcount">Q1 / 9</span>
+        <div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="bar-wrap"><i id="bar-fill"></i></div>
+      </div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="qnav">
+        <button class="ghost" id="btn-back" type="button">← 前の質問</button>
+        <button class="ghost" id="btn-restart" type="button">最初から</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" hidden aria-live="polite">
+    <div class="result-card" id="result-card">
+      <div class="rc-in">
+        <div class="rc-label">あなたの仕事・副業タイプは…</div>
+        <div class="rc-code" id="rc-code">----</div>
+        <h2 class="rc-name" id="rc-name"></h2>
+        <p class="rc-catch" id="rc-catch"></p>
+        <div class="aruaru">
+          <h3>このタイプのあるある</h3>
+          <ul id="rc-aruaru"></ul>
+        </div>
+        <div class="chips" id="rc-chips"></div>
+        <p class="fit" id="rc-fit"></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="act x" id="share-x" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
+      <a class="act line" id="share-line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <button class="act copy" id="btn-copy" type="button">シェア文をコピー</button>
+      <button class="act save" id="btn-save" type="button">結果画像を保存</button>
+      <button class="act redo" id="btn-redo" type="button">↺ もう一度診断する</button>
+    </div>
+    <p class="toast" id="toast"></p>
+
+    <div class="panel compat">
+      <h2>友達と相性比較</h2>
+      <p>友達のタイプコードを入力すると、一緒に働くとき・副業をするときの相性が表示されます。</p>
+      <div class="mycode">
+        <small>あなたのコード</small>
+        <strong id="my-code">----</strong>
+        <button type="button" id="btn-copy-code">コードをコピー</button>
+      </div>
+      <form class="friend" id="friend-form">
+        <input id="friend-code" type="text" maxlength="4" placeholder="友達のコード（例：SELL）" autocomplete="off" aria-label="友達のタイプコード">
+        <button type="submit">相性を見る</button>
+      </form>
+      <p class="err" id="friend-err"></p>
+      <div class="vs" id="vs">
+        <div class="vs-row">
+          <div class="vs-box"><div class="c" id="vs-me"></div><div class="t" id="vs-me-t"></div></div>
+          <div class="vs-heart">×</div>
+          <div class="vs-box"><div class="c" id="vs-fr"></div><div class="t" id="vs-fr-t"></div></div>
+        </div>
+        <div class="score"><span id="vs-score">0</span><small>%</small></div>
+        <p class="vs-title" id="vs-title"></p>
+        <p class="vs-text" id="vs-text"></p>
+      </div>
+    </div>
+
+    <div class="panel pr">
+      <span class="pr-tag">PR</span><h2 id="pr-title">このタイプへのおすすめ</h2>
+      <div class="pr-list" id="pr-list"></div>
+    </div>
+
+    <p class="disclaimer">※結果はエンターテインメントとしてお楽しみください。副業を始める際は、勤務先のルールや税金の扱いをご確認ください。</p>
+  </section>
+</main>
+
+<script>
+var TYPES = {
+  CRFT:{name:"ものづくり職人タイプ",color1:"#7c3aed",color2:"#db2777",
+    catch:"手を動かして形にするのが一番の快感。クオリティで語る、静かなプロフェッショナル。",
+    aruaru:["「とりあえず作ってみた」が口ぐせ","細部の仕上がりに誰より厳しい","褒め言葉は「すごい」より「使いやすい」が嬉しい"],
+    chips:["集中力","こだわり","完成度"],
+    fit:"<b>向いてる副業</b>　デジタル商品・テンプレート販売、受託制作、ハンドメイド販売",
+    pr:[["デジタル商品の販売プラットフォーム","一度作れば繰り返し売れる形が、職人タイプと相性抜群。"],["制作ツールの有料プラン","作業効率が上がる道具への投資は回収が早い。"],["ポートフォリオ公開サービス","作品を見せる場所があると、依頼の入口になる。"]]},
+  SELL:{name:"営業クローザータイプ",color1:"#ff5a3c",color2:"#ffb020",
+    catch:"人と話して、価値を伝えて、決めてもらう。その瞬間に一番燃えるタイプ。",
+    aruaru:["初対面でも3分で打ち解ける","「いいものは広めたい」が原動力","断られても切り替えが異常に早い"],
+    chips:["対人力","行動力","決断力"],
+    fit:"<b>向いてる副業</b>　成果報酬型の営業代行、紹介・アフィリエイト、対面販売やイベント出店",
+    pr:[["成果報酬型の営業案件マッチング","売れた分だけ収入になる形が、クローザーの腕の見せどころ。"],["名刺・プロフィール作成サービス","第一印象で決まる仕事だから、見せ方への投資が効く。"],["商談・トークのオンライン講座","型を学ぶと、再現性のある売り方が身につく。"]]},
+  POST:{name:"発信クリエイタータイプ",color1:"#ec4899",color2:"#f97316",
+    catch:"自分の言葉や世界観を届けて、共感を集めるのが得意。発信そのものが資産になる。",
+    aruaru:["日常の出来事が全部ネタに見える","反応がつくと一日中ご機嫌","フォロワーの一言でやる気が復活する"],
+    chips:["表現力","共感力","継続力"],
+    fit:"<b>向いてる副業</b>　SNS・動画・ブログ発信、コンテンツ販売、コミュニティ運営",
+    pr:[["動画編集アプリ・ツール","投稿の質と頻度を両立させる相棒になる。"],["発信者向けの収益化プログラム","広告や案件の入口を早めに作っておくと強い。"],["デザイン素材のサブスク","サムネや投稿画像の作成時間をぐっと短縮できる。"]]},
+  SYST:{name:"仕組み化エンジニアタイプ",color1:"#0ea5e9",color2:"#2563eb",
+    catch:"面倒な作業を見ると「自動化できないかな」と考えてしまう。仕組みで稼ぐのが性に合ってる。",
+    aruaru:["手作業の繰り返しを見るとムズムズする","「一度作ればあとは放置」が大好物","効率化できると収入より先に快感が来る"],
+    chips:["論理思考","自動化","再現性"],
+    fit:"<b>向いてる副業</b>　業務自動化の受託、ツール・アプリ開発、月額保守や運用代行",
+    pr:[["ノーコード・自動化ツール","小さな自動化から受託案件につなげやすい。"],["クラウドサービスの有料プラン","作った仕組みを安定して動かす土台になる。"],["エンジニア向け案件マッチング","月額保守の契約につながる案件を探せる。"]]},
+  CARE:{name:"伴走サポータータイプ",color1:"#00a99a",color2:"#22c55e",
+    catch:"誰かの「困った」を解決して感謝されるのが何よりの報酬。信頼で仕事が回ってくる。",
+    aruaru:["相談されることがとにかく多い","相手の成功を自分のことのように喜べる","「あなたに頼みたい」と言われがち"],
+    chips:["傾聴力","信頼感","丁寧さ"],
+    fit:"<b>向いてる副業</b>　オンライン秘書・サポート業務、コーチング、代行・運用支援",
+    pr:[["オンライン秘書の案件サービス","継続契約になりやすく、安定収入の土台になる。"],["スケジュール・タスク管理ツール","複数クライアントを抱えても回せるようになる。"],["コーチング・相談のスキル講座","「聞く力」を単価の高いサービスに変えられる。"]]},
+  PLAN:{name:"企画プロデューサータイプ",color1:"#f59e0b",color2:"#ef4444",
+    catch:"アイデアと人を組み合わせて、大きな絵を描くのが得意。ゼロイチの瞬間に一番ワクワクする。",
+    aruaru:["会議で「それ、こうしたら？」が止まらない","人と人を繋げるのが好き","完成より立ち上げの瞬間が一番楽しい"],
+    chips:["発想力","巻き込み力","全体像"],
+    fit:"<b>向いてる副業</b>　企画・プロデュース受託、イベント主催、プロジェクト型の仕事",
+    pr:[["プロジェクト管理ツール","複数案件を同時に進める司令塔になる。"],["イベント開催プラットフォーム","企画を形にして集客まで一気に進められる。"],["企画書・資料作成のテンプレート集","提案のスピードと説得力が上がる。"]]},
+  DATA:{name:"分析ストラテジストタイプ",color1:"#334155",color2:"#0f766e",
+    catch:"勘より数字、勢いより根拠。冷静な分析で勝ち筋を見つける参謀タイプ。",
+    aruaru:["「で、根拠は？」が口ぐせ","スプレッドシートを開くと落ち着く","流行りものにもまず数字でツッコむ"],
+    chips:["分析力","冷静さ","戦略思考"],
+    fit:"<b>向いてる副業</b>　データ分析・リサーチ受託、マーケティング支援、投資・数字系コンテンツ",
+    pr:[["データ分析・BIツール","分析の幅が広がると受託単価も上がる。"],["マーケティングのオンライン講座","数字を成果に変える型を学べる。"],["リサーチ案件のマッチングサービス","得意な調査スキルをそのまま仕事にできる。"]]},
+  FREE:{name:"自由なマルチワーカータイプ",color1:"#8b5cf6",color2:"#06b6d4",
+    catch:"ひとつに縛られるのが苦手。複数の収入の柱を、自分のペースで回すのが理想形。",
+    aruaru:["同じ仕事が続くと飽きてくる","「自由」が何よりのモチベーション","興味の幅が広くて引き出しが多い"],
+    chips:["柔軟さ","好奇心","自己管理"],
+    fit:"<b>向いてる副業</b>　複数ジャンルの小さな収入源、スキル販売、場所を選ばないリモート案件",
+    pr:[["スキル販売プラットフォーム","小さく試して合うものを残す、マルチ型の入口に。"],["リモート案件のマッチングサービス","場所に縛られない働き方の選択肢が増える。"],["会計・確定申告サポートツール","収入源が増えるほど、経理の自動化が効いてくる。"]]}
+};
+
+/* each option: [text, primary(+3), secondary(+1)] */
+var QUESTIONS = [
+ {q:"休日の午前、副業に2時間使えるなら何する？",o:[
+   ["黙々と作品やツールを作る","CRFT","SYST"],
+   ["SNSに投稿して反応を見る","POST","PLAN"],
+   ["誰かの相談に乗って手伝う","CARE","SELL"],
+   ["市場や数字を調べて作戦を立てる","DATA","PLAN"]]},
+ {q:"言われて一番嬉しい褒め言葉は？",o:[
+   ["クオリティ高いね！","CRFT","POST"],
+   ["説明がわかりやすいね","POST","CARE"],
+   ["段取りが上手だね","SYST","PLAN"],
+   ["頼りになるね","CARE","SELL"]]},
+ {q:"正直、一番苦手なのはどれ？",o:[
+   ["同じ作業の繰り返し","FREE","PLAN"],
+   ["人前で話すこと","CRFT","DATA"],
+   ["細かい数字の管理","CARE","POST"],
+   ["誰かに細かく指示されること","FREE","SELL"]]},
+ {q:"理想の収入の形に一番近いのは？",o:[
+   ["作ったものが売れ続ける","CRFT","POST"],
+   ["月額契約で安定して入る","SYST","CARE"],
+   ["成果次第で大きく跳ねる","SELL","PLAN"],
+   ["複数の柱から自由に入る","FREE","DATA"]]},
+ {q:"チームでのあなたの役割は？",o:[
+   ["アイデアを出す人","PLAN","FREE"],
+   ["実行して形にする人","CRFT","SYST"],
+   ["人をまとめる人","CARE","SELL"],
+   ["分析して判断する人","DATA","PLAN"]]},
+ {q:"新しいことを始める時、まず何をする？",o:[
+   ["とりあえず作ってみる","CRFT","FREE"],
+   ["調べて比較してから決める","DATA","SYST"],
+   ["人に話して反応を確かめる","SELL","CARE"],
+   ["発信して反応を見る","POST","PLAN"]]},
+ {q:"仕事で一番ストレスを感じるのは？",o:[
+   ["決まった手順ばかりで自由がない","FREE","PLAN"],
+   ["成果が見えなくて手応えがない","DATA","SELL"],
+   ["一人で全部抱え込むこと","CARE","POST"],
+   ["急な変更が多すぎること","SYST","CRFT"]]},
+ {q:"SNSを使うなら、どんな使い方？",o:[
+   ["作品や制作過程を投稿する","POST","CRFT"],
+   ["ノウハウや分析を解説する","DATA","POST"],
+   ["人と繋がって仕事に繋げる","SELL","CARE"],
+   ["気ままに好きなことを発信する","FREE","POST"]]},
+ {q:"5年後、どんな働き方をしていたい？",o:[
+   ["自分の商品・サービスを持っている","CRFT","SYST"],
+   ["影響力を持って発信している","POST","SELL"],
+   ["信頼されて継続契約が回っている","CARE","SYST"],
+   ["場所も時間も自由に選べている","FREE","PLAN"]]}
+];
+
+/* best-match pairs */
+var BEST = {CRFT:"SELL",SELL:"CRFT",POST:"DATA",DATA:"POST",SYST:"PLAN",PLAN:"SYST",CARE:"FREE",FREE:"CARE"};
+var GOOD = {CRFT:["POST","PLAN"],SELL:["POST","CARE"],POST:["SELL","PLAN"],SYST:["DATA","CARE"],CARE:["SELL","SYST"],PLAN:["POST","CRFT"],DATA:["SYST","PLAN"],FREE:["PLAN","POST"]};
+
+var answers = new Array(QUESTIONS.length).fill(-1);
+var current = 0, myType = null;
+
+function $(id){return document.getElementById(id)}
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){$(s).hidden = s!==id});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("qcount").textContent = "Q"+(current+1)+" / "+QUESTIONS.length;
+  $("bar-fill").style.width = (current/QUESTIONS.length*100)+"%";
+  $("bar-wrap").setAttribute("aria-valuenow", current);
+  $("qtext").textContent = q.q;
+  var box = $("opts"); box.innerHTML = "";
+  var keys = ["A","B","C","D"];
+  q.o.forEach(function(opt,i){
+    var b = document.createElement("button");
+    b.type="button"; b.className="opt"+(answers[current]===i?" sel":"");
+    b.innerHTML = '<span class="k">'+keys[i]+'</span><span></span>';
+    b.querySelector("span:last-child").textContent = opt[0];
+    b.addEventListener("click",function(){
+      answers[current]=i;
+      box.querySelectorAll(".opt").forEach(function(el,j){el.classList.toggle("sel",j===i)});
+      $("bar-fill").style.width = ((current+1)/QUESTIONS.length*100)+"%";
+      setTimeout(function(){
+        if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+        else finish();
+      },260);
+    });
+    box.appendChild(b);
+  });
+  $("btn-back").disabled = current===0;
+}
+
+function finish(){
+  var score = {};
+  Object.keys(TYPES).forEach(function(k){score[k]=0});
+  QUESTIONS.forEach(function(q,i){
+    var opt = q.o[answers[i]];
+    score[opt[1]] += 3; score[opt[2]] += 1;
+  });
+  myType = Object.keys(score).sort(function(a,b){return score[b]-score[a]})[0];
+  renderResult();
+  show("screen-result");
+}
+
+function shareText(){
+  var t = TYPES[myType];
+  return "私の仕事・副業タイプは【"+myType+"："+t.name+"】でした。\n「"+t.aruaru[0]+"」…心当たりがあります。\n全9問で診断できます。あなたのタイプも教えてください。\n#仕事副業タイプ診断";
+}
+
+function renderResult(){
+  var t = TYPES[myType];
+  var card = $("result-card");
+  card.style.background = "linear-gradient(135deg,"+t.color1+","+t.color2+")";
+  $("rc-code").textContent = myType;
+  $("rc-name").textContent = t.name;
+  $("rc-catch").textContent = t.catch;
+  $("rc-aruaru").innerHTML = t.aruaru.map(function(a){return "<li></li>"}).join("");
+  Array.prototype.forEach.call($("rc-aruaru").children,function(li,i){li.textContent=t.aruaru[i]});
+  $("rc-chips").innerHTML = t.chips.map(function(c){return "<span></span>"}).join("");
+  Array.prototype.forEach.call($("rc-chips").children,function(s,i){s.textContent=t.chips[i]});
+  $("rc-fit").innerHTML = t.fit;
+  $("my-code").textContent = myType;
+  var text = encodeURIComponent(shareText());
+  $("share-x").href = "https://twitter.com/intent/tweet?text="+text;
+  $("share-line").href = "https://line.me/R/msg/text/?"+text;
+  $("pr-title").textContent = t.name+"へのおすすめ";
+  var list = $("pr-list"); list.innerHTML="";
+  t.pr.forEach(function(item,i){
+    var d=document.createElement("div"); d.className="pr-item";
+    d.innerHTML='<span class="num">'+(i+1)+'</span><div><b></b><span></span></div>';
+    d.querySelector("b").textContent=item[0];
+    d.querySelector("div span").textContent=item[1];
+    list.appendChild(d);
+  });
+  $("vs").classList.remove("show");
+  $("friend-err").textContent="";
+  $("friend-code").value="";
+  $("toast").textContent="";
+}
+
+function toast(msg){
+  $("toast").textContent = msg;
+  setTimeout(function(){$("toast").textContent=""},2600);
+}
+function copyText(text,msg){
+  function done(){toast(msg)}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("コピーできませんでした。長押しでコピーしてください")}
+    document.body.removeChild(ta);
+  }
+}
+
+function saveImage(){
+  var t = TYPES[myType];
+  var W=1080,H=1350,c=document.createElement("canvas");
+  c.width=W;c.height=H;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,t.color1);g.addColorStop(1,t.color2);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.14)";
+  x.beginPath();x.arc(W-60,60,300,0,7);x.fill();
+  x.beginPath();x.arc(40,H-60,210,0,7);x.fill();
+  x.fillStyle="#fff";x.textBaseline="top";
+  x.font="700 38px 'Zen Kaku Gothic New',sans-serif";
+  x.fillText("仕事・副業タイプ診断",80,84);
+  x.font="800 190px 'M PLUS Rounded 1c',sans-serif";
+  x.fillText(myType,76,170);
+  x.font="800 72px 'M PLUS Rounded 1c',sans-serif";
+  x.fillText(t.name,80,400);
+  x.font="700 40px 'Zen Kaku Gothic New',sans-serif";
+  wrapText(x,t.catch,80,520,W-160,60);
+  var y=760;
+  x.fillStyle="rgba(255,255,255,.18)";
+  roundRect(x,80,y,W-160,330,36);x.fill();
+  x.fillStyle="#fff";x.font="900 36px 'Zen Kaku Gothic New',sans-serif";
+  x.fillText("このタイプのあるある",120,y+36);
+  x.font="700 40px 'Zen Kaku Gothic New',sans-serif";
+  t.aruaru.forEach(function(a,i){ x.fillText("✓ "+a,120,y+110+i*72); });
+  x.font="700 36px 'Zen Kaku Gothic New',sans-serif";
+  x.fillText("#仕事副業タイプ診断　コード："+myType,80,H-110);
+  var a=document.createElement("a");
+  a.download="shigoto-fukugyo-"+myType+".png";
+  a.href=c.toDataURL("image/png");
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast("結果画像を保存しました");
+}
+function roundRect(x,px,py,w,h,r){
+  x.beginPath();
+  x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);
+  x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();
+}
+function wrapText(x,text,px,py,maxW,lh){
+  var line="",y=py;
+  for(var i=0;i<text.length;i++){
+    if(x.measureText(line+text[i]).width>maxW){x.fillText(line,px,y);line=text[i];y+=lh}
+    else line+=text[i];
+  }
+  if(line)x.fillText(line,px,y);
+}
+
+function compatibility(a,b){
+  if(a===b) return {score:84,title:"同じタイプ同士、話が早い！",
+    text:"価値観も進め方も似ているから、説明いらずで一緒に動ける。ただし弱点も同じになりがちなので、苦手な部分は意識して分担するのがおすすめです。"};
+  if(BEST[a]===b) return {score:96,title:"最高のパートナー候補！",
+    text:"お互いの得意が噛み合う組み合わせ。片方が作って、もう片方が広げる・支える形にすると、一人では届かないところまで進めそうです。"};
+  if(GOOD[a].indexOf(b)>=0) return {score:89,title:"かなり相性がいい組み合わせ",
+    text:"方向性は違っても、補い合える部分が多い二人。役割分担を最初に決めておくと、強みがそのまま活きます。"};
+  var seed=0; (a+b).split("").forEach(function(ch){seed+=ch.charCodeAt(0)});
+  return {score:64+(seed%14),title:"刺激し合える組み合わせ",
+    text:"進め方のクセが違うからこそ、自分にない視点をもらえる二人。最初にゴールのイメージを共有しておくと、違いが強みに変わります。"};
+}
+
+$("btn-start").addEventListener("click",function(){current=0;show("screen-quiz");renderQuestion()});
+$("btn-back").addEventListener("click",function(){if(current>0){current--;renderQuestion()}});
+$("btn-restart").addEventListener("click",function(){
+  answers=new Array(QUESTIONS.length).fill(-1);current=0;show("screen-start");
+});
+$("btn-redo").addEventListener("click",function(){
+  answers=new Array(QUESTIONS.length).fill(-1);current=0;show("screen-start");
+});
+$("btn-copy").addEventListener("click",function(){copyText(shareText(),"シェア文をコピーしました")});
+$("btn-copy-code").addEventListener("click",function(){copyText(myType,"コード「"+myType+"」をコピーしました")});
+$("btn-save").addEventListener("click",saveImage);
+$("friend-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var code=$("friend-code").value.trim().toUpperCase();
+  if(!TYPES[code]){
+    $("friend-err").textContent="そのコードは見つかりませんでした。4文字のコードをそのまま入力してください。";
+    $("vs").classList.remove("show");
+    return;
+  }
+  $("friend-err").textContent="";
+  var r=compatibility(myType,code);
+  $("vs-me").textContent=myType; $("vs-me-t").textContent=TYPES[myType].name;
+  $("vs-fr").textContent=code;   $("vs-fr-t").textContent=TYPES[code].name;
+  $("vs-title").textContent=r.title;
+  $("vs-text").textContent=r.text;
+  $("vs").classList.add("show");
+  var el=$("vs-score"),start=null;
+  function step(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/700,1);
+    el.textContent=Math.round(r.score*p);
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  $("vs").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+</script>
+</body>
+</html>

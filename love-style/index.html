@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>恋愛スタイル診断</title>
+<meta name="description" content="返信のペース、デートの過ごし方、すれ違ったときの動き方。9つの質問から、あなたの恋愛スタイルを8つのタイプで診断します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#fdf3f6;
+  --ink:#3d1e2e; --sub:#8a5f72; --line:#f3cdd8;
+  --rose:#e5486c; --rose-deep:#c22e52; --rose-soft:#ffd9e3;
+  --plum:#5b2a44; --gold:#d99a3d; --lav:#8b7fd4;
+  --shadow:0 10px 30px rgba(194,46,82,.10);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1d1017; --surface:#2a1822; --surface2:#35202c;
+    --ink:#fbeef3; --sub:#d3a7b8; --line:#4d2c3d;
+    --rose:#ff6f92; --rose-deep:#ff8fab; --rose-soft:#4d2436;
+    --plum:#f3c6d4; --gold:#e8b45f; --lav:#b3a8ec;
+    --shadow:0 18px 44px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit; cursor:pointer; min-height:44px}
+.wrap{max-width:640px; margin:0 auto; padding:20px 20px 64px}
+.hidden{display:none !important}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px}
+.hero .cat{font-size:.85rem; font-weight:700; color:var(--rose-deep); margin:0}
+.hero h1{
+  font-family:"Shippori Mincho B1",serif; font-weight:800;
+  font-size:clamp(2rem,8vw,2.9rem); line-height:1.3; margin:10px 0 18px;
+}
+.hero h1 .accent{color:var(--rose)}
+.hero .lead{color:var(--ink); font-weight:500; margin:0 0 14px; font-size:1.02rem}
+.hero .lead + .lead{color:var(--sub)}
+.meta-line{color:var(--sub); font-size:.9rem; font-weight:700; margin:22px 0 0}
+.meta-line span + span::before{content:"・"; margin:0 .35em; color:var(--line)}
+.start-btn{
+  display:block; width:100%; max-width:440px; margin-top:18px;
+  background:var(--rose); color:#fff; border:none; border-radius:14px;
+  font-size:1.1rem; font-weight:900; padding:17px 24px;
+  box-shadow:0 10px 24px rgba(229,72,108,.28);
+  transition:background .15s ease;
+}
+.start-btn:hover{background:var(--rose-deep)}
+.start-note{color:var(--sub); font-size:.88rem; margin-top:14px}
+.intro-sec{margin-top:44px; border-top:1px solid var(--line); padding-top:28px}
+.intro-sec h2{font-size:1.12rem; margin:0 0 12px}
+.intro-sec p{color:var(--sub); font-weight:500; margin:0 0 10px}
+.intro-sec ul{margin:0; padding-left:1.3em; color:var(--sub); font-weight:500}
+.intro-sec li{margin:6px 0}
+.intro-sec li b{color:var(--ink)}
+.example-q{
+  background:var(--surface2); border:1px solid var(--line);
+  border-radius:16px; padding:20px 22px; margin-top:16px;
+}
+.example-q .eq-label{font-size:.8rem; font-weight:700; color:var(--rose-deep)}
+.example-q .eq-text{font-weight:900; font-size:1.05rem; margin:6px 0 12px; color:var(--ink)}
+.example-q ul{list-style:none; padding:0; margin:0}
+.example-q li{
+  background:var(--surface); border:1px solid var(--line); border-radius:10px;
+  padding:10px 14px; margin:8px 0; color:var(--ink); font-weight:500; font-size:.95rem;
+}
+
+/* ---------- quiz ---------- */
+.quiz-head{display:flex; align-items:center; gap:14px; margin:26px 0 8px}
+.back-btn{
+  background:var(--surface); border:1.5px solid var(--line); color:var(--sub);
+  border-radius:999px; padding:6px 18px; font-weight:700; font-size:.9rem; flex:none;
+}
+.back-btn:disabled{opacity:.35; cursor:default}
+.progress{flex:1; height:12px; background:var(--surface2); border-radius:999px; overflow:hidden; border:1px solid var(--line)}
+.progress-fill{height:100%; width:0; background:var(--rose); border-radius:999px; transition:width .35s ease}
+.q-count{font-weight:900; color:var(--rose-deep); flex:none; font-size:.95rem}
+.q-card{
+  background:var(--surface); border:1.5px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:30px 24px 26px; margin-top:16px;
+}
+.q-label{font-size:.82rem; font-weight:700; letter-spacing:.12em; color:var(--rose-deep)}
+.q-text{font-family:"Shippori Mincho B1",serif; font-size:clamp(1.35rem,5.4vw,1.7rem); font-weight:800; line-height:1.45; margin:8px 0 24px}
+.options{display:grid; gap:12px}
+.opt{
+  text-align:left; background:var(--surface2); border:2px solid transparent; color:var(--ink);
+  border-radius:16px; padding:16px 18px; font-weight:700; font-size:1rem; line-height:1.55;
+  display:flex; gap:12px; align-items:flex-start; transition:border-color .15s ease, background .15s ease;
+}
+.opt:hover{border-color:var(--rose)}
+.opt .mark{
+  flex:none; width:26px; height:26px; border-radius:50%; margin-top:1px;
+  background:var(--surface); color:var(--rose-deep); font-size:.82rem; font-weight:900;
+  display:grid; place-items:center; border:1.5px solid var(--line);
+}
+.opt.picked{border-color:var(--rose); background:var(--rose-soft)}
+
+/* ---------- result ---------- */
+.result-intro{padding-top:36px}
+.result-intro h2{font-size:1.3rem; margin:0}
+.result-card{
+  position:relative; margin-top:22px; border-radius:26px; overflow:hidden;
+  background:linear-gradient(150deg,var(--card-a),var(--card-b));
+  color:#fff; box-shadow:var(--shadow); padding:34px 28px 30px; text-align:center;
+}
+.result-card .deco{position:absolute; inset:0; pointer-events:none; opacity:.22}
+.result-card .deco svg{position:absolute; color:#fff}
+.rc-label{font-size:.82rem; font-weight:700; letter-spacing:.22em; opacity:.9; position:relative}
+.rc-code{
+  display:inline-block; margin-top:14px; position:relative;
+  font-weight:900; letter-spacing:.3em; font-size:1rem;
+  border:2px dashed rgba(255,255,255,.75); border-radius:999px; padding:5px 22px 5px 28px;
+}
+.rc-name{
+  font-family:"Shippori Mincho B1",serif; font-weight:800; position:relative;
+  font-size:clamp(1.9rem,8vw,2.7rem); line-height:1.3; margin:16px 0 4px;
+}
+.rc-catch{font-weight:700; opacity:.95; position:relative; margin:0}
+.rc-aruaru{
+  position:relative; text-align:left; margin:26px auto 0; max-width:30em;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+  border-radius:18px; padding:18px 20px 14px;
+}
+.rc-aruaru h3{margin:0 0 8px; font-size:.88rem; letter-spacing:.14em}
+.rc-aruaru ul{margin:0; padding:0; list-style:none}
+.rc-aruaru li{padding:7px 0 7px 1.5em; position:relative; font-weight:700; line-height:1.6}
+.rc-aruaru li::before{content:"♥"; position:absolute; left:0; top:7px; font-size:.85em}
+.rc-foot{margin-top:22px; font-size:.82rem; font-weight:700; letter-spacing:.1em; opacity:.9; position:relative}
+
+.detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+.detail{
+  background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:18px 20px;
+}
+.detail h3{margin:0 0 6px; font-size:.92rem; color:var(--rose-deep)}
+.detail p{margin:0; color:var(--sub); font-weight:500; font-size:.95rem}
+@media (max-width:560px){ .detail-grid{grid-template-columns:1fr} }
+
+.actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:26px}
+.act-btn{
+  border-radius:999px; padding:12px 26px; font-weight:900; font-size:.98rem;
+  border:2px solid var(--line); background:var(--surface); color:var(--ink);
+  transition:transform .15s ease, border-color .15s ease; text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.act-btn:hover{transform:translateY(-2px); border-color:var(--rose)}
+.act-btn.primary{background:var(--rose); border-color:var(--rose); color:#fff}
+.act-btn.line{background:#06c755; border-color:#06c755; color:#fff}
+.act-btn.x{background:#14171a; border-color:#14171a; color:#fff}
+@media (prefers-color-scheme: dark){ .act-btn.x{background:#f5f5f5; border-color:#f5f5f5; color:#14171a} }
+.toast{
+  text-align:center; color:var(--rose-deep); font-weight:700; font-size:.9rem;
+  min-height:1.6em; margin-top:12px;
+}
+
+/* ---------- compatibility ---------- */
+.section{
+  margin-top:36px; background:var(--surface); border:1.5px solid var(--line);
+  border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 24px;
+}
+.section h2{font-family:"Shippori Mincho B1",serif; font-size:1.4rem; margin:0 0 6px}
+.section .sub{color:var(--sub); font-weight:500; margin:0 0 18px; font-size:.95rem}
+.code-row{display:flex; gap:10px; flex-wrap:wrap}
+.code-input{
+  flex:1 1 200px; min-width:0; font:inherit; font-weight:900; letter-spacing:.18em; text-transform:uppercase;
+  padding:13px 18px; border-radius:14px; border:2px solid var(--line);
+  background:var(--surface2); color:var(--ink); min-height:50px;
+}
+.code-input:focus{outline:none; border-color:var(--rose)}
+.check-btn{
+  background:var(--rose); color:#fff; border:none; border-radius:14px;
+  font-weight:900; padding:13px 30px; font-size:1rem;
+}
+.check-btn:hover{background:var(--rose-deep)}
+.compat-result{margin-top:22px; text-align:center}
+.compat-pair{font-weight:900; font-size:1.02rem}
+.compat-pair .vs{color:var(--rose); margin:0 8px}
+.compat-score{
+  font-family:"Shippori Mincho B1",serif; font-weight:800; color:var(--rose-deep);
+  font-size:3.4rem; line-height:1.1; margin:10px 0 2px;
+}
+.compat-score small{font-size:1.3rem}
+.compat-bar{height:14px; background:var(--surface2); border:1px solid var(--line); border-radius:999px; overflow:hidden; max-width:420px; margin:12px auto}
+.compat-bar-fill{height:100%; background:var(--rose); border-radius:999px; transition:width .6s ease}
+.compat-title{font-weight:900; font-size:1.1rem; margin:8px 0 4px}
+.compat-text{color:var(--sub); font-weight:500; margin:0 auto; max-width:32em}
+.compat-error{color:var(--rose-deep); font-weight:700; margin-top:14px; text-align:center}
+
+/* ---------- PR ---------- */
+.pr{margin-top:36px}
+.pr-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.pr-badge{
+  font-size:.72rem; font-weight:900; letter-spacing:.12em; color:var(--sub);
+  border:1.5px solid var(--line); border-radius:6px; padding:1px 8px; background:var(--surface);
+}
+.pr h2{font-size:1.02rem; margin:0; color:var(--plum)}
+.pr-grid{margin-top:6px}
+.pr-card{padding:16px 2px; border-bottom:1px solid var(--line)}
+.pr-card .tag{font-size:.75rem; font-weight:900; color:var(--rose-deep); letter-spacing:.08em}
+.pr-card h3{font-size:.95rem; margin:4px 0 6px; line-height:1.5}
+.pr-card p{margin:0; font-size:.85rem; color:var(--sub); font-weight:500; line-height:1.6}
+
+footer{margin-top:52px; border-top:1px solid var(--line); padding-top:20px; color:var(--sub); font-size:.82rem; font-weight:500; line-height:1.8}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== start ===== -->
+  <section id="screen-start">
+    <div class="hero">
+      <p class="cat">恋愛診断</p>
+      <h1>恋愛<span class="accent">スタイル</span>診断</h1>
+      <p class="lead">好きな人ができたとき、あなたはどう動きますか。連絡のペース、デートの過ごし方、すれ違ったときの戻り方——恋愛のクセは、人によって意外と違います。</p>
+      <p class="lead">日常の場面を思い浮かべながら答える9つの質問から、あなたの恋愛スタイルを8つのタイプに分けて紹介します。</p>
+      <p class="meta-line"><span>全9問</span><span>約1分</span><span>全8タイプ</span></p>
+      <button class="start-btn" id="start-btn" type="button">診断をはじめる</button>
+      <p class="start-note">正解はないので、今の自分に近いものを選んでください。結果は終わるまでお楽しみ。</p>
+    </div>
+
+    <div class="intro-sec">
+      <h2>どんな質問が出るの？</h2>
+      <p>恋愛の場面ごとに、「自分ならどうするか」を選ぶ形式です。たとえば、こんな質問があります。</p>
+      <div class="example-q">
+        <div class="eq-label">質問の例</div>
+        <p class="eq-text">恋人からのLINEの返信が遅いときは？</p>
+        <ul>
+          <li>不安になって、つい追いLINEしがち</li>
+          <li>忙しいのかな、と気長に待つ</li>
+          <li>自分の予定を入れて気を紛らす</li>
+          <li>理由を聞いてスッキリしたい</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="intro-sec">
+      <h2>結果でわかること</h2>
+      <ul>
+        <li><b>あなたのタイプ</b>と、そのタイプにありがちな「あるある」</li>
+        <li><b>相手にはどう伝わるか</b>、そして関係がうまくいくためのコツ</li>
+        <li>友達や恋人のタイプコードを入れるとわかる<b>ふたりの相性</b></li>
+      </ul>
+      <p style="margin-top:14px">結果は画像で保存したり、XやLINEで送ったりもできます。気になる人と見せ合って、「ここ当たってる？」と話すきっかけにしてみてください。</p>
+    </div>
+  </section>
+
+  <!-- ===== quiz ===== -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="quiz-head">
+      <button class="back-btn" id="back-btn" type="button">← 戻る</button>
+      <div class="progress" role="progressbar" aria-label="進捗" aria-valuemin="0" aria-valuemax="9" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="q-count" id="q-count">1 / 9</span>
+    </div>
+    <div class="q-card">
+      <div class="q-label" id="q-label">Q1</div>
+      <p class="q-text" id="q-text"></p>
+      <div class="options" id="options"></div>
+    </div>
+  </section>
+
+  <!-- ===== result ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="result-intro">
+      <h2>診断結果</h2>
+    </div>
+
+    <article class="result-card" id="result-card">
+      <div class="deco" id="card-deco" aria-hidden="true"></div>
+      <div class="rc-label">あなたの恋愛スタイルは</div>
+      <div><span class="rc-code" id="rc-code"></span></div>
+      <h2 class="rc-name" id="rc-name"></h2>
+      <p class="rc-catch" id="rc-catch"></p>
+      <div class="rc-aruaru">
+        <h3>このタイプのあるある</h3>
+        <ul id="rc-aruaru"></ul>
+      </div>
+      <div class="rc-foot">恋愛スタイル診断</div>
+    </article>
+
+    <div class="detail-grid">
+      <div class="detail">
+        <h3>相手にはこう伝わる</h3>
+        <p id="detail-impression"></p>
+      </div>
+      <div class="detail">
+        <h3>うまくいくコツ</h3>
+        <p id="detail-tip"></p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="act-btn x" id="share-x" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="act-btn line" id="share-line" href="#" target="_blank" rel="noopener">LINEで送る</a>
+      <button class="act-btn" id="copy-btn" type="button">シェア文をコピー</button>
+      <button class="act-btn" id="save-btn" type="button">結果画像を保存</button>
+      <button class="act-btn primary" id="retry-btn" type="button">もう一度診断する</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+
+    <div class="section" id="compat">
+      <h2>友達と相性を比べる</h2>
+      <p class="sub">友達の結果コード（例：CLOSE）を入れると、あなたとの相性がわかります。自分のコードは上の結果カードに表示されています。</p>
+      <form class="code-row" id="compat-form">
+        <input class="code-input" id="friend-code" type="text" placeholder="友達のコード" autocomplete="off" autocapitalize="characters" maxlength="10" aria-label="友達のタイプコード">
+        <button class="check-btn" type="submit">相性を見る</button>
+      </form>
+      <p class="compat-error hidden" id="compat-error"></p>
+      <div class="compat-result hidden" id="compat-result">
+        <div class="compat-pair" id="compat-pair"></div>
+        <div class="compat-score"><span id="compat-score-num">0</span><small>%</small></div>
+        <div class="compat-bar"><div class="compat-bar-fill" id="compat-bar-fill"></div></div>
+        <p class="compat-title" id="compat-title"></p>
+        <p class="compat-text" id="compat-text"></p>
+      </div>
+    </div>
+
+    <div class="pr">
+      <div class="pr-head">
+        <span class="pr-badge">PR</span>
+        <h2 id="pr-title">このタイプへのおすすめ</h2>
+      </div>
+      <div class="pr-grid" id="pr-grid"></div>
+    </div>
+  </section>
+
+  <footer>恋愛スタイル診断<br>※この診断は、恋愛の傾向を言葉にして楽しむためのものです。相手との関係を結果だけで決めつけず、話のきっかけとして使ってみてください。</footer>
+</main>
+
+<script>
+"use strict";
+
+/* ================= data ================= */
+var TYPES = {
+  CLOSE: {
+    name: "ぴったり密着タイプ",
+    catch: "距離ゼロが、いちばんの安心。",
+    colorA: "#e5486c", colorB: "#b02a52",
+    aruaru: [
+      "好きな人とは毎日連絡を取り合いたい",
+      "「会いたい」は我慢せず言っちゃう",
+      "くっついてる時間がいちばん幸せ"
+    ],
+    impression: "愛情の量がまっすぐ伝わる分、相手のペースがゆっくりだと「重い」と誤解されがち。でも安心感は抜群です。",
+    tip: "相手の一人時間も「好きの証拠」と捉えると、密着の心地よさが長続きします。",
+    pr: [
+      ["おうちデート", "ふたりでまったり過ごす時間に", "ブランケットやルームウェアなど、くつろぎグッズでおうち時間を格上げ。"],
+      ["ペアアイテム", "さりげないおそろい", "同じデザインの小物なら、押しつけがましくなく一体感を楽しめます。"],
+      ["写真プリント", "思い出を形に残す", "ふたりの写真をプリントして飾ると、日常にときめきが増えます。"]
+    ]
+  },
+  CARE: {
+    name: "さりげない気配りタイプ",
+    catch: "言葉より行動で、愛を届ける。",
+    colorA: "#f08a4b", colorB: "#d95f43",
+    aruaru: [
+      "相手の好みや体調の変化にすぐ気づく",
+      "「大丈夫？」より先に手が動いている",
+      "自分のことは後回しにしがち"
+    ],
+    impression: "一緒にいるとほっとする存在。ただし気配りが当たり前になると、感謝されにくくなることも。",
+    tip: "たまには甘えたり頼ったりして、相手にも「支える喜び」を分けてあげましょう。",
+    pr: [
+      ["癒しグッズ", "疲れた相手を労わる", "入浴剤やマッサージグッズなど、日常の疲れをほどくアイテムを。"],
+      ["実用ギフト", "困っていたものを贈る", "相手が欲しがっていた実用品は、気配り上手の真骨頂です。"],
+      ["手料理サポート", "得意料理をアップデート", "調理グッズや食材の定期便で、さりげない愛情表現を続けやすく。"]
+    ]
+  },
+  SPARK: {
+    name: "ときめきハンタータイプ",
+    catch: "ドキドキが、恋の燃料。",
+    colorA: "#e5486c", colorB: "#8b3fa0",
+    aruaru: [
+      "新しいデートスポット開拓が大好き",
+      "マンネリを感じると急に冷めがち",
+      "サプライズを仕掛ける側に回りがち"
+    ],
+    impression: "一緒にいると毎日がイベントみたいで楽しい。刺激が減った時期の落差だけ注意が必要です。",
+    tip: "日常の中の小さな「初めて」を作ると、ときめきが長く続きます。",
+    pr: [
+      ["体験ギフト", "ふたりで初めての体験を", "アクティビティやワークショップのチケットで、新鮮な思い出を。"],
+      ["おでかけグッズ", "デートの幅を広げる", "カメラやアウトドア用品で、いつもの休日を冒険に変えられます。"],
+      ["サプライズ演出", "驚きを仕掛ける準備に", "バルーンや演出グッズで、記念日を忘れられない日に。"]
+    ]
+  },
+  CALM: {
+    name: "穏やかマイペースタイプ",
+    catch: "無理しない距離感が、心地いい。",
+    colorA: "#4b9bb5", colorB: "#35708c",
+    aruaru: [
+      "連絡は少なくても不安にならない",
+      "ひとりの時間もちゃんと大事にしたい",
+      "感情の波が小さくて安定している"
+    ],
+    impression: "安心感と居心地の良さは随一。ただし愛情が伝わりにくく、相手を不安にさせることも。",
+    tip: "たまに言葉で「好き」や「ありがとう」を伝えると、安定感にときめきが加わります。",
+    pr: [
+      ["リラックスグッズ", "自分の時間を充実させる", "アロマや読書グッズで、ひとり時間の質を上げられます。"],
+      ["カフェ巡り", "ゆったりデートのお供に", "落ち着いたカフェで過ごす時間は、このタイプの真骨頂です。"],
+      ["睡眠グッズ", "生活リズムを整える", "枕や寝具を見直すと、穏やかな毎日がさらに安定します。"]
+    ]
+  },
+  HONEST: {
+    name: "まっすぐ本音タイプ",
+    catch: "駆け引きなし、直球勝負。",
+    colorA: "#d99a3d", colorB: "#c26a2e",
+    aruaru: [
+      "好き・嫌いをはっきり伝えられる",
+      "モヤモヤはその日のうちに話し合いたい",
+      "嘘やごまかしが苦手"
+    ],
+    impression: "信頼感は抜群で、誤解が少ない。ただし正直すぎて、相手が受け止めきれない場面も。",
+    tip: "本音に「クッション言葉」を添えると、まっすぐさが優しさとして届きます。",
+    pr: [
+      ["コミュニケーション本", "伝え方を磨く", "本音を柔らかく届ける言い回しは、本で学ぶと一気に上達します。"],
+      ["手紙グッズ", "言葉を形にして贈る", "便箋やカードで、普段の本音を特別な形で伝えられます。"],
+      ["ふたり時間の予約", "向き合う時間を確保", "落ち着いたレストランで、じっくり話すデートを計画してみて。"]
+    ]
+  },
+  PLAY: {
+    name: "ふざけ合い相棒タイプ",
+    catch: "笑い合えるのが、いちばんの愛。",
+    colorA: "#3aa981", colorB: "#2a7d63",
+    aruaru: [
+      "恋人とは親友みたいにふざけ合いたい",
+      "からかいが愛情表現になっている",
+      "深刻な空気が苦手で笑いに変えがち"
+    ],
+    impression: "一緒にいると楽しくて、素でいられる存在。真剣な話の場面では、切り替えが鍵になります。",
+    tip: "大事な話のときは一度ふざけるのを止めると、信頼がぐっと深まります。",
+    pr: [
+      ["ボードゲーム", "ふたりで笑える時間を", "対戦・協力ゲームは、相棒タイプのデートにぴったりです。"],
+      ["お笑い・エンタメ", "共通の笑いを増やす", "一緒に観て笑える作品を共有すると、会話のネタが尽きません。"],
+      ["ユーモア雑貨", "日常に笑いを仕込む", "ちょっと面白い雑貨は、からかい合いのきっかけになります。"]
+    ]
+  },
+  DREAM: {
+    name: "ロマンチスト夢見タイプ",
+    catch: "恋は、物語みたいに味わいたい。",
+    colorA: "#8b7fd4", colorB: "#6a55b8",
+    aruaru: [
+      "記念日やイベントを大切にしたい",
+      "理想のデート像が頭の中にある",
+      "相手の何気ない一言にときめく"
+    ],
+    impression: "恋愛を特別なものにしてくれる存在。理想と現実のギャップで落ち込むこともあります。",
+    tip: "小さな日常の幸せにも目を向けると、物語はもっと長く続きます。",
+    pr: [
+      ["記念日ギフト", "特別な日を彩る", "花束やジュエリーなど、物語のワンシーンになる贈り物を。"],
+      ["映画・音楽", "世界観を共有する", "好きな作品を一緒に観ると、感性の相性が深まります。"],
+      ["旅行プラン", "非日常のデートへ", "夜景の見える宿や小旅行で、理想のシーンを現実に。"]
+    ]
+  },
+  GUARD: {
+    name: "慎重に見極めるタイプ",
+    catch: "心を開くのは、確かめてから。",
+    colorA: "#5b7fa6", colorB: "#3f5a7d",
+    aruaru: [
+      "好きになってもすぐには表に出さない",
+      "相手の言動の一貫性をよく見ている",
+      "一度信頼すると一途で長続きする"
+    ],
+    impression: "最初は距離を感じさせますが、信頼を築けた相手には誠実で安定した愛情を注ぎます。",
+    tip: "小さな好意のサインを少しずつ出すと、相手も安心して近づけます。",
+    pr: [
+      ["自己理解の本", "自分の恋愛観を言語化", "慎重さの理由がわかると、伝え方も上手くなります。"],
+      ["落ち着いたデート", "じっくり話せる場所へ", "静かなカフェや散歩デートで、相手をよく知る時間を。"],
+      ["身だしなみグッズ", "第一印象を整える", "清潔感のある身だしなみは、信頼感づくりの近道です。"]
+    ]
+  }
+};
+
+var QUESTIONS = [
+  { text: "好きな人ができたら、まずどうなる？", options: [
+    ["連絡の頻度が自然と増えていく", {CLOSE:2, HONEST:1}],
+    ["相手の好みをさりげなく調べる", {CARE:2, GUARD:1}],
+    ["ドキドキする予定を考え始める", {SPARK:2, DREAM:1}],
+    ["いつも通り接して、様子を見る", {CALM:2, GUARD:1}]
+  ]},
+  { text: "理想のデートはどれ？", options: [
+    ["おうちでくっついてまったり", {CLOSE:2, CALM:1}],
+    ["相手が行きたい場所に付き合う", {CARE:2, PLAY:1}],
+    ["初めての場所で刺激たっぷり", {SPARK:2, PLAY:1}],
+    ["夜景や映画みたいなロマンチックな時間", {DREAM:2, SPARK:1}]
+  ]},
+  { text: "恋人からのLINEの返信が遅いときは？", options: [
+    ["不安になって、つい追いLINEしがち", {CLOSE:2, HONEST:1}],
+    ["忙しいのかな、と気長に待つ", {CALM:2, CARE:1}],
+    ["自分の予定を入れて気を紛らす", {PLAY:2, CALM:1}],
+    ["理由を聞いてスッキリしたい", {HONEST:2, GUARD:1}]
+  ]},
+  { text: "恋人に褒められたら？", options: [
+    ["素直に喜んで、もっと甘えちゃう", {CLOSE:2, HONEST:1}],
+    ["照れて、笑いで返してしまう", {PLAY:2, SPARK:1}],
+    ["嬉しくて、相手のことも褒め返す", {CARE:2, DREAM:1}],
+    ["本心かな…と少し考えてしまう", {GUARD:2, CALM:1}]
+  ]},
+  { text: "恋人とケンカしてしまったら？", options: [
+    ["すぐ話し合って解決したい", {HONEST:2, CLOSE:1}],
+    ["一旦、冷静になる時間がほしい", {CALM:2, GUARD:1}],
+    ["小さな気遣いで仲直りのきっかけを作る", {CARE:2, CLOSE:1}],
+    ["笑えるきっかけを作って空気を変える", {PLAY:2, SPARK:1}]
+  ]},
+  { text: "恋人へのプレゼント、どう選ぶ？", options: [
+    ["おそろいや、記念になるもの", {DREAM:2, CLOSE:1}],
+    ["相手が困っていた実用的なもの", {CARE:2, CALM:1}],
+    ["驚かせるサプライズ重視", {SPARK:2, PLAY:1}],
+    ["相手の希望を聞いて、確実に喜ぶもの", {GUARD:2, HONEST:1}]
+  ]},
+  { text: "恋人にいちばん求めるものは？", options: [
+    ["一緒にいる時間の多さ", {CLOSE:2, DREAM:1}],
+    ["安心感と誠実さ", {GUARD:2, CALM:1}],
+    ["刺激とときめき", {SPARK:2, PLAY:1}],
+    ["何でも話せる本音の関係", {HONEST:2, CARE:1}]
+  ]},
+  { text: "恋人と過ごす休日、理想は？", options: [
+    ["ずっと一緒にだらだら過ごす", {CLOSE:2, CALM:1}],
+    ["それぞれの時間も大事にしながら", {CALM:2, GUARD:1}],
+    ["新しいお店や場所を開拓する", {SPARK:2, PLAY:1}],
+    ["相手の疲れを癒す計画を立てる", {CARE:2, DREAM:1}]
+  ]},
+  { text: "あなたの愛情表現に近いのは？", options: [
+    ["「好き」を言葉でまっすぐ伝える", {HONEST:2, DREAM:1}],
+    ["くっついたり、触れたりする", {CLOSE:2, SPARK:1}],
+    ["行動で支えて、役に立つ", {CARE:2, GUARD:1}],
+    ["からかったり、笑わせたりする", {PLAY:2, HONEST:1}]
+  ]}
+];
+
+/* compatibility: base scores by pair (symmetric) */
+var COMPAT = {
+  "CLOSE-CARE": 92, "CLOSE-SPARK": 78, "CLOSE-CALM": 64, "CLOSE-HONEST": 88,
+  "CLOSE-PLAY": 82, "CLOSE-DREAM": 90, "CLOSE-GUARD": 58,
+  "CARE-SPARK": 74, "CARE-CALM": 86, "CARE-HONEST": 84, "CARE-PLAY": 80,
+  "CARE-DREAM": 88, "CARE-GUARD": 90,
+  "SPARK-CALM": 62, "SPARK-HONEST": 76, "SPARK-PLAY": 94, "SPARK-DREAM": 92,
+  "SPARK-GUARD": 60,
+  "CALM-HONEST": 72, "CALM-PLAY": 70, "CALM-DREAM": 68, "CALM-GUARD": 88,
+  "HONEST-PLAY": 84, "HONEST-DREAM": 74, "HONEST-GUARD": 80,
+  "PLAY-DREAM": 78, "PLAY-GUARD": 66,
+  "DREAM-GUARD": 64
+};
+function compatScore(a, b){
+  if (a === b) return 85;
+  return COMPAT[a + "-" + b] || COMPAT[b + "-" + a] || 75;
+}
+function compatComment(score, same){
+  if (same) return ["そっくりさんコンビ", "恋愛のクセが似ているので、気持ちが通じやすい組み合わせ。似ているからこそ、譲り合いの意識が長続きの鍵です。"];
+  if (score >= 90) return ["運命級の相性", "お互いの恋愛スタイルが自然に噛み合う組み合わせ。一緒にいるほど安心感とときめきが育ちます。"];
+  if (score >= 80) return ["息ぴったり", "ペースや愛情表現のバランスが良い組み合わせ。小さなすれ違いも笑って乗り越えられます。"];
+  if (score >= 70) return ["刺激し合える関係", "違う部分が新鮮さになる組み合わせ。相手のスタイルを面白がれると、ぐっと仲が深まります。"];
+  return ["歩み寄りが鍵", "恋愛のペースが違いやすい組み合わせ。でも違いを言葉で伝え合えれば、誰より深い信頼を築けます。"];
+}
+
+/* ================= state ================= */
+var answers = [];       // chosen option index per question
+var current = 0;
+var myType = null;
+
+var $ = function(id){ return document.getElementById(id); };
+
+function heartSVG(size, top, left, rotate){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="top:'+top+';left:'+left+';transform:rotate('+rotate+'deg)"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.2 4.5 6 4.5c2.2 0 3.6 1.2 6 3.4 2.4-2.2 3.8-3.4 6-3.4 3.8 0 5.6 4.1 4 7.2C19.5 16.1 12 21 12 21z"/></svg>';
+}
+$("card-deco").innerHTML =
+  heartSVG(90, "-24px", "-20px", -16) + heartSVG(64, "8px", "88%", 14) +
+  heartSVG(48, "78%", "92%", -12) + heartSVG(70, "82%", "-26px", 16);
+
+/* ================= quiz flow ================= */
+function show(screen){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(id){
+    $(id).classList.toggle("hidden", id !== screen);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("q-count").textContent = (current + 1) + " / " + QUESTIONS.length;
+  $("q-label").textContent = "Q" + (current + 1);
+  $("q-text").textContent = q.text;
+  $("progress-fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("progress-bar").setAttribute("aria-valuenow", String(current));
+  $("back-btn").disabled = current === 0;
+
+  var box = $("options");
+  box.innerHTML = "";
+  var marks = ["A","B","C","D"];
+  q.options.forEach(function(opt, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (answers[current] === i ? " picked" : "");
+    var mark = document.createElement("span");
+    mark.className = "mark";
+    mark.textContent = marks[i];
+    var label = document.createElement("span");
+    label.textContent = opt[0];
+    btn.appendChild(mark);
+    btn.appendChild(label);
+    btn.addEventListener("click", function(){
+      answers[current] = i;
+      btn.classList.add("picked");
+      setTimeout(function(){
+        if (current < QUESTIONS.length - 1){
+          current++;
+          renderQuestion();
+        } else {
+          finish();
+        }
+      }, 220);
+    });
+    box.appendChild(btn);
+  });
+}
+
+function finish(){
+  var scores = {};
+  Object.keys(TYPES).forEach(function(k){ scores[k] = 0; });
+  answers.forEach(function(optIdx, qIdx){
+    var weights = QUESTIONS[qIdx].options[optIdx][1];
+    Object.keys(weights).forEach(function(k){ scores[k] += weights[k]; });
+  });
+  var best = null, bestScore = -1;
+  Object.keys(scores).forEach(function(k){
+    if (scores[k] > bestScore){ bestScore = scores[k]; best = k; }
+  });
+  myType = best;
+  renderResult();
+  show("screen-result");
+}
+
+function shareText(){
+  var t = TYPES[myType];
+  return "私の恋愛スタイルは【" + myType + " " + t.name + "】でした。\n「" + t.catch + "」\n9問・約60秒でわかる恋愛スタイル診断、あなたは何タイプ？\n#恋愛スタイル診断";
+}
+
+function renderResult(){
+  var t = TYPES[myType];
+  var card = $("result-card");
+  card.style.setProperty("--card-a", t.colorA);
+  card.style.setProperty("--card-b", t.colorB);
+  $("rc-code").textContent = "CODE : " + myType;
+  $("rc-name").textContent = t.name;
+  $("rc-catch").textContent = t.catch;
+  var ul = $("rc-aruaru");
+  ul.innerHTML = "";
+  t.aruaru.forEach(function(a){
+    var li = document.createElement("li");
+    li.textContent = a;
+    ul.appendChild(li);
+  });
+  $("detail-impression").textContent = t.impression;
+  $("detail-tip").textContent = t.tip;
+
+  var text = encodeURIComponent(shareText());
+  $("share-x").href = "https://twitter.com/intent/tweet?text=" + text;
+  $("share-line").href = "https://line.me/R/share?text=" + text;
+
+  $("pr-title").textContent = t.name + "へのおすすめ";
+  var grid = $("pr-grid");
+  grid.innerHTML = "";
+  t.pr.forEach(function(item){
+    var div = document.createElement("div");
+    div.className = "pr-card";
+    var tag = document.createElement("div"); tag.className = "tag"; tag.textContent = item[0];
+    var h = document.createElement("h3"); h.textContent = item[1];
+    var p = document.createElement("p"); p.textContent = item[2];
+    div.appendChild(tag); div.appendChild(h); div.appendChild(p);
+    grid.appendChild(div);
+  });
+
+  $("compat-result").classList.add("hidden");
+  $("compat-error").classList.add("hidden");
+  $("friend-code").value = "";
+  $("toast").textContent = "";
+}
+
+/* ================= actions ================= */
+$("start-btn").addEventListener("click", function(){
+  answers = []; current = 0;
+  show("screen-quiz");
+  renderQuestion();
+});
+$("back-btn").addEventListener("click", function(){
+  if (current > 0){ current--; renderQuestion(); }
+});
+$("retry-btn").addEventListener("click", function(){
+  answers = []; current = 0; myType = null;
+  show("screen-start");
+});
+
+var toastTimer = null;
+function toast(msg){
+  $("toast").textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ $("toast").textContent = ""; }, 3000);
+}
+
+$("copy-btn").addEventListener("click", function(){
+  var text = shareText();
+  function done(){ toast("シェア文をコピーしました"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("コピーできませんでした"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+});
+
+/* ---------- result image (canvas) ---------- */
+function wrapText(ctx, text, maxWidth){
+  var lines = [], line = "";
+  for (var i = 0; i < text.length; i++){
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = text[i]; }
+    else { line = test; }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+$("save-btn").addEventListener("click", function(){
+  var t = TYPES[myType];
+  var W = 1080, H = 1350;
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+
+  var grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, t.colorA);
+  grad.addColorStop(1, t.colorB);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // decorative hearts
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  function heart(x, y, s, rot){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s/24, s/24);
+    ctx.beginPath();
+    ctx.moveTo(12, 21);
+    ctx.bezierCurveTo(4.5, 16.1, 2, 11.7, 2, 8.2);
+    ctx.bezierCurveTo(2, 5.4, 4, 3.5, 6.4, 3.5);
+    ctx.bezierCurveTo(8.6, 3.5, 10.4, 4.7, 12, 6.6);
+    ctx.bezierCurveTo(13.6, 4.7, 15.4, 3.5, 17.6, 3.5);
+    ctx.bezierCurveTo(20, 3.5, 22, 5.4, 22, 8.2);
+    ctx.bezierCurveTo(22, 11.7, 19.5, 16.1, 12, 21);
+    ctx.fill(); ctx.restore();
+  }
+  heart(90, 110, 150, -0.28); heart(980, 180, 110, 0.24);
+  heart(1010, 1150, 130, -0.2); heart(70, 1240, 100, 0.28);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  var font = '"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif';
+  var serif = '"Shippori Mincho B1","Hiragino Mincho ProN",serif';
+
+  ctx.font = "700 40px " + font;
+  ctx.fillText("あなたの恋愛スタイルは", W/2, 190);
+
+  // code pill
+  ctx.font = "900 44px " + font;
+  var codeText = "CODE : " + myType;
+  var codeW = ctx.measureText(codeText).width + 90;
+  ctx.strokeStyle = "rgba(255,255,255,0.8)";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([10, 8]);
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect((W-codeW)/2, 240, codeW, 84, 42);
+  else ctx.rect((W-codeW)/2, 240, codeW, 84);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillText(codeText, W/2, 298);
+
+  ctx.font = "800 104px " + serif;
+  var nameLines = wrapText(ctx, t.name, W - 180);
+  var y = 470;
+  nameLines.forEach(function(line){ ctx.fillText(line, W/2, y); y += 128; });
+
+  ctx.font = "700 46px " + font;
+  ctx.fillText(t.catch, W/2, y + 26);
+
+  // aruaru box
+  var boxY = y + 110, boxH = 400;
+  ctx.fillStyle = "rgba(255,255,255,0.16)";
+  ctx.strokeStyle = "rgba(255,255,255,0.4)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(90, boxY, W - 180, boxH, 36);
+  else ctx.rect(90, boxY, W - 180, boxH);
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "left";
+  ctx.font = "700 38px " + font;
+  ctx.fillText("このタイプのあるある", 150, boxY + 76);
+  ctx.font = "700 42px " + font;
+  var ay = boxY + 160;
+  t.aruaru.forEach(function(a){
+    var lines = wrapText(ctx, a, W - 380);
+    ctx.fillText("♥", 150, ay);
+    lines.forEach(function(line, i){ ctx.fillText(line, 215, ay + i * 56); });
+    ay += Math.max(1, lines.length) * 56 + 34;
+  });
+
+  ctx.textAlign = "center";
+  ctx.font = "700 40px " + font;
+  ctx.fillText("恋愛スタイル診断", W/2, H - 80);
+
+  var a = document.createElement("a");
+  a.download = "renai-style-" + myType.toLowerCase() + ".png";
+  a.href = canvas.toDataURL("image/png");
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast("結果画像を保存しました");
+});
+
+/* ---------- compatibility ---------- */
+$("compat-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var raw = $("friend-code").value.trim().toUpperCase().replace(/[^A-Z]/g, "");
+  var err = $("compat-error");
+  if (!TYPES[raw]){
+    err.textContent = "そのコードは見つかりませんでした。友達の結果カードのコード（英字）を入れてね。";
+    err.classList.remove("hidden");
+    $("compat-result").classList.add("hidden");
+    return;
+  }
+  err.classList.add("hidden");
+  var score = compatScore(myType, raw);
+  var comment = compatComment(score, myType === raw);
+  $("compat-pair").innerHTML = "";
+  var left = document.createElement("span");
+  left.textContent = myType + " " + TYPES[myType].name;
+  var vs = document.createElement("span");
+  vs.className = "vs"; vs.textContent = "×";
+  var right = document.createElement("span");
+  right.textContent = raw + " " + TYPES[raw].name;
+  $("compat-pair").appendChild(left);
+  $("compat-pair").appendChild(vs);
+  $("compat-pair").appendChild(right);
+  $("compat-score-num").textContent = String(score);
+  $("compat-title").textContent = comment[0];
+  $("compat-text").textContent = comment[1];
+  $("compat-result").classList.remove("hidden");
+  var fill = $("compat-bar-fill");
+  fill.style.width = "0%";
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ fill.style.width = score + "%"; });
+  });
+});
+</script>
+</body>
+</html>
