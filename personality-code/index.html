@@ -140,7 +140,6 @@
   .barcode i{display:block;background:#fff;width:4px;border-radius:2px}
   .barcode i:nth-child(3n){width:8px}
   .rc-code{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(3.6rem,16vw,5.2rem);font-weight:800;letter-spacing:.12em;line-height:1.05}
-  .rc-markname{font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:.18em;margin-top:2px;opacity:.95}
   .rc-name{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(1.4rem,6vw,1.9rem);font-weight:800;margin-top:6px}
   .rc-catch{margin:10px auto 0;max-width:30em;font-size:.95rem;line-height:1.75;opacity:.96}
   .rc-body{padding:24px}
@@ -337,7 +336,6 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
     <article class="result-card" id="result-card">
       <div class="rc-top">
         <div class="rc-code" id="rc-code">△</div>
-        <div class="rc-markname" id="rc-markname"></div>
         <div class="rc-name" id="rc-name"></div>
         <p class="rc-catch" id="rc-catch"></p>
       </div>
@@ -362,7 +360,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       <h2 id="compat-title">友達と相性比較</h2>
       <p>友達のタイプを選ぶと、あなたとの相性がわかります。友達にも診断してもらって、マークを聞いてみてください。</p>
       <form class="compat-row" id="compat-form">
-        <select id="compat-input" aria-label="友達のタイプ" style="flex:1;min-width:200px;font:inherit;font-weight:700;font-size:1rem;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);min-height:56px"><option value="">友達のタイプを選ぶ</option><option value="OLP">△ トライアングルタイプ（司令塔プロデューサー）</option><option value="OLF">☆ スタータイプ（現場の切り込み隊長）</option><option value="OHP">○ サークルタイプ（みんなのムードメーカー）</option><option value="OHF">〜 ウェーブタイプ（天然バズメーカー）</option><option value="DLP">▽ リバーストライアングルタイプ（静かな戦略家）</option><option value="DLF">〰 カレントタイプ（マイペース研究者）</option><option value="DHP">◎ オーブタイプ（寄り添いカウンセラー）</option><option value="DHF">✦ スパークルタイプ（夢想アーティスト）</option></select>
+        <select id="compat-input" aria-label="友達のタイプ" style="flex:1;min-width:200px;font:inherit;font-weight:700;font-size:1rem;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);min-height:56px"><option value="">友達のタイプを選ぶ</option><option value="OLP">△ 司令塔プロデューサー</option><option value="OLF">☆ 現場の切り込み隊長</option><option value="OHP">○ みんなのムードメーカー</option><option value="OHF">〜 天然バズメーカー</option><option value="DLP">▽ 静かな戦略家</option><option value="DLF">〰 マイペース研究者</option><option value="DHP">◎ 寄り添いカウンセラー</option><option value="DHF">✦ 夢想アーティスト</option></select>
         <button class="compat-go" type="submit">相性を見る</button>
       </form>
       <p class="compat-error" id="compat-error" role="alert"></p>
@@ -429,7 +427,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
   ];
 
   var TYPES = {
-    "OLP": { mark:"△", markName:"トライアングル", name:"司令塔プロデューサー", color:"#7c5cff",
+    "OLP": { mark:"△", name:"司令塔プロデューサー", color:"#7c5cff",
       catch:"場を読み、段取りを組み、みんなをゴールまで連れていく頼れる司令塔。",
       aruaru:["グループ旅行のしおり、気づけば自分が作っている",
               "「とりあえず決めよう」と議論を着地させるのが得意",
@@ -438,7 +436,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["タスク管理アプリ","予定・ToDo・共有をひとつに。段取り上手なあなたの司令室に。","効率化"],
           ["高機能ビジネスバッグ","PCも小物も定位置に収まる収納力で、移動中もスマートに。","ガジェット"],
           ["チーム運営の実践書","人を動かす段取りと伝え方を、現場目線で学べる一冊。","学び"]] },
-    "OLF": { mark:"☆", markName:"スター", name:"現場の切り込み隊長", color:"#ff5a76",
+    "OLF": { mark:"☆", name:"現場の切り込み隊長", color:"#ff5a76",
       catch:"考えるより先に動く。現場の空気を変える突破力が武器。",
       aruaru:["「まずやってみよう」が口癖",
               "トラブルのときほど冷静に、でも大胆に動ける",
@@ -447,7 +445,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["アクションカメラ","思い立ったらすぐ撮れる。あなたの現場の熱量をそのまま記録。","ガジェット"],
           ["速乾スポーツウェア","動き回る日も快適。洗ってすぐ乾くので連日使いもOK。","ファッション"],
           ["意思決定の入門書","直感の速さに根拠を足して、判断の精度を上げる一冊。","学び"]] },
-    "OHP": { mark:"○", markName:"サークル", name:"みんなのムードメーカー", color:"#f59e0b",
+    "OHP": { mark:"○", name:"みんなのムードメーカー", color:"#f59e0b",
       catch:"その場にいるだけで空気が明るくなる、計画上手な盛り上げ役。",
       aruaru:["誕生日や記念日を覚えていて、サプライズを仕掛けがち",
               "飲み会の店選びと予約はだいたい自分",
@@ -456,7 +454,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["パーティーグッズ","集まりを一気に華やかに。写真映えする小物で盛り上がり倍増。","イベント"],
           ["ギフトカタログ","相手に合わせて選べる贈り物。サプライズの強い味方。","ギフト"],
           ["写真プリントサービス","みんなとの思い出を形に。アルバム作りがはかどります。","思い出"]] },
-    "OHF": { mark:"〜", markName:"ウェーブ", name:"天然バズメーカー", color:"#ec4899",
+    "OHF": { mark:"〜", name:"天然バズメーカー", color:"#ec4899",
       catch:"何気ない一言や行動が、なぜか周りを巻き込んで大きな波になる。",
       aruaru:["思いつきで始めたことが、いつの間にかみんなの恒例行事に",
               "笑いのツボが独特で、説明できない面白さがある",
@@ -465,7 +463,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["スマホ用リングライト","発信のクオリティが一段アップ。盛れる光でバズを後押し。","発信"],
           ["推し活グッズ収納","増えていくグッズを可愛く整理。見せる収納で気分も上がる。","推し活"],
           ["動画編集アプリ","直感操作でサクッと編集。思いつきをすぐ形にできます。","発信"]] },
-    "DLP": { mark:"▽", markName:"リバーストライアングル", name:"静かな戦略家", color:"#2563eb",
+    "DLP": { mark:"▽", name:"静かな戦略家", color:"#2563eb",
       catch:"表には出ないけれど、頭の中では何手も先まで盤面が見えている。",
       aruaru:["発言は少ないが、言うときは核心を突く",
               "買う前に比較表を頭の中で作っている",
@@ -474,7 +472,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["ノイズキャンセリングイヤホン","周りの音を消して、自分の思考に集中できる静けさを。","ガジェット"],
           ["電子書籍リーダー","目に優しく大量の本を持ち歩ける。読書の相棒に。","学び"],
           ["思考整理ノートアプリ","頭の中の盤面をそのまま図に。戦略の言語化が進みます。","効率化"]] },
-    "DLF": { mark:"〰", markName:"カレント", name:"マイペース研究者", color:"#00a99a",
+    "DLF": { mark:"〰", name:"マイペース研究者", color:"#00a99a",
       catch:"好きなことを、好きなペースで、どこまでも深掘りする探求者。",
       aruaru:["ハマると関連情報を片っ端から調べ尽くす",
               "「それ、知ってる」が多いのはだいたい深夜の調べ物の成果",
@@ -483,7 +481,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["オンライン講座","気になる分野を体系的に学べる。深掘り欲を満たす講座が豊富。","学び"],
           ["高性能キーボード","長時間の調べ物・執筆も快適な打鍵感。作業環境を格上げ。","ガジェット"],
           ["資料整理クラウド","集めた情報をタグで整理。あとから探す手間が激減します。","効率化"]] },
-    "DHP": { mark:"◎", markName:"オーブ", name:"寄り添いカウンセラー", color:"#8b5cf6",
+    "DHP": { mark:"◎", name:"寄り添いカウンセラー", color:"#8b5cf6",
       catch:"人の気持ちの変化に敏感で、安心できる居場所を作るのが上手。",
       aruaru:["相談を受けることが多く、秘密もたくさん預かっている",
               "相手の好みや苦手をよく覚えている",
@@ -492,7 +490,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
       pr:[["アロマディフューザー","部屋の空気を整えて、ほっと一息つける時間を。","リラックス"],
           ["手帳・ジャーナル","気持ちを書き出して整理する習慣に。心のメンテナンスに。","セルフケア"],
           ["ハーブティーセット","誰かとゆっくり話す時間のお供に。ほっとする一杯を。","リラックス"]] },
-    "DHF": { mark:"✦", markName:"スパークル", name:"夢想アーティスト", color:"#db2777",
+    "DHF": { mark:"✦", name:"夢想アーティスト", color:"#db2777",
       catch:"頭の中にいつも物語やイメージが流れている、感性の人。",
       aruaru:["ぼーっとしているようで、頭の中は大忙し",
               "色・音・言葉の組み合わせに人一倍敏感",
@@ -564,7 +562,6 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
     document.documentElement.style.setProperty("--accent", myType.color);
 
     $("rc-code").textContent = myType.mark;
-    $("rc-markname").textContent = myType.markName + "タイプ";
     $("rc-name").textContent = myType.name;
     $("rc-catch").textContent = myType.catch;
 
@@ -607,7 +604,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
   }
 
   function shareText(){
-    return "私の性格タイプは【" + myType.mark + " " + myType.markName + "タイプ】" + myType.name + "でした！\n" +
+    return "私の性格タイプは【" + myType.mark + "】" + myType.name + "でした！\n" +
       myType.catch + "\n#性格診断";
   }
 
@@ -680,7 +677,6 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
     ctx.fillStyle = "#17203a";
     ctx.font = "800 72px " + font;
     ctx.font = "800 44px " + font; ctx.fillStyle = myType.color;
-    ctx.fillText(myType.markName + "タイプ", W / 2, cy + 395);
     ctx.font = "800 72px " + font;
     ctx.fillText(myType.name, W / 2, cy + 480);
 
@@ -800,13 +796,13 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
     $("compat-error").textContent = "";
     var r = compatibility(myCode, raw);
     $("compat-vs").innerHTML =
-      "あなた【" + myType.mark + " " + myType.markName + "タイプ】" + myType.name + "<br>× 友達【" + friend.mark + " " + friend.markName + "タイプ】" + friend.name;
+      "あなた【" + myType.mark + "】" + myType.name + "<br>× 友達【" + friend.mark + "】" + friend.name;
     $("compat-score").innerHTML = r.score + "<small>点</small>";
     $("compat-rank").textContent = r.rank;
     $("compat-msg").textContent = r.msg;
     $("compat-result").classList.remove("hidden");
-    compatText = "性格診断 相性比較\n私【" + myType.mark + " " + myType.markName + "タイプ】" + myType.name +
-      " × 友達【" + friend.mark + " " + friend.markName + "タイプ】" + friend.name + "\n相性 " + r.score + "点（" + r.rank + "）\n#性格診断";
+    compatText = "性格診断 相性比較\n私【" + myType.mark + "】" + myType.name +
+      " × 友達【" + friend.mark + "】" + friend.name + "\n相性 " + r.score + "点（" + r.rank + "）\n#性格診断";
     $("compat-result").scrollIntoView({behavior:"smooth", block:"center"});
   });
 })();
