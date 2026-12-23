@@ -146,7 +146,7 @@ footer a{color:var(--sub)}
   <!-- HERO -->
   <header class="hero">
     <h1>推し活<span class="grad">タイプ診断</span></h1>
-    <p class="lead">推しの楽しみ方は、人によって少しずつ違います。現場で熱くなる人、じっくり考察する人、自分のペースで長く見守る人。この診断では、日常の推し活の場面を思い浮かべながら10の質問に答えていただき、あなたらしい楽しみ方の傾向を見ていきます。結果は終わるまでお楽しみです。</p>
+    <p class="lead">推しの楽しみ方は、人によって少しずつ違います。現場で熱くなる人、じっくり考察する人、自分のペースで長く見守る人。この診断では、日常の推し活の場面を思い浮かべながら10の質問に答えていただき、あなたらしい楽しみ方の傾向を見ていきます。</p>
     <div class="hero-cta">
       <button class="btn btn-primary" id="startBtn">診断をはじめる</button>
       <span class="quiz-meta">全10問・約1分</span>
@@ -542,5 +542,81 @@ window.addEventListener('scroll',function(){
   $('stickyCta').classList.toggle('on',show);
 },{passive:true});
 </script>
-<section style="max-width:880px;margin:40px auto;padding:0 20px 48px;font-family:sans-serif"><h2 style="font-size:18px">次にやってみる診断</h2><div id="next-diagnosis"></div></section><script>(function(){var rel=[["../oshikatsu-deep-dive/","推し活深掘り診断"],["../travel-type/","遠征・旅行タイプ診断"]];var a=[["../love-style/","恋愛スタイル診断"],["../personality-code/","性格コード診断"],["../beauty-style/","垢抜けタイプ診断"],["../game-class/","ゲームクラス診断"],["../gourmet-type/","グルメタイプ診断"],["../learning-style/","学習スタイル診断"],["../work-side-business/","仕事・副業タイプ診断"],["../weekend-style/","週末の過ごし方診断"],["../generative-ai/","生成AI診断"]];for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var list=rel.concat(a.slice(0,2));document.getElementById("next-diagnosis").innerHTML=list.map(function(x){return '<a href="'+x[0]+'" style="display:inline-block;margin:4px;padding:8px 12px;border:1px solid #ddd;border-radius:999px;text-decoration:none;color:inherit;font-size:14px">'+x[1]+'</a>';}).join("");})();</script><div id="small-ad-slot" style="max-width:880px;margin:24px auto;padding:0 20px;font-family:sans-serif"><div style="border:1px solid #eee;border-radius:12px;padding:12px 16px;color:#888;font-size:13px;text-align:center">PR｜広告枠</div></div></body>
+<section style="max-width:880px;margin:40px auto;padding:0 20px 48px;font-family:sans-serif"><h2 style="font-size:18px">次にやってみる診断</h2><div id="next-diagnosis"></div></section><script>(function(){var rel=[["../oshikatsu-deep-dive/","推し活深掘り診断"],["../travel-type/","遠征・旅行タイプ診断"]];var a=[["../love-style/","恋愛スタイル診断"],["../personality-code/","性格コード診断"],["../beauty-style/","垢抜けタイプ診断"],["../game-class/","ゲームクラス診断"],["../gourmet-type/","グルメタイプ診断"],["../learning-style/","学習スタイル診断"],["../work-side-business/","仕事・副業タイプ診断"],["../weekend-style/","週末の過ごし方診断"],["../generative-ai/","生成AI診断"]];for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}var list=rel.concat(a.slice(0,2));document.getElementById("next-diagnosis").innerHTML=list.map(function(x){return '<a href="'+x[0]+'" style="display:inline-block;margin:4px;padding:8px 12px;border:1px solid #ddd;border-radius:999px;text-decoration:none;color:inherit;font-size:14px">'+x[1]+'</a>';}).join("");})();</script><div id="small-ad-slot" style="max-width:880px;margin:24px auto;padding:0 20px;font-family:sans-serif"><div style="border:1px solid #eee;border-radius:12px;padding:12px 16px;color:#888;font-size:13px;text-align:center">PR｜広告枠</div></div>
+<!-- compatible-type-intro -->
+<script>
+(function(){
+  function ev(n){try{return eval(n)}catch(e){return undefined}}
+  function strip(s){var d=document.createElement("div");d.innerHTML=String(s||"");return (d.textContent||"").trim()}
+  function entries(){
+    var T=ev("TYPES"); if(!T) return [];
+    if(Array.isArray(T)) return T.map(function(o){return {key:o.code,obj:o,code:o.code,name:o.name}});
+    return Object.keys(T).map(function(k){var o=T[k];return {key:k,obj:o,code:o.code||k,name:o.name}});
+  }
+  function score(cur,cand){
+    var best=-1;
+    function upd(v){
+      if(Array.isArray(v)) v=v[0];
+      if(v&&typeof v==="object") v=(v.pct!=null?v.pct:v.score);
+      v=Number(v); if(isFinite(v)&&v>best) best=v;
+    }
+    if(cur.obj.good&&(cur.obj.good===cand.key||cur.obj.good===cand.code)) upd(100);
+    if(cur.obj.best&&(cur.obj.best===cand.key||cur.obj.best===cand.code)) upd(100);
+    var B=ev("BEST");
+    if(B){
+      if(B[cur.key]===cand.key||B[cur.code]===cand.code) upd(100);
+      upd(B[cur.key+"-"+cand.key]); upd(B[cand.key+"-"+cur.key]);
+      upd(B[cur.code+"-"+cand.code]); upd(B[cand.code+"-"+cur.code]);
+    }
+    var G=ev("GOOD");
+    if(G&&Array.isArray(G[cur.key])&&G[cur.key].indexOf(cand.key)>=0) upd(92);
+    var C=ev("COMPAT");
+    if(C){upd(C[cur.key+"-"+cand.key]);upd(C[cand.key+"-"+cur.key]);upd(C[cur.code+"-"+cand.code]);upd(C[cand.code+"-"+cur.code]);}
+    ["compatScore","compat","compatibility"].forEach(function(fn){
+      var f=ev(fn); if(typeof f!=="function") return;
+      [[cur.key,cand.key],[cur.obj,cand.obj],[cur.code,cand.code]].forEach(function(args){
+        try{upd(f(args[0],args[1]))}catch(e){}
+      });
+    });
+    if(best<0&&Array.isArray(cur.obj.axis)&&Array.isArray(cand.obj.axis)){
+      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});best=70+d;
+    }
+    if(best<0){
+      var s=String(cur.code)+"-"+String(cand.code),h=0;
+      for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;
+      best=70+(h%25);
+    }
+    return best;
+  }
+  var box=document.createElement("section");
+  box.id="compatible-type-intro";
+  box.style.cssText="display:none;max-width:720px;margin:20px auto;padding:18px 20px;border:1px solid rgba(127,127,127,.25);border-radius:16px;background:rgba(127,127,127,.06);box-sizing:border-box;text-align:left;font-family:inherit";
+  var shownFor="";
+  function tick(){
+    var card=document.getElementById("result-card")||document.getElementById("resultCard")||document.getElementById("type-card");
+    if(!card||!card.getClientRects().length){box.style.display="none";shownFor="";return}
+    var list=entries(), nameEl=card.querySelector("#type-name,#rc-name,#r-name,#rcName,#r-ai,h2,h3"), text=(nameEl?nameEl.textContent:card.textContent)||"";
+    var cur=null;
+    list.forEach(function(e){
+      if(!cur&&e.name&&text.indexOf(e.name)>=0)cur=e;
+      if(!cur&&e.obj.ai&&text.indexOf(e.obj.ai)>=0)cur=e;
+    });
+    if(!cur){box.style.display="none";return}
+    if(shownFor===cur.key&&box.parentNode){box.style.display="block";return}
+    var ranked=list.filter(function(e){return e.key!==cur.key}).map(function(e){return {e:e,s:score(cur,e)}}).sort(function(a,b){return b.s-a.s});
+    if(!ranked.length)return;
+    var top=ranked[0].e,o=top.obj;
+    var desc=strip(o.catch||o.tagline||o.desc||o.style||o.why||o.impression||"");
+    if(desc.length>110)desc=desc.slice(0,110)+"…";
+    var title=o.ai?(o.ai+"（"+top.name+"）"):top.name;
+    box.innerHTML='<h3 style="margin:0 0 8px;font-size:17px">相性のいいタイプ</h3><p style="margin:0 0 6px;font-weight:700"></p><p style="margin:0;line-height:1.7;opacity:.85"></p>';
+    box.children[1].textContent=title;
+    box.children[2].textContent=desc;
+    if(card.nextSibling)card.parentNode.insertBefore(box,card.nextSibling);else card.parentNode.appendChild(box);
+    box.style.display="block";shownFor=cur.key;
+  }
+  setInterval(tick,500);tick();
+})();
+</script>
+</body>
 </html>
