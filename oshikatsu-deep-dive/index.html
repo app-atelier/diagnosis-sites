@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <title>推し活深掘り診断</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fff0f6; --bg2:#ffe3ef; --card:#ffffff; --ink:#2b1230; --sub:#7a5a7e;
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Sans JP",sans-serif;color:var(--ink);
+body{margin:0;font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);
   background:
     radial-gradient(600px 400px at 10% -5%, rgba(255,209,102,.32), transparent 60%),
     radial-gradient(700px 500px at 105% 10%, rgba(124,58,237,.16), transparent 60%),
@@ -32,7 +32,7 @@ button{min-height:44px;cursor:pointer}
 .wrap{max-width:720px;margin:0 auto;padding:28px 18px 56px}
 .badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--pink);
   border:2px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em}
-h1{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(38px,9vw,64px);line-height:1.12;margin:18px 0 12px;font-weight:900}
+h1{font-family:"Kiwi Maru",serif;font-size:clamp(38px,9vw,64px);line-height:1.28;margin:18px 0 12px;font-weight:500}
 h1 .hl{color:var(--pink);position:relative;white-space:nowrap}
 h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--yellow);z-index:-1;border-radius:6px;opacity:.85}
 .lead{font-size:17px;line-height:1.85;color:var(--sub);margin:0 0 14px}
@@ -44,14 +44,14 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px
 .start:active{transform:scale(.99)}
 .note{font-size:13px;color:var(--sub);text-align:center;margin-top:12px;line-height:1.7}
 .about{margin-top:34px;background:var(--card);border-radius:24px;padding:24px 22px;box-shadow:var(--shadow)}
-.about h2{font-family:"Zen Maru Gothic";margin:0 0 16px;font-size:20px}
+.about h2{font-family:"Kiwi Maru";margin:0 0 16px;font-size:20px}
 .about ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 .about li{padding-left:22px;position:relative;line-height:1.6}
 .about li::before{content:"♥";position:absolute;left:0;top:1px;color:var(--pink);font-size:13px}
 .about b{display:block;font-size:15px}
 .about span{color:var(--sub);font-size:13.5px}
 @media(max-width:520px){.about ul{grid-template-columns:1fr}}
-.share-head{font-family:"Zen Maru Gothic";font-size:19px;margin:26px 0 0}
+.share-head{font-family:"Kiwi Maru";font-size:19px;margin:26px 0 0}
 .disclaimer{margin-top:28px;font-size:12.5px;line-height:1.8;color:var(--sub)}
 
 /* quiz */
@@ -60,7 +60,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .35s}
 .pnum{font-weight:900;white-space:nowrap}
 .qcard{background:var(--card);border-radius:28px;padding:26px 22px;box-shadow:var(--shadow)}
-.qcard h2{font-family:"Zen Maru Gothic";font-size:clamp(22px,5.5vw,30px);line-height:1.45;margin:0 0 20px}
+.qcard h2{font-family:"Kiwi Maru";font-size:clamp(22px,5.5vw,30px);line-height:1.45;margin:0 0 20px}
 .opts{display:grid;gap:12px}
 .opt{text-align:left;border:2px solid var(--line);background:transparent;color:var(--ink);
   border-radius:18px;padding:16px 18px;font-size:16px;font-weight:700;line-height:1.55;display:flex;gap:12px;align-items:flex-start}
@@ -75,7 +75,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px
 .rc-label{font-size:13px;font-weight:900;letter-spacing:.18em;opacity:.9}
 .rc-code{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.55);
   padding:6px 14px;border-radius:999px;font-weight:900;letter-spacing:.14em}
-.rc-name{font-family:"Zen Maru Gothic";font-size:clamp(34px,9vw,52px);line-height:1.2;margin:14px 0 8px;font-weight:900}
+.rc-name{font-family:"Kiwi Maru",serif;font-size:clamp(34px,9vw,52px);line-height:1.32;margin:14px 0 8px;font-weight:500}
 .rc-catch{font-size:17px;line-height:1.75;margin:0;opacity:.96}
 .rc-aruaru{margin:22px 0 0;padding:18px;background:rgba(255,255,255,.16);border-radius:20px}
 .rc-aruaru h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em}
@@ -84,7 +84,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px
 .rc-aruaru li::before{content:"♥";position:absolute;left:2px}
 .rc-foot{margin-top:18px;font-size:13px;opacity:.85;font-weight:700}
 .detail{background:var(--card);border-radius:24px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
-.detail h3{font-family:"Zen Maru Gothic";margin:0 0 8px;font-size:19px}
+.detail h3{font-family:"Kiwi Maru";margin:0 0 8px;font-size:19px}
 .detail p{margin:0 0 16px;line-height:1.85;color:var(--sub)}
 .detail p:last-child{margin-bottom:0}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
@@ -96,7 +96,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px
 .toast{display:none;margin-top:12px;text-align:center;font-weight:700;color:var(--pink)}
 .toast.show{display:block}
 .compat{background:var(--card);border-radius:24px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
-.compat h3{font-family:"Zen Maru Gothic";margin:0 0 6px;font-size:20px}
+.compat h3{font-family:"Kiwi Maru";margin:0 0 6px;font-size:20px}
 .compat p{color:var(--sub);line-height:1.75;margin:0 0 14px;font-size:15px}
 .compat-row{display:flex;gap:10px}
 .compat-row input{flex:1;min-width:0;border:2px solid var(--line);border-radius:16px;padding:14px 16px;
@@ -105,7 +105,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px
 @media(prefers-color-scheme:dark){.compat-row button{background:#fff;color:#2b1230}}
 .compat-out{display:none;margin-top:18px;text-align:center;padding:20px;border-radius:20px;background:var(--bg)}
 .compat-out.show{display:block}
-.compat-pct{font-family:"Zen Maru Gothic";font-size:52px;font-weight:900;color:var(--pink);line-height:1}
+.compat-pct{font-family:"Kiwi Maru",serif;font-size:52px;font-weight:500;color:var(--pink);line-height:1}
 .compat-out .who{font-weight:900;margin:8px 0 4px}
 .compat-out .msg{color:var(--sub);line-height:1.8;font-size:15px}
 .err{display:none;color:#e11d48;font-weight:700;margin-top:10px;font-size:14px}
@@ -424,22 +424,22 @@ $("btn-save").addEventListener("click", function(){
   x.beginPath(); x.arc(950,120,260,0,Math.PI*2); x.fill();
   x.beginPath(); x.arc(80,1250,300,0,Math.PI*2); x.fill();
   x.fillStyle = "#fff"; x.textAlign = "left";
-  x.font = "900 40px 'Noto Sans JP',sans-serif";
+  x.font = "900 40px 'Zen Kaku Gothic New',sans-serif";
   x.fillText("推し活深掘り診断", 80, 130);
-  x.font = "700 34px 'Noto Sans JP',sans-serif";
+  x.font = "700 34px 'Zen Kaku Gothic New',sans-serif";
   x.fillText("CODE : " + myType.code, 80, 220);
-  x.font = "900 104px 'Zen Maru Gothic','Noto Sans JP',sans-serif";
+  x.font = "500 104px 'Kiwi Maru','Zen Kaku Gothic New',sans-serif";
   wrapText(x, myType.name, 80, 360, 920, 120);
-  x.font = "500 40px 'Noto Sans JP',sans-serif";
+  x.font = "500 40px 'Zen Kaku Gothic New',sans-serif";
   var y = wrapText(x, myType.catch, 80, 560, 920, 60);
   y += 50;
-  x.font = "900 38px 'Noto Sans JP',sans-serif";
+  x.font = "900 38px 'Zen Kaku Gothic New',sans-serif";
   x.fillText("このタイプのあるある", 80, y); y += 30;
-  x.font = "500 38px 'Noto Sans JP',sans-serif";
+  x.font = "500 38px 'Zen Kaku Gothic New',sans-serif";
   myType.aruaru.forEach(function(t){
     y = wrapText(x, "♥ " + t, 80, y + 58, 920, 54);
   });
-  x.font = "700 34px 'Noto Sans JP',sans-serif";
+  x.font = "700 34px 'Zen Kaku Gothic New',sans-serif";
   x.fillText("友達コード：" + myType.code + "（相性比較に使えます）", 80, 1260);
   var a = document.createElement("a");
   a.download = "oshikatsu-" + myType.code + ".png";
