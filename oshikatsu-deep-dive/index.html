@@ -468,7 +468,7 @@ var COMPAT_MSG = [
   [95,"運命の同担コンビ。推し活の楽しみ方がぴったり合うので、一緒にいるだけで熱量が倍増します。"],
   [85,"最高の相棒タイプ。楽しみ方は違っても、推しへの愛の深さが同じなので話が尽きません。"],
   [75,"良い刺激を与え合える関係。相手の推し活スタイルを取り入れると、新しい楽しみ方が見つかります。"],
-  [65,"マイペース同士で心地よい距離感。無理に合わせず、それぞれの沼を尊重し合えるのが強みです。"],
+  [65,"距離感の違いが刺激になる組み合わせ。無理に合わせず、それぞれの沼を尊重し合うと長続きします。"],
   [0,"正反対だからこそ面白い組み合わせ。相手の推し活を見ると「そんな楽しみ方があるんだ！」と発見の連続です。"]
 ];
 $("btn-compat").addEventListener("click", function(){
@@ -525,6 +525,7 @@ $("friend-code").addEventListener("keydown", function(e){
     if(B){
       if(B[cur.key]===cand.key||B[cur.code]===cand.code) upd(100);
       upd(B[cur.key+"-"+cand.key]); upd(B[cand.key+"-"+cur.key]);
+      upd(B[[cur.key,cand.key].sort().join("|")]);
       upd(B[cur.code+"-"+cand.code]); upd(B[cand.code+"-"+cur.code]);
     }
     var G=ev("GOOD");
@@ -538,12 +539,12 @@ $("friend-code").addEventListener("keydown", function(e){
       });
     });
     if(best<0&&Array.isArray(cur.obj.axis)&&Array.isArray(cand.obj.axis)){
-      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});best=70+d;
+      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});d=d/cur.obj.axis.length;best=Math.max(64,Math.min(97,Math.round(97-d*3.4)));
     }
     if(best<0){
-      var s=String(cur.code)+"-"+String(cand.code),h=0;
+      var s=[String(cur.code),String(cand.code)].sort().join("-"),h=0;
       for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;
-      best=70+(h%25);
+      best=70+(h%20);
     }
     return best;
   }

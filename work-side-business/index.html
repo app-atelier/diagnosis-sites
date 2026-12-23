@@ -509,7 +509,7 @@ function wrapText(x,text,px,py,maxW,lh){
 function compatibility(a,b){
   if(a===b) return {score:84,title:"同じタイプ同士、話が早い！",
     text:"価値観も進め方も似ているから、説明いらずで一緒に動ける。ただし弱点も同じになりがちなので、苦手な部分は意識して分担するのがおすすめです。"};
-  if(BEST[a]===b) return {score:96,title:"最高のパートナー候補！",
+  if(BEST[a]===b||BEST[b]===a) return {score:96,title:"最高のパートナー候補！",
     text:"お互いの得意が噛み合う組み合わせ。片方が作って、もう片方が広げる・支える形にすると、一人では届かないところまで進めそうです。"};
   if((GOOD[a].indexOf(b)>=0||GOOD[b].indexOf(a)>=0)) return {score:89,title:"かなり相性がいい組み合わせ",
     text:"方向性は違っても、補い合える部分が多い二人。役割分担を最初に決めておくと、強みがそのまま活きます。"};
@@ -579,6 +579,7 @@ $("friend-form").addEventListener("submit",function(e){
     if(B){
       if(B[cur.key]===cand.key||B[cur.code]===cand.code) upd(100);
       upd(B[cur.key+"-"+cand.key]); upd(B[cand.key+"-"+cur.key]);
+      upd(B[[cur.key,cand.key].sort().join("|")]);
       upd(B[cur.code+"-"+cand.code]); upd(B[cand.code+"-"+cur.code]);
     }
     var G=ev("GOOD");
@@ -592,12 +593,12 @@ $("friend-form").addEventListener("submit",function(e){
       });
     });
     if(best<0&&Array.isArray(cur.obj.axis)&&Array.isArray(cand.obj.axis)){
-      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});best=70+d;
+      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});d=d/cur.obj.axis.length;best=Math.max(64,Math.min(97,Math.round(97-d*3.4)));
     }
     if(best<0){
-      var s=String(cur.code)+"-"+String(cand.code),h=0;
+      var s=[String(cur.code),String(cand.code)].sort().join("-"),h=0;
       for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;
-      best=70+(h%25);
+      best=70+(h%20);
     }
     return best;
   }

@@ -617,6 +617,7 @@ $("compat-form").addEventListener("submit",function(e){
     if(B){
       if(B[cur.key]===cand.key||B[cur.code]===cand.code) upd(100);
       upd(B[cur.key+"-"+cand.key]); upd(B[cand.key+"-"+cur.key]);
+      upd(B[[cur.key,cand.key].sort().join("|")]);
       upd(B[cur.code+"-"+cand.code]); upd(B[cand.code+"-"+cur.code]);
     }
     var G=ev("GOOD");
@@ -630,12 +631,12 @@ $("compat-form").addEventListener("submit",function(e){
       });
     });
     if(best<0&&Array.isArray(cur.obj.axis)&&Array.isArray(cand.obj.axis)){
-      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});best=70+d;
+      var d=0;cur.obj.axis.forEach(function(v,i){d+=Math.abs(v-(cand.obj.axis[i]||0))});d=d/cur.obj.axis.length;best=Math.max(64,Math.min(97,Math.round(97-d*3.4)));
     }
     if(best<0){
-      var s=String(cur.code)+"-"+String(cand.code),h=0;
+      var s=[String(cur.code),String(cand.code)].sort().join("-"),h=0;
       for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;
-      best=70+(h%25);
+      best=70+(h%20);
     }
     return best;
   }
