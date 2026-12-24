@@ -11,7 +11,7 @@
 <meta property="og:description" content="9問・約60秒。あなたの雰囲気に合った垢抜けの方向性を8タイプで診断します。結果カードのシェアや友達との相性比較もできます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://app-atelier.github.io/diagnosis-sites/beauty-style/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
@@ -302,7 +302,27 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
   .lead,.lead-q,.lead2{max-width:32em}
 }
 </style>
-<style data-hero-new>.hero-new{max-width:100%;margin:22px auto;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.18)}.hero-new img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}@media(max-width:640px){.hero-new{border-radius:16px;margin:18px auto}.hero-new img{aspect-ratio:4/3}}</style><style data-center-hero>.hero{text-align:center}.hero-copy{text-align:center}.hero .lead,.hero p.lead{margin-left:auto;margin-right:auto}.hero .meta,.hero .meta-line,.hero .spec{text-align:center}.hero .start-btn,.hero .cta{margin-left:auto;margin-right:auto}.hero .note,.hero .cta-note{text-align:center}.hero .badge,.hero .site-label,.hero .hero-kicker{display:inline-block}</style><style data-unify-align>h1{text-align:center}.lead,.lead2,.lead-q{margin-left:auto;margin-right:auto;text-align:center}.meta,.meta-line,.note,.start-note,.cta-note,.kicker,.cat,.cat-tag,.site-label,.hero-kicker,.quiz-meta{text-align:center}.hero-new{margin-left:auto;margin-right:auto}.badge{display:inline-block}</style></head>
+<style data-hero-new>.hero-new{max-width:100%;margin:22px auto;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.18)}.hero-new img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}@media(max-width:640px){.hero-new{border-radius:16px;margin:18px auto}.hero-new img{aspect-ratio:4/3}}</style><style data-center-hero>.hero{text-align:center}.hero-copy{text-align:center}.hero .lead,.hero p.lead{margin-left:auto;margin-right:auto}.hero .meta,.hero .meta-line,.hero .spec{text-align:center}.hero .start-btn,.hero .cta{margin-left:auto;margin-right:auto}.hero .note,.hero .cta-note{text-align:center}.hero .badge,.hero .site-label,.hero .hero-kicker{display:inline-block}</style><style data-unify-align>h1{text-align:center}.lead,.lead2,.lead-q{margin-left:auto;margin-right:auto;text-align:center}.meta,.meta-line,.note,.start-note,.cta-note,.kicker,.cat,.cat-tag,.site-label,.hero-kicker,.quiz-meta{text-align:center}.hero-new{margin-left:auto;margin-right:auto}.badge{display:inline-block}</style>
+<!-- SEO / OGP / analytics (GA4: set GA_MEASUREMENT_ID below after creating a GA4 property; Search Console: add google-site-verification meta here) -->
+<link rel="canonical" href="https://app-atelier.github.io/diagnosis-sites/beauty-style/">
+<meta name="robots" content="index,follow">
+<meta property="og:image" content="https://app-atelier.github.io/diagnosis-sites/beauty-style/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://app-atelier.github.io/diagnosis-sites/beauty-style/og.jpg">
+<script>
+window.GA_MEASUREMENT_ID = ""; /* TODO: GA4 measurement ID (G-XXXXXXXXXX) */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (window.GA_MEASUREMENT_ID) {
+  var s=document.createElement('script'); s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id='+window.GA_MEASUREMENT_ID;
+  document.head.appendChild(s);
+  gtag('js', new Date()); gtag('config', window.GA_MEASUREMENT_ID);
+}
+window.trackEvent = function(name, params){ if (window.GA_MEASUREMENT_ID) gtag('event', name, params||{}); };
+</script>
+</head>
 <body>
 <main class="wrap">
 
@@ -431,7 +451,7 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
   <footer>
     垢抜けタイプ診断<br>
     結果は「似合う方向性のヒント」として楽しんでね。
-  </footer>
+  <nav class="site-legal-links"><a href="../privacy/">プライバシーポリシー</a><a href="../about/">運営者情報</a><a href="../contact/">お問い合わせ</a></nav></footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="save-canvas" width="1080" height="1350" class="hidden"></canvas>
@@ -952,6 +972,78 @@ p,li,dt,dd,figcaption,blockquote{text-wrap:pretty}
     box.style.display="block";shownFor=cur.key;
   }
   setInterval(tick,500);tick();
+})();
+</script>
+
+<style data-sns-share>
+.sns-share-extra{margin:14px auto 4px;max-width:560px;text-align:center}
+.sns-share-extra .sns-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sns-share-btn{flex:1 1 150px;max-width:180px;padding:13px 10px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14.5px;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.sns-share-btn.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sns-share-btn.tiktok{background:#111;box-shadow:inset 2px 0 #25f4ee,inset -2px 0 #fe2c55}
+.sns-share-btn.other{background:#555}
+.sns-share-note{font-size:12px;opacity:.75;margin:8px 0 0;line-height:1.6}
+.site-legal-links{font-size:12.5px;margin-top:10px}
+.site-legal-links a{color:inherit;opacity:.8;margin:0 8px}
+</style>
+<script data-sns-share>
+(function(){
+  function shareBody(){
+    try { if (typeof shareText === 'function') return shareText(); } catch(e){}
+    return document.title + "\n" + location.origin + location.pathname;
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function(){});
+    var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');}catch(e){} ta.remove(); return Promise.resolve();
+  }
+  function toast(msg){
+    var el=document.querySelector('.toast,#toast');
+    if(el){ el.textContent=msg; el.classList.add('show'); setTimeout(function(){el.classList.remove('show');},2600); }
+  }
+  function doShare(kind){
+    var text=shareBody(), url=location.origin+location.pathname;
+    if(window.trackEvent) trackEvent('share_click',{method:kind});
+    if(navigator.share){
+      navigator.share({title:document.title,text:text,url:url}).catch(function(){});
+      return;
+    }
+    copyText(text).then(function(){
+      toast('シェア文をコピーしました。結果画像を保存して投稿してね');
+      if(kind==='instagram') window.open('https://www.instagram.com/','_blank','noopener');
+      if(kind==='tiktok') window.open('https://www.tiktok.com/upload','_blank','noopener');
+    });
+  }
+  function init(){
+    if(document.querySelector('.sns-share-extra')) return;
+    var anchor=document.querySelector('#share-x,#shareX,#btn-share-x,#share-line,#shareLine,#btn-share-line');
+    if(!anchor) return;
+    var box=document.createElement('div');
+    box.className='sns-share-extra';
+    box.innerHTML='<div class="sns-row">'
+      +'<button type="button" class="sns-share-btn instagram" data-sns="instagram">Instagramでシェア</button>'
+      +'<button type="button" class="sns-share-btn tiktok" data-sns="tiktok">TikTokでシェア</button>'
+      +'<button type="button" class="sns-share-btn other" data-sns="other">その他のアプリ</button>'
+      +'</div><p class="sns-share-note">Instagram・TikTokは、結果画像を保存して投稿するのがおすすめ。シェア文はコピーされます。</p>';
+    var container=anchor.closest('.actions,.share-grid,.share-box')||anchor.parentElement;
+    container.insertAdjacentElement('afterend',box);
+    box.querySelectorAll('[data-sns]').forEach(function(b){
+      b.addEventListener('click',function(){doShare(b.getAttribute('data-sns'));});
+    });
+    // track existing X / LINE / copy / save / PR / crosslink clicks
+    document.addEventListener('click',function(e){
+      var a=e.target.closest('a,button'); if(!a||!window.trackEvent) return;
+      var id=a.id||'', href=a.getAttribute&&a.getAttribute('href')||'';
+      if(/share[-_]?x|shareX/i.test(id)) trackEvent('share_click',{method:'x'});
+      else if(/share[-_]?line|shareLine/i.test(id)) trackEvent('share_click',{method:'line'});
+      else if(/copy/i.test(id)) trackEvent('share_click',{method:'copy'});
+      else if(/save/i.test(id)) trackEvent('share_click',{method:'image_save'});
+      else if(/rakuten|a8\.net|affiliate/i.test(href)) trackEvent('pr_click',{link_url:href});
+      else if(/diagnosis-sites\/[a-z-]+\//.test(href) && href.indexOf(location.pathname)===-1) trackEvent('crosslink_click',{link_url:href});
+      else if(/はじめる|スタート|診断する/.test(a.textContent||'')) trackEvent('diagnosis_start',{});
+    },true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
 </body>

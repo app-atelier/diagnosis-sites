@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://app-atelier.github.io/diagnosis-sites/sitemap.xml
