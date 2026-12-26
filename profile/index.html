@@ -15,109 +15,71 @@
 <title>わたしのタイプ診断｜全12診断の入り口</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff7fb;--bg2:#f3f0ff;--card:#ffffff;--ink:#2b2135;--sub:#6f6478;--line:#f0e2ee;
---pink:#ff4d8d;--pink-d:#e91e6f;--violet:#7c5cff;--mint:#19c2a6;--amber:#ff9f1c;--sky:#2ea8ff;
---shadow:0 8px 28px rgba(120,60,140,.10);--radius:24px}
-@media (prefers-color-scheme:dark){:root{--bg:#17111f;--bg2:#1e1730;--card:#241b33;--ink:#f7f1ff;--sub:#c3b6d6;--line:#3a2d52;--shadow:0 18px 45px rgba(0,0,0,.45)}}
+:root{--bg:#f7f8f9;--card:#ffffff;--ink:#2b3440;--sub:#697682;--line:#e3e8ec;--accent:#3d8b8b;--accent-soft:#e8f2f2;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#161a1e;--card:#1f2429;--ink:#eef2f5;--sub:#a7b3bd;--line:#30383f;--accent:#6fbdbd;--accent-soft:#223636}}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink)}
-.wrap{max-width:880px;margin:0 auto;padding:0 18px 72px}
-.hero{text-align:center;padding:44px 0 0;max-width:680px;margin:0 auto}
-.badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(120,60,140,.10)}
-.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,77,141,.18)}
-h1{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(34px,8vw,54px);line-height:1.3;margin:22px 0 14px}
-h1 .grad{background:linear-gradient(92deg,var(--pink),var(--violet) 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:15.5px;line-height:2;color:var(--sub);margin:0 auto;max-width:560px}
-.hero-img{display:block;width:100%;max-width:880px;margin:30px auto 0;border-radius:var(--radius);box-shadow:var(--shadow);border:1.5px solid var(--line)}
-section{margin-top:52px}
-.sec-head{text-align:center;margin-bottom:22px}
-.sec-head h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(23px,5.6vw,34px);margin:0 0 8px;font-weight:800}
-.sec-head p{margin:0;color:var(--sub);line-height:1.8;font-size:14.5px}
-.main3{display:grid;gap:16px}
-@media(min-width:720px){.main3{grid-template-columns:repeat(3,1fr)}}
-.card{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.card img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
-.card .body{padding:18px 20px 20px}
-.tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;padding:4px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
-.tag.pink{background:var(--pink-d)} .tag.violet{background:var(--violet)} .tag.sky{background:var(--sky)}
-.card h3{font-family:"M PLUS Rounded 1c",sans-serif;font-size:20px;margin:0 0 8px;font-weight:800;line-height:1.45}
-.card p{margin:0;color:var(--sub);font-size:14px;line-height:1.85}
-.card .go{margin-top:14px;font-weight:900;font-size:14px;color:var(--pink-d)}
-.grid{display:grid;gap:12px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.mini{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:0 4px 16px rgba(120,60,140,.07);transition:transform .15s}
-.mini:hover{transform:translateY(-2px)}
-.mini .mark{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:18px;color:#fff}
-.mini h3{font-family:"M PLUS Rounded 1c",sans-serif;font-size:16.5px;margin:0 0 3px;font-weight:800}
-.mini p{margin:0;color:var(--sub);font-size:13px;line-height:1.7}
-.mini .arrow{margin-left:auto;color:var(--sub);font-weight:900}
-.how{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4.5vw,36px)}
-.how ol{margin:0;padding-left:1.4em;line-height:2.1;font-size:15px}
-.how b{color:var(--pink-d)}
-footer{margin-top:56px;text-align:center;color:var(--sub);font-size:13px;line-height:2}
+body{margin:0;font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
+.hero{text-align:center;padding:48px 0 0;max-width:620px;margin:0 auto}
+.badge{display:inline-block;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 14px;font-weight:700;font-size:12.5px;letter-spacing:.08em}
+h1{font-weight:700;font-size:clamp(30px,7vw,44px);line-height:1.4;margin:20px 0 12px;letter-spacing:.02em}
+.lead{font-size:15px;line-height:2;color:var(--sub);margin:0 auto;max-width:520px}
+.hero-img{display:block;width:100%;margin:28px auto 0;border-radius:var(--radius);border:1px solid var(--line)}
+section{margin-top:48px}
+.sec-head{margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.sec-head h2{font-size:19px;margin:0;font-weight:700}
+.sec-head p{margin:6px 0 0;color:var(--sub);line-height:1.8;font-size:13.5px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.row{display:flex;gap:14px;align-items:center;padding:16px 18px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.row:hover{background:var(--accent-soft)}
+.num{flex:none;width:30px;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.row .main{flex:1;min-width:0}
+.row h3{font-size:16px;margin:0 0 3px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pop{font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px}
+.row p{margin:0;color:var(--sub);font-size:13px;line-height:1.7}
+.arrow{color:var(--sub);flex:none}
+.how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
+.how ol{margin:0;padding-left:1.4em;line-height:2.1;font-size:14.5px}
+footer{margin-top:52px;text-align:center;color:var(--sub);font-size:13px;line-height:2}
 footer a{color:var(--sub)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="badge"><span class="dot"></span>全12のタイプ診断</span>
-    <h1>わたしの<br><span class="grad">タイプ診断</span></h1>
+    <span class="badge">全12のタイプ診断</span>
+    <h1>わたしのタイプ診断</h1>
     <p class="lead">質問に答えるだけで、<br>あなたのタイプがわかる診断を集めました。<br>気になるものから、どうぞ。</p>
   </header>
   <img class="hero-img" src="hero.jpg" alt="わたしのタイプ診断のイラスト" width="1500" height="500">
 
   <section>
-    <div class="sec-head"><h2>まずはこの3つ</h2><p>いちばん遊ばれている診断です。</p></div>
-    <div class="main3">
-      <a class="card" href="../oshikatsu-type/">
-        <img src="../oshikatsu-type/og.jpg" alt="推し活タイプ診断" loading="lazy">
-        <div class="body"><span class="tag pink">推し活</span>
-          <h3>推し活タイプ診断</h3>
-          <p>10の質問から、あなたの推し活の楽しみ方を見ていきます。</p>
-          <div class="go">診断する →</div></div>
-      </a>
-      <a class="card" href="../beauty-style/">
-        <img src="../beauty-style/og.jpg" alt="垢抜けタイプ診断" loading="lazy">
-        <div class="body"><span class="tag violet">垢抜け</span>
-          <h3>垢抜けタイプ診断</h3>
-          <p>9問でわかる、あなたの垢抜けの方向性。</p>
-          <div class="go">診断する →</div></div>
-      </a>
-      <a class="card" href="../generative-ai/">
-        <img src="../generative-ai/og.jpg" alt="生成AI診断" loading="lazy">
-        <div class="body"><span class="tag sky">生成AI</span>
-          <h3>生成AI診断</h3>
-          <p>あなたにピッタリな生成AIはどれ？</p>
-          <div class="go">診断する →</div></div>
-      </a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>ほかの診断</h2><p>気分に合わせて、ついでにどうぞ。</p></div>
-    <div class="grid">
-      <a class="mini" href="../oshikatsu-deep-dive/"><span class="mark" style="background:var(--pink)">深</span><span><h3>推し活深掘り診断</h3><p>推しとの向き合い方を、もう一歩深く</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../love-style/"><span class="mark" style="background:#ff6b9d">恋</span><span><h3>恋愛スタイル診断</h3><p>あなたの恋の進め方</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../personality-code/"><span class="mark" style="background:var(--violet)">性</span><span><h3>性格診断</h3><p>あなたの性格を表すマークは？</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../game-class/"><span class="mark" style="background:var(--mint)">遊</span><span><h3>ゲームクラス診断</h3><p>あなたの冒険者タイプは？</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../travel-type/"><span class="mark" style="background:var(--sky)">旅</span><span><h3>遠征・旅行タイプ診断</h3><p>旅先でのあなたの動き方</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../gourmet-type/"><span class="mark" style="background:var(--amber)">食</span><span><h3>グルメタイプ診断</h3><p>食べ物の選び方に出る、あなたらしさ</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../learning-style/"><span class="mark" style="background:#5b8cff">学</span><span><h3>学習スタイル診断</h3><p>あなたに合う勉強の仕方は？</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../work-side-business/"><span class="mark" style="background:#8a6cff">仕</span><span><h3>仕事・副業タイプ診断</h3><p>全9問でわかる、向いている働き方</p></span><span class="arrow">→</span></a>
-      <a class="mini" href="../weekend-style/"><span class="mark" style="background:#ff9f1c">週</span><span><h3>週末の過ごし方診断</h3><p>あなたの土日タイプは？</p></span><span class="arrow">→</span></a>
-    </div>
+    <div class="sec-head"><h2>診断一覧</h2><p>全12のタイプ診断です。気になるものからどうぞ。</p></div>
+    <nav class="toc">
+      <a class="row" href="../oshikatsu-type/"><span class="num">01</span><span class="main"><h3>推し活タイプ診断<span class="pop">人気</span></h3><p>10の質問から、あなたの推し活の楽しみ方を見ていきます。</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../beauty-style/"><span class="num">02</span><span class="main"><h3>垢抜けタイプ診断<span class="pop">人気</span></h3><p>9問でわかる、あなたの垢抜けの方向性。</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../generative-ai/"><span class="num">03</span><span class="main"><h3>生成AI診断<span class="pop">人気</span></h3><p>あなたにピッタリな生成AIはどれ？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../oshikatsu-deep-dive/"><span class="num">04</span><span class="main"><h3>推し活深掘り診断</h3><p>推しとの向き合い方を、もう一歩深く</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../love-style/"><span class="num">05</span><span class="main"><h3>恋愛スタイル診断</h3><p>あなたの恋の進め方</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../personality-code/"><span class="num">06</span><span class="main"><h3>性格診断</h3><p>あなたの性格を表すマークは？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../game-class/"><span class="num">07</span><span class="main"><h3>ゲームクラス診断</h3><p>あなたの冒険者タイプは？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../travel-type/"><span class="num">08</span><span class="main"><h3>遠征・旅行タイプ診断</h3><p>旅先でのあなたの動き方</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../gourmet-type/"><span class="num">09</span><span class="main"><h3>グルメタイプ診断</h3><p>食べ物の選び方に出る、あなたらしさ</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../learning-style/"><span class="num">10</span><span class="main"><h3>学習スタイル診断</h3><p>あなたに合う勉強の仕方は？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../work-side-business/"><span class="num">11</span><span class="main"><h3>仕事・副業タイプ診断</h3><p>全9問でわかる、向いている働き方</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../weekend-style/"><span class="num">12</span><span class="main"><h3>週末の過ごし方診断</h3><p>あなたの土日タイプは？</p></span><span class="arrow">→</span></a>
+    </nav>
   </section>
 
   <section>
     <div class="sec-head"><h2>遊び方</h2></div>
     <div class="how"><ol>
       <li>気になる診断を選ぶ</li>
-      <li>質問に、<b>直感で</b>答えていく</li>
-      <li>結果カードを保存したり、<b>友だちと比べたり</b></li>
+      <li>質問に、直感で答えていく</li>
+      <li>結果カードを保存したり、友だちと比べたり</li>
     </ol></div>
   </section>
 
