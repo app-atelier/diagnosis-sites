@@ -597,7 +597,7 @@ window.trackEvent = function(name, params){ if (window.GA_MEASUREMENT_ID) gtag('
 
   function show(name){
     Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k!==name); });
-    window.scrollTo({top:0, behavior:"smooth"});
+    window.scrollTo({top:0, behavior:"auto"});
   }
 
   var toastTimer = null;

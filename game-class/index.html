@@ -413,7 +413,7 @@ var answers=[], current=0, myType=null;
 function $(id){return document.getElementById(id);}
 function show(id){
   ["screen-start","screen-quiz","screen-result"].forEach(function(s){$(s).hidden = (s!==id);});
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:"auto"});
 }
 function renderQuestion(){
   var item=QUESTIONS[current];

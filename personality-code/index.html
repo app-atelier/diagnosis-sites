@@ -534,7 +534,7 @@ window.trackEvent = function(name, params){ if (window.GA_MEASUREMENT_ID) gtag('
     ["screen-start","screen-quiz","screen-result"].forEach(function(s){
       $(s).classList.toggle("hidden", s !== id);
     });
-    window.scrollTo({top:0, behavior:"smooth"});
+    window.scrollTo({top:0, behavior:"auto"});
   }
 
   function renderQuestion(){

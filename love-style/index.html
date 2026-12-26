@@ -616,7 +616,7 @@ function show(screen){
   ["screen-start","screen-quiz","screen-result"].forEach(function(id){
     $(id).classList.toggle("hidden", id !== screen);
   });
-  window.scrollTo({top:0, behavior:"smooth"});
+  window.scrollTo({top:0, behavior:"auto"});
 }
 
 function renderQuestion(){

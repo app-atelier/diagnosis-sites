@@ -417,7 +417,7 @@ function startQuiz(){
   $('result').classList.remove('on'); $('quiz').classList.add('on');
   $('stickyCta').classList.remove('on');
   renderQ();
-  $('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+  $('quiz').scrollIntoView({behavior:'auto',block:'start'});
 }
 function renderQ(){
   var q = QUESTIONS[current];
@@ -455,7 +455,7 @@ function finishQuiz(){
   $('quiz').classList.remove('on');
   renderResult();
   $('result').classList.add('on');
-  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  $('result').scrollIntoView({behavior:'auto',block:'start'});
 }
 
 function shareText(){
