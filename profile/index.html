@@ -41,6 +41,10 @@ section{margin-top:48px}
 .pop{font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px}
 .row p{margin:0;color:var(--sub);font-size:13px;line-height:1.7}
 .arrow{color:var(--sub);flex:none}
+.thumb{position:relative;flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:22px;border:1px solid var(--line)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:480px){.thumb{width:52px;height:52px}.row{gap:10px;padding:14px 12px}.num{display:none}}
+
 .how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
 .how ol{margin:0;padding-left:1.4em;line-height:2.1;font-size:14.5px}
 footer{margin-top:52px;text-align:center;color:var(--sub);font-size:13px;line-height:2}
@@ -59,18 +63,18 @@ footer a{color:var(--sub)}
   <section>
     <div class="sec-head"><h2>診断一覧</h2><p>気になる診断からどうぞ。</p></div>
     <nav class="toc">
-      <a class="row" href="../oshikatsu-type/"><span class="num">01</span><span class="main"><h3>推し活タイプ診断<span class="pop">人気</span></h3><p>10の質問から、あなたの推し活の楽しみ方を見ていきます。</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../beauty-style/"><span class="num">02</span><span class="main"><h3>垢抜けタイプ診断<span class="pop">人気</span></h3><p>9問でわかる、あなたの垢抜けの方向性。</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../generative-ai/"><span class="num">03</span><span class="main"><h3>生成AI診断<span class="pop">人気</span></h3><p>あなたにピッタリな生成AIはどれ？</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../oshikatsu-deep-dive/"><span class="num">04</span><span class="main"><h3>推し活深掘り診断</h3><p>推しとの向き合い方を、もう一歩深く</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../love-style/"><span class="num">05</span><span class="main"><h3>恋愛スタイル診断</h3><p>あなたの恋の進め方</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../personality-code/"><span class="num">06</span><span class="main"><h3>性格診断</h3><p>あなたの性格を表すマークは？</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../game-class/"><span class="num">07</span><span class="main"><h3>ゲームクラス診断</h3><p>あなたの冒険者タイプは？</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../travel-type/"><span class="num">08</span><span class="main"><h3>遠征・旅行タイプ診断</h3><p>旅先でのあなたの動き方</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../gourmet-type/"><span class="num">09</span><span class="main"><h3>グルメタイプ診断</h3><p>食べ物の選び方に出る、あなたらしさ</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../learning-style/"><span class="num">10</span><span class="main"><h3>学習スタイル診断</h3><p>あなたに合う勉強の仕方は？</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../work-side-business/"><span class="num">11</span><span class="main"><h3>仕事・副業タイプ診断</h3><p>全9問でわかる、向いている働き方</p></span><span class="arrow">→</span></a>
-      <a class="row" href="../weekend-style/"><span class="num">12</span><span class="main"><h3>週末の過ごし方診断</h3><p>あなたの土日タイプは？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../oshikatsu-type/"><span class="thumb"><span aria-hidden="true">推</span><img src="../oshikatsu-type/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">01</span><span class="main"><h3>推し活タイプ診断<span class="pop">人気</span></h3><p>10の質問から、あなたの推し活の楽しみ方を見ていきます。</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../beauty-style/"><span class="thumb"><span aria-hidden="true">垢</span><img src="../beauty-style/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">02</span><span class="main"><h3>垢抜けタイプ診断<span class="pop">人気</span></h3><p>9問でわかる、あなたの垢抜けの方向性。</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../generative-ai/"><span class="thumb"><span aria-hidden="true">AI</span><img src="../generative-ai/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">03</span><span class="main"><h3>生成AI診断<span class="pop">人気</span></h3><p>あなたにピッタリな生成AIはどれ？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../oshikatsu-deep-dive/"><span class="thumb"><span aria-hidden="true">深</span><img src="../oshikatsu-deep-dive/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">04</span><span class="main"><h3>推し活深掘り診断</h3><p>推しとの向き合い方を、もう一歩深く</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../love-style/"><span class="thumb"><span aria-hidden="true">恋</span><img src="../love-style/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">05</span><span class="main"><h3>恋愛スタイル診断</h3><p>あなたの恋の進め方</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../personality-code/"><span class="thumb"><span aria-hidden="true">性</span><img src="../personality-code/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">06</span><span class="main"><h3>性格診断</h3><p>あなたの性格を表すマークは？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../game-class/"><span class="thumb"><span aria-hidden="true">遊</span><img src="../game-class/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">07</span><span class="main"><h3>ゲームクラス診断</h3><p>あなたの冒険者タイプは？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../travel-type/"><span class="thumb"><span aria-hidden="true">旅</span><img src="../travel-type/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">08</span><span class="main"><h3>遠征・旅行タイプ診断</h3><p>旅先でのあなたの動き方</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../gourmet-type/"><span class="thumb"><span aria-hidden="true">食</span><img src="../gourmet-type/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">09</span><span class="main"><h3>グルメタイプ診断</h3><p>食べ物の選び方に出る、あなたらしさ</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../learning-style/"><span class="thumb"><span aria-hidden="true">学</span><img src="../learning-style/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">10</span><span class="main"><h3>学習スタイル診断</h3><p>あなたに合う勉強の仕方は？</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../work-side-business/"><span class="thumb"><span aria-hidden="true">仕</span><img src="../work-side-business/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">11</span><span class="main"><h3>仕事・副業タイプ診断</h3><p>全9問でわかる、向いている働き方</p></span><span class="arrow">→</span></a>
+      <a class="row" href="../weekend-style/"><span class="thumb"><span aria-hidden="true">週</span><img src="../weekend-style/og.jpg" alt="" loading="lazy" onerror="this.remove()"></span><span class="num">12</span><span class="main"><h3>週末の過ごし方診断</h3><p>あなたの土日タイプは？</p></span><span class="arrow">→</span></a>
     </nav>
   </section>
 
