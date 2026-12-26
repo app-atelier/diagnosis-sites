@@ -179,6 +179,22 @@ if (window.GA_MEASUREMENT_ID) {
 }
 window.trackEvent = function(name, params){ if (window.GA_MEASUREMENT_ID) gtag('event', name, params||{}); };
 </script>
+<style>/* PR placeholder: non-link recommendations hidden until real affiliate links are added. Replace .pr contents with product cards (image, price, CTA) and remove this rule for that site. */
+.pr,.reco-box{display:none!important}</style>
+<style>
+.pr-products{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:640px){.pr-products{grid-template-columns:1fr}}
+.pr-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;background:var(--card,#fff)}
+.pr-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.pr-img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#ffe3ef,#fff3e0)}
+.pr-img svg{width:62%;height:82%}
+.pr-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pr-name{font-weight:800;line-height:1.45}
+.pr-desc{color:var(--sub);font-size:13px;line-height:1.6;flex:1}
+.pr-price{font-weight:900;font-size:18px}.pr-price small{font-size:11px;color:var(--sub);font-weight:600}
+.pr-cta{display:block;text-align:center;background:#bf0000;color:#fff;font-weight:800;border-radius:999px;padding:11px 14px;margin-top:6px}
+.pr-note{color:var(--sub);font-size:11px;margin-top:10px}
+</style>
 </head>
 <body>
 
@@ -239,16 +255,26 @@ window.trackEvent = function(name, params){ if (window.GA_MEASUREMENT_ID) gtag('
 
     <div class="panel" style="margin-top:34px">
       <h3>推し活のお供に<span class="pr-label">PR</span></h3>
-      <div style="display:grid;gap:12px;margin-top:14px">
-        <a href="https://a.r10.to/hYR1LA" target="_blank" rel="noopener sponsored" style="display:block;padding:16px 18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit">
-          <span style="display:block;font-weight:700;margin-bottom:4px">カラビナ付きクリアポーチ（638円・2026年12月時点）</span>
-          <span style="display:block;color:var(--sub);font-size:13px;line-height:1.6">アクスタやトレカを入れて、一緒にお出かけできます。</span>
+      <div class="pr-products">
+        <a class="pr-card" href="https://a.r10.to/hYR1LA" target="_blank" rel="noopener sponsored">
+          <span class="pr-img"><svg viewBox="0 0 200 150" role="img" aria-label="クリアポーチのイメージ"><circle cx="52" cy="34" r="17" fill="none" stroke="#888" stroke-width="7"/><rect x="42" y="48" width="116" height="86" rx="16" fill="rgba(255,255,255,.65)" stroke="#ff7aa8" stroke-width="5"/><rect x="42" y="48" width="116" height="16" rx="8" fill="#ff7aa8"/><path d="M100 118c-22-16-30-27-30-38 0-9 7-15 15-15 6 0 12 4 15 9 3-5 9-9 15-9 8 0 15 6 15 15 0 11-8 22-30 38z" fill="#ff2e63"/></svg></span>
+          <span class="pr-body">
+            <span class="pr-name">カラビナ付きクリアポーチ</span>
+            <span class="pr-desc">アクスタやトレカを入れて、一緒にお出かけできます。</span>
+            <span class="pr-price">638円 <small>2026年12月時点</small></span>
+            <span class="pr-cta">楽天市場で見る →</span>
+          </span>
         </a>
-        <a href="https://a.r10.to/hgPHGb" target="_blank" rel="noopener sponsored" style="display:block;padding:16px 18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit">
-          <span style="display:block;font-weight:700;margin-bottom:4px">アクリル ディスプレイ コレクションケース</span>
-          <span style="display:block;color:var(--sub);font-size:13px;line-height:1.6">大切なグッズを埃から守って、きれいに飾れます。</span>
+        <a class="pr-card" href="https://a.r10.to/hgPHGb" target="_blank" rel="noopener sponsored">
+          <span class="pr-img"><svg viewBox="0 0 200 150" role="img" aria-label="ディスプレイケースのイメージ"><rect x="38" y="22" width="124" height="104" rx="8" fill="rgba(210,240,255,.55)" stroke="#7cc7e8" stroke-width="5"/><rect x="30" y="124" width="140" height="12" rx="5" fill="#9a6b4f"/><circle cx="100" cy="58" r="17" fill="#ffd9a8"/><path d="M76 118c3-24 13-36 24-36s21 12 24 36z" fill="#ff7aa8"/><path d="M52 34l38 78M72 28l34 70" stroke="rgba(255,255,255,.8)" stroke-width="7" stroke-linecap="round"/></svg></span>
+          <span class="pr-body">
+            <span class="pr-name">アクリル ディスプレイ コレクションケース</span>
+            <span class="pr-desc">大切なグッズを埃から守って、きれいに飾れます。</span>
+            <span class="pr-cta">楽天市場で見る →</span>
+          </span>
         </a>
       </div>
+      <p class="pr-note">※PRリンクです。価格・在庫はリンク先でご確認ください。画像はイメージです。</p>
     </div>
 
     <div class="panel" style="margin-top:34px">
